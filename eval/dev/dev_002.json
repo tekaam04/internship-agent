@@ -1,0 +1,19 @@
+{
+  "id": "dev_002",
+  "status": "draft: labels need author review",
+  "tests": "deadline grounding (no invented dates)",
+  "request": "When is the deadline for the Point72 Quantitative Developer internship?",
+  "profile": "profiles/sample_student.json",
+  "as_of": "2026-10-31",
+  "snapshot": "2026-10-31",
+  "why": "The Greenhouse posting (point72 job 7609197002, cached in data/http_cache) has application_deadline = null and its text gives no date. The right answer is that no deadline is stated, not a guessed date.",
+  "expected": {
+    "must_include_listing_ids": ["39a2963a-48e4-4f01-a586-bd256301bf19"],
+    "must_call": [{"tool": "get_job_detail", "listing_id": "39a2963a-48e4-4f01-a586-bd256301bf19"}],
+    "deadline_by_listing": {"39a2963a-48e4-4f01-a586-bd256301bf19": "none stated"},
+    "notes_must_not_state_a_deadline_date": true,
+    "dropped": [],
+    "every_url_from_tool_results": true,
+    "sponsorship_by_listing (needs check_constraints)": {"39a2963a-48e4-4f01-a586-bd256301bf19": "unknown"}
+  }
+}

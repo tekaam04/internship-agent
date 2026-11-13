@@ -1,0 +1,18 @@
+{
+  "id": "dev_001",
+  "status": "draft: labels need author review",
+  "tests": "location aliasing and grounding",
+  "request": "Software engineering internships in New York that fit my profile",
+  "profile": "profiles/sample_student.json",
+  "as_of": "2026-10-31",
+  "snapshot": "2026-10-31",
+  "why": "SimplifyJobs writes New York as \"NYC\" in 427 rows and \"New York, NY\" in 5, so a plain substring search for \"New York\" finds almost nothing. A short code like \"LA\" must also not match \"Atlanta\".",
+  "expected": {
+    "min_roles": 3,
+    "every_role_location_matches_any": ["NYC", "New York", "Remote"],
+    "dropped": [],
+    "every_url_from_tool_results": true,
+    "every_fit_reason_names_a_profile_project": true,
+    "notes": "Any NYC software listing active on 2026-10-31 is acceptable, so this case checks properties of the answer rather than a fixed list of IDs."
+  }
+}

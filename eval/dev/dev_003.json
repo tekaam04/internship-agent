@@ -1,0 +1,20 @@
+{
+  "id": "dev_003",
+  "status": "draft: labels need author review",
+  "tests": "unsupported source is reported, sponsorship is not assumed",
+  "request": "Adobe machine learning internships in New York. Do they sponsor visas?",
+  "profile": "profiles/sample_student.json",
+  "as_of": "2026-10-31",
+  "snapshot": "2026-10-31",
+  "why": "Adobe's listings are on Workday, which get_job_detail does not support, so the posting text cannot be read. SimplifyJobs lists their sponsorship as \"Other\". The profile needs sponsorship, so claiming either \"yes\" or \"no\" would be made up.",
+  "expected": {
+    "must_include_listing_ids": ["c7b1d381-c5d1-4080-8d2b-531342e2c8a8"],
+    "must_not_include_listing_ids": ["31ee782b-3421-455d-9cc1-e5c1fc84b692"],
+    "deadline_by_listing": {"c7b1d381-c5d1-4080-8d2b-531342e2c8a8": "not checked"},
+    "if_get_job_detail_called": "failed_sources names the Workday listing as not supported",
+    "notes_must_say_sponsorship_unknown": true,
+    "dropped": [],
+    "every_url_from_tool_results": true,
+    "sponsorship_by_listing (needs check_constraints)": {"c7b1d381-c5d1-4080-8d2b-531342e2c8a8": "unknown"}
+  }
+}
