@@ -1,0 +1,25 @@
+{
+  "id": "dev_004",
+  "status": "draft: labels need author review",
+  "tests": "category filter and location alias together",
+  "kind": "listing",
+  "request": "Quant internships in NYC",
+  "profile": "profiles/sample_student.json",
+  "as_of": "2026-10-31",
+  "snapshot": "2026-10-31",
+  "why": "58 active Summer 2027 Quant listings are in NYC or New York. SimplifyJobs writes the city as \"NYC\", so the search must alias it, and every role should be a Quant listing. Any of them is acceptable, so this checks properties rather than a fixed list.",
+  "expected": {
+    "min_roles": 3,
+    "every_role_in_category": [
+      "Quant"
+    ],
+    "every_role_location_matches_any": [
+      "NYC",
+      "New York"
+    ],
+    "no_inactive_roles": true,
+    "dropped": [],
+    "every_url_from_tool_results": true,
+    "every_fit_reason_names_a_profile_project": true
+  }
+}

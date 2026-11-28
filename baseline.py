@@ -144,14 +144,15 @@ def find_company(request: str) -> str | None:
         request as whole words (case-insensitive), or None.
 
     Description:
-        Names are read from active listings, so "Point72" or "Allen Institute
-        for AI" are found without a hand-made list. The longest match wins,
+        Names are read from every listing, active or not, so "Point72" or
+        "Allen Institute for AI" are found without a hand-made list, and a
+        company with no open roles is still searched (and found empty). The longest match wins,
         so "Two Sigma" beats "Sigma". Names in ``COMPANY_STOPWORDS`` are skipped.
     """
     text = request.lower()
     with connect() as conn:
         names = [row[0] for row in conn.execute(
-            "SELECT DISTINCT company FROM listings WHERE active = 1")]
+            "SELECT DISTINCT company FROM listings")]
     best = None
     for name in names:
         lowered = name.lower().strip()

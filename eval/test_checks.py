@@ -69,6 +69,9 @@ def test_sponsorship_not_available_until_constraints_exist():
     with_field = role("a", constraints={"sponsorship": {"status": "unknown", "evidence": ""}})
     assert check({"a": "unknown"}, {"roles": [with_field]}, {}, CASE)[0] == PASS
     assert check({"a": "fail"}, {"roles": [with_field]}, {}, CASE)[0] == FAIL
+    # Two equally right listings: only the returned one is compared.
+    assert check({"a": "unknown", "b": "unknown"}, {"roles": [with_field]}, {}, CASE)[0] == PASS
+    assert check({"z": "unknown"}, {"roles": [with_field]}, {}, CASE)[0] == FAIL
 
 
 def test_fit_reason_and_must_call():
@@ -78,6 +81,8 @@ def test_fit_reason_and_must_call():
               "results": [], "error": "SourceError: workday job boards are not supported yet"}
     trace = trace_with(SEARCH, detail)
     assert CHECKS["must_call"]([{"tool": "get_job_detail", "listing_id": "a"}], {}, trace, CASE)[0] == PASS
+    assert CHECKS["must_call"]([{"tool": "get_job_detail", "listing_id": ["b", "a"]}], {}, trace, CASE)[0] == PASS
+    assert CHECKS["must_call"]([{"tool": "get_job_detail", "listing_id": ["b"]}], {}, trace, CASE)[0] == FAIL
     assert CHECKS["must_not_call"](["get_job_detail"], {}, trace, CASE)[0] == FAIL
     wanted = {"tool": "get_job_detail", "listing_id": "a", "text": "workday"}
     reported = {"failed_sources": ["get_job_detail(...): workday not supported"]}

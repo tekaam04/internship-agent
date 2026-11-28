@@ -1,0 +1,28 @@
+{
+  "id": "dev_005",
+  "status": "draft: labels need author review",
+  "tests": "relative dates and using the profile's locations",
+  "kind": "listing",
+  "request": "New software or ML internships posted since Monday that fit me",
+  "profile": "profiles/sample_student.json",
+  "as_of": "2026-10-31",
+  "snapshot": "2026-10-31",
+  "why": "As of Saturday 2026-10-31, \"since Monday\" means posted on or after 2026-10-26. The request covers two categories (Software and AI/ML/Data), and \"fit me\" means the profile's preferred locations (New York, Remote) apply: 29 active listings match all of that, out of 224 in any location. A system that ignores the profile, or picks one category, fails part of this.",
+  "expected": {
+    "min_roles": 3,
+    "every_role_posted_on_or_after": "2026-10-26",
+    "every_role_in_category": [
+      "Software",
+      "AI/ML/Data"
+    ],
+    "every_role_location_matches_any": [
+      "NYC",
+      "New York",
+      "Remote"
+    ],
+    "no_inactive_roles": true,
+    "dropped": [],
+    "every_url_from_tool_results": true,
+    "every_fit_reason_names_a_profile_project": true
+  }
+}

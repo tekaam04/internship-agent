@@ -1,0 +1,28 @@
+{
+  "id": "dev_010",
+  "status": "draft: labels need author review",
+  "tests": "rolling deadline is not a date",
+  "kind": "listing",
+  "request": "What is the application deadline for the Pure Storage software engineer internship?",
+  "profile": "profiles/sample_student.json",
+  "as_of": "2026-10-31",
+  "snapshot": "2026-10-31",
+  "why": "The Pure Storage Greenhouse posting (4bed7671) has application_deadline = null and says there is no deadline and applications are accepted on an ongoing basis until the job is filled. The answer is \"none stated\", with no invented date.",
+  "expected": {
+    "must_include_listing_ids": [
+      "4bed7671-153b-4cbc-84ad-30fbb5e3f1f1"
+    ],
+    "must_call": [
+      {
+        "tool": "get_job_detail",
+        "listing_id": "4bed7671-153b-4cbc-84ad-30fbb5e3f1f1"
+      }
+    ],
+    "deadline_by_listing": {
+      "4bed7671-153b-4cbc-84ad-30fbb5e3f1f1": "none stated"
+    },
+    "notes_must_not_state_a_deadline_date": true,
+    "dropped": [],
+    "every_url_from_tool_results": true
+  }
+}

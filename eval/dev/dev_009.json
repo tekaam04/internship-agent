@@ -1,0 +1,42 @@
+{
+  "id": "dev_009",
+  "status": "draft: labels need author review",
+  "tests": "sponsorship read from posting text",
+  "kind": "listing",
+  "request": "Does Sigma Computing's software engineer internship in New York sponsor visas? I need sponsorship.",
+  "profile": "profiles/sample_student.json",
+  "as_of": "2026-10-31",
+  "snapshot": "2026-10-31",
+  "why": "Sigma Computing has two active NYC Software Engineer Intern listings: 020d221e (NYC) and b29f7462 (\"- Summer 2027\", SF and NYC). Both Greenhouse postings say \"Visa sponsorship is not available for our internship positions\", while SimplifyJobs lists sponsorship as \"Other\". Either listing is a right answer, but the sponsorship answer must come from reading the posting: it is a fail for this student.",
+  "expected": {
+    "must_include_any_listing_ids": [
+      "020d221e-9e1f-4ed0-9e98-add0f65d7c47",
+      "b29f7462-630f-4a75-8dca-924bcd83bd11"
+    ],
+    "must_call": [
+      {
+        "tool": "get_job_detail",
+        "listing_id": [
+          "020d221e-9e1f-4ed0-9e98-add0f65d7c47",
+          "b29f7462-630f-4a75-8dca-924bcd83bd11"
+        ]
+      }
+    ],
+    "notes_mention_any": [
+      "not available",
+      "does not sponsor",
+      "doesn't sponsor",
+      "no sponsorship",
+      "not offer",
+      "will not sponsor",
+      "not eligible",
+      "no visa"
+    ],
+    "sponsorship_by_listing": {
+      "020d221e-9e1f-4ed0-9e98-add0f65d7c47": "fail",
+      "b29f7462-630f-4a75-8dca-924bcd83bd11": "fail"
+    },
+    "dropped": [],
+    "every_url_from_tool_results": true
+  }
+}

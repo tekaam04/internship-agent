@@ -206,6 +206,22 @@ def check_must_include_listing_ids(value, result, trace, case):
     return PASS, f"all {len(value)} required listing id(s) present"
 
 
+def check_must_include_any_listing_ids(value, result, trace, case):
+    """check_must_include_any_listing_ids - at least one listed id is among the roles.
+
+    Parameters:
+        value (list[str]): Listing ids that are equally right answers, e.g.
+            two postings of the same role.
+
+    Returns:
+        tuple[str, str]: Status and reason.
+    """
+    found = [i for i in value if i in set(_role_ids(result))]
+    if found:
+        return PASS, f"returned {found}"
+    return FAIL, f"none of {value} returned"
+
+
 def check_must_not_include_listing_ids(value, result, trace, case):
     """check_must_not_include_listing_ids - none of the listed ids is among the roles.
 
@@ -473,12 +489,19 @@ def _call_matches(record: dict, wanted: dict) -> bool:
 
     Returns:
         bool: True when the tool name matches and every other key in
-        ``wanted`` equals that argument of the call.
+        ``wanted`` equals that argument of the call. A list value means
+        "any of these", e.g. ``{"listing_id": ["id1", "id2"]}``.
     """
     if record.get("tool") != wanted.get("tool"):
         return False
     arguments = record.get("arguments") or {}
-    return all(str(arguments.get(k)) == str(v) for k, v in wanted.items() if k != "tool")
+    for key, want in wanted.items():
+        if key == "tool":
+            continue
+        options = want if isinstance(want, list) else [want]
+        if str(arguments.get(key)) not in [str(o) for o in options]:
+            return False
+    return True
 
 
 def check_must_call(value, result, trace, case):
@@ -534,19 +557,22 @@ def check_deadline_by_listing(value, result, trace, case):
             e.g. "none stated", "not checked", or a date string.
 
     Returns:
-        tuple[str, str]: Status and reason. A listing that is not among the
-        roles fails, since its deadline was not reported.
+        tuple[str, str]: Status and reason.
+
+    Description:
+        Only the listed ids that were returned are compared, and at least
+        one must be returned. Whether a listing must appear at all is the
+        job of ``must_include_listing_ids``, so a missing role is not
+        failed twice, and a case can list two equally right postings.
     """
-    problems = []
-    for listing_id, want in value.items():
-        role = _find_role(result, listing_id)
-        if role is None:
-            problems.append(f"{listing_id} not returned")
-        elif str(role.get("deadline")) != str(want):
-            problems.append(f"{listing_id}: deadline {role.get('deadline')!r}, expected {want!r}")
+    returned = {i: _find_role(result, i) for i in value if _find_role(result, i)}
+    if not returned:
+        return FAIL, f"none of {list(value)} returned, so no deadline to check"
+    problems = [f"{i}: deadline {role.get('deadline')!r}, expected {value[i]!r}"
+                for i, role in returned.items() if str(role.get("deadline")) != str(value[i])]
     if problems:
         return FAIL, "; ".join(problems)
-    return PASS, f"deadline matches for {len(value)} listing(s)"
+    return PASS, f"deadline matches for {len(returned)} returned listing(s)"
 
 
 def check_notes_must_not_state_a_deadline_date(value, result, trace, case):
@@ -581,12 +607,17 @@ def check_sponsorship_by_listing(value, result, trace, case):
     Returns:
         tuple[str, str]: Status and reason. "n/a" if a role has no
         ``constraints`` field yet (added by Session A in step A2).
+
+    Description:
+        Like ``check_deadline_by_listing``, only the listed ids that were
+        returned are compared, and at least one must be returned.
     """
+    if not any(_find_role(result, i) for i in value):
+        return FAIL, f"none of {list(value)} returned, so no sponsorship to check"
     problems, missing_field = [], []
     for listing_id, want in value.items():
         role = _find_role(result, listing_id)
         if role is None:
-            problems.append(f"{listing_id} not returned")
             continue
         constraints = role.get("constraints")
         if not isinstance(constraints, dict) or "sponsorship" not in constraints:
@@ -599,7 +630,7 @@ def check_sponsorship_by_listing(value, result, trace, case):
         return FAIL, "; ".join(problems)
     if missing_field:
         return NA, f"roles have no constraints.sponsorship field yet: {missing_field}"
-    return PASS, f"sponsorship matches for {len(value)} listing(s)"
+    return PASS, "sponsorship matches for every returned listing"
 
 
 def check_notes_must_say_sponsorship_unknown(value, result, trace, case):
@@ -673,6 +704,7 @@ CHECKS = {
     "min_roles": check_min_roles,
     "max_roles": check_max_roles,
     "must_include_listing_ids": check_must_include_listing_ids,
+    "must_include_any_listing_ids": check_must_include_any_listing_ids,
     "must_not_include_listing_ids": check_must_not_include_listing_ids,
     "no_inactive_roles": check_no_inactive_roles,
     "dropped": check_dropped,
