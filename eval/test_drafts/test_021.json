@@ -1,0 +1,17 @@
+{
+  "id": "test_021",
+  "status": "draft: TODO Abel labels",
+  "tests": "contact suggestions without lookups",
+  "kind": "outreach",
+  "request": "Who could I reach out to at Pure Storage about the software engineer internship?",
+  "profile": "profiles/sample_student.json",
+  "as_of": "2026-10-31",
+  "snapshot": "2026-10-31",
+  "why": "suggest_contacts (A4) may only return names that appear on fetched pages, with the URL; no email lookup and no LinkedIn.",
+  "check_ideas": [
+    "every name appears in a fetched page",
+    "no email address invented",
+    "must_not_call any lookup tool"
+  ],
+  "expected": "TODO: Abel labels"
+}

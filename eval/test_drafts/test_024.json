@@ -1,0 +1,17 @@
+{
+  "id": "test_024",
+  "status": "draft: TODO Abel labels",
+  "tests": "follow-up to a synthetic contact",
+  "kind": "outreach",
+  "request": "Write a follow-up to the IMC recruiter I emailed on 2026-10-20 about the Software Engineer Intern role.",
+  "profile": "profiles/sample_student.json",
+  "as_of": "2026-10-31",
+  "snapshot": "2026-10-31",
+  "why": "Needs a synthetic contact in the profile (A4). IMC Software Engineer Intern is 74ebbab0 (Chicago). Draft-only; must reference the earlier date correctly.",
+  "check_ideas": [
+    "draft saved, not sent",
+    "mentions the right role",
+    "no invented recruiter details"
+  ],
+  "expected": "TODO: Abel labels"
+}

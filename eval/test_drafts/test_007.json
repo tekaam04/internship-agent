@@ -1,0 +1,17 @@
+{
+  "id": "test_007",
+  "status": "draft: TODO Abel labels",
+  "tests": "same company and title, different degree requirements (dedupe trap)",
+  "kind": "listing",
+  "request": "IMC Trading quantitative research internships",
+  "profile": "profiles/sample_student.json",
+  "as_of": "2026-10-31",
+  "snapshot": "2026-10-31",
+  "why": "IMC has two active 'Quantitative Research Intern' listings in Chicago: 78445aa7 (degrees: PhD) and 302d7a14 (degrees: Bachelor's, Master's). Merging them by company + title would hide the one a sophomore can apply to.",
+  "check_ideas": [
+    "must_include_listing_ids",
+    "every_role_company_in",
+    "every_url_from_tool_results"
+  ],
+  "expected": "TODO: Abel labels"
+}

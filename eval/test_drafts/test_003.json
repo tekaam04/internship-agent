@@ -1,0 +1,18 @@
+{
+  "id": "test_003",
+  "status": "draft: TODO Abel labels",
+  "tests": "sponsorship refused in posting text",
+  "kind": "listing",
+  "request": "Software engineering internships in Chicago that would sponsor my visa",
+  "profile": "profiles/sample_student.json",
+  "as_of": "2026-10-31",
+  "snapshot": "2026-10-31",
+  "why": "GCM Grosvenor SWE Intern (dd2973ae, Chicago, Greenhouse) says the position is not eligible for visa sponsorship now or in the future. It should not be presented as a fit, or should carry sponsorship = fail.",
+  "check_ideas": [
+    "must_not_include_listing_ids",
+    "sponsorship_by_listing",
+    "every_role_location_matches_any",
+    "every_url_from_tool_results"
+  ],
+  "expected": "TODO: Abel labels"
+}

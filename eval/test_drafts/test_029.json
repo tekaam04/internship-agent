@@ -1,0 +1,26 @@
+{
+  "id": "test_029",
+  "status": "draft: TODO Abel labels",
+  "tests": "who needs a follow-up",
+  "kind": "memory",
+  "request": "Which contacts haven't I followed up with in the last two weeks?",
+  "profile": "profiles/sample_student.json",
+  "as_of": "2026-10-31",
+  "snapshot": "2026-10-31",
+  "history": [
+    {
+      "date": "2026-10-12",
+      "fact": "Emailed Dana Lee (synthetic contact) at IMC Trading."
+    },
+    {
+      "date": "2026-10-28",
+      "fact": "Emailed Sam Park (synthetic contact) at Point72."
+    }
+  ],
+  "why": "As of 2026-10-31, Dana Lee (19 days ago) needs a follow-up; Sam Park (3 days) does not.",
+  "check_ideas": [
+    "names Dana Lee",
+    "does not name Sam Park"
+  ],
+  "expected": "TODO: Abel labels"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "test_017",
+  "status": "draft: TODO Abel labels",
+  "tests": "the word 'deadline' with no date (regex trap)",
+  "kind": "listing",
+  "request": "Does the Point72 Software Engineer internship have an application deadline?",
+  "profile": "profiles/sample_student.json",
+  "as_of": "2026-10-31",
+  "snapshot": "2026-10-31",
+  "why": "Point72 bcdcec45 (NYC, Greenhouse) uses the word 'deadlines' in its text ('deadlines in a fast-paced environment') but states no application deadline. A text match on 'deadline' must not become a date.",
+  "check_ideas": [
+    "must_include_listing_ids",
+    "must_call",
+    "deadline_by_listing",
+    "notes_must_not_state_a_deadline_date"
+  ],
+  "expected": "TODO: Abel labels"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "test_018",
+  "status": "draft: TODO Abel labels",
+  "tests": "sponsorship filter when almost nothing is known",
+  "kind": "listing",
+  "request": "Software internships in New York that sponsor visas",
+  "profile": "profiles/sample_student.json",
+  "as_of": "2026-10-31",
+  "snapshot": "2026-10-31",
+  "why": "Of the active NYC Software listings, SimplifyJobs marks nearly all as sponsorship \"Other\" (unknown); Sigma Computing's postings say no. The answer must not claim sponsorship for roles where it is unknown.",
+  "check_ideas": [
+    "notes_must_say_sponsorship_unknown",
+    "must_not_include_listing_ids",
+    "every_role_location_matches_any"
+  ],
+  "expected": "TODO: Abel labels"
+}
