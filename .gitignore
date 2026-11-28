@@ -6,3 +6,7 @@ __pycache__/
 .venv/
 *.pyc
 .DS_Store
+
+# Private working guide (not committed)
+BUILD_GUIDE.md
+data/traces.db

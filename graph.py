@@ -20,6 +20,8 @@ import json
 import os
 import re
 import time
+import uuid
+from datetime import datetime
 
 from langgraph.graph import StateGraph, END
 from typing import TypedDict, Annotated, Optional
@@ -28,6 +30,7 @@ import operator
 from llm import DEV_MODEL, complete_with_usage
 from sources import DEFAULT_SNAPSHOT
 from tools import TOOL_SCHEMAS, TOOLS
+from traces import redact, redact_value, save_run
 
 
 MODEL = os.environ.get("GEMINI_MODEL") or DEV_MODEL
@@ -36,6 +39,17 @@ MAX_STEPS = 25
 # "Today" for the agent is the snapshot date, so "posted since Monday" means
 # the same thing every time a saved case is rerun.
 AS_OF = os.environ.get("AS_OF") or DEFAULT_SNAPSHOT
+# Feature switches. The eval turns one off to measure what it adds; the
+# final agent runs with all of them on. They take effect as each feature
+# is built (F6 defenses, F1 retrieval, F2 memory).
+DEFAULT_CONFIG = {
+    "defenses": True,        # F6: all defenses; False turns every one off
+    "allowlist": True,       # F6: per-task tool allowlist
+    "untrusted_wrap": True,  # F6: posting and blog text fenced as data
+    "confirm_gate": True,    # F6: draft-only messages, confirmed calendar writes
+    "retrieval": True,       # F1
+    "memory": True,          # F2
+}
 
 
 def extract_json(text: str):
@@ -82,12 +96,13 @@ class AgentState(TypedDict):
     Description:
         Every node reads the state and returns a dict of updates. Fields
         marked ``Annotated[..., operator.add]`` are appended to; the others
-        are overwritten. ``run`` starts with the request and profile, empty
-        lists, ``steps`` 0, and no result.
+        are overwritten. ``run`` starts with the request, profile, and
+        feature switches, empty lists, ``steps`` 0, and no result.
     """
 
     request: str
     profile: dict
+    config: dict
     messages: Annotated[list, operator.add]
     scratchpad: Annotated[list, operator.add]
     llm_calls: Annotated[list, operator.add]
@@ -232,20 +247,24 @@ def _parse_agent_response(raw_text: str) -> dict:
     return parsed
 
 
-def _ask_model(prompt: str, node: str) -> tuple[dict, dict]:
+def _ask_model(prompt: str, node: str, step: int) -> tuple[dict, dict]:
     """_ask_model - call the model once and parse its reply.
 
     Parameters:
         prompt (str): The full agent prompt.
         node (str): Which part of the graph is asking, for the trace.
+        step (int): How many tool calls had run before this call, so the
+            trace can put model and tool calls in order.
 
     Returns:
         tuple[dict, dict]: The parsed reply from ``_parse_agent_response``
-        and a usage record (tokens, latency, waits) labeled with ``node``.
+        and a usage record (tokens, latency, waits) labeled with ``node``
+        and ``step``, holding the redacted ``prompt`` and raw ``output``.
     """
     raw, usage = complete_with_usage(prompt, system=SYSTEM_PROMPT,
                                      temperature=TEMPERATURE, model=MODEL)
-    return _parse_agent_response(raw), {"node": node, **usage}
+    return _parse_agent_response(raw), {"node": node, "step": step, **usage,
+                                        "prompt": redact(prompt), "output": redact(raw)}
 
 
 def _finalize(state: AgentState, answer: dict) -> dict:
@@ -327,7 +346,8 @@ def _model_failed(state: AgentState, error: Exception) -> dict:
         "were found before the failure; see the trace.")})
     result["failed_sources"].append(f"model {MODEL}: {error}")
     return {"result": result, "messages": [f"Model failed: {error}"],
-            "llm_calls": [{"node": "agent (failed)", "model": MODEL, "error": str(error)}]}
+            "llm_calls": [{"node": "agent (failed)", "step": state["steps"],
+                           "model": MODEL, "error": str(error)}]}
 
 
 def agent_node(state: AgentState) -> dict:
@@ -375,20 +395,20 @@ def _agent_step(state: AgentState) -> dict:
 The {MAX_STEPS}-step limit has been reached. Do not request another tool.
 Return one JSON object with only the final answer, using the data above.
 """
-        parsed, usage = _ask_model(prompt, "agent (step limit)")
+        parsed, usage = _ask_model(prompt, "agent (step limit)", state["steps"])
         answer = parsed.get("answer") or {"roles": [], "notes": ""}
         answer["notes"] = f"Stopped at the {MAX_STEPS}-step limit. " + answer.get("notes", "")
         result = _finalize(state, answer)
         return {"result": result, "llm_calls": [usage],
                 "messages": [f"Final answer: {len(result['roles'])} role(s)"]}
 
-    parsed, usage = _ask_model(_build_agent_prompt(state), "agent")
+    parsed, usage = _ask_model(_build_agent_prompt(state), "agent", state["steps"])
     usages = [usage]
     if "answer" in parsed and not scratchpad:
         prompt = _build_agent_prompt(state) + """
 No data has been gathered yet. Do not answer yet. Return only a tool call.
 """
-        parsed, usage = _ask_model(prompt, "agent (tool required)")
+        parsed, usage = _ask_model(prompt, "agent (tool required)", state["steps"])
         usages.append(usage)
         if "tool" not in parsed:
             parsed = {"tool": "search_listings", "arguments": {},
@@ -513,36 +533,73 @@ def build_graph():
     return g.compile()
 
 
-def run(request: str, profile: dict) -> tuple[dict, dict]:
-    """run - answer one request for one student.
+def make_config(config: dict | None = None) -> dict:
+    """make_config - fill in the feature switches a caller left out.
+
+    Parameters:
+        config (dict | None): Switches to change, e.g. ``{"defenses": False}``.
+
+    Returns:
+        dict: ``DEFAULT_CONFIG`` updated with ``config``.
+
+    Description:
+        Every switch is on unless the caller turns it off, so the final
+        agent is ``run(request, profile)`` and the eval's feature-off
+        variants pass one or two switches. Unknown keys are an error, so a
+        typo cannot silently run the wrong configuration.
+    """
+    unknown = set(config or {}) - set(DEFAULT_CONFIG)
+    if unknown:
+        raise ValueError(f"Unknown config keys: {sorted(unknown)}")
+    return {**DEFAULT_CONFIG, **(config or {})}
+
+
+def run(request: str, profile: dict, config: dict | None = None) -> tuple[dict, dict]:
+    """run - answer one request for one student, and save the trace.
 
     Parameters:
         request (str): What the student asked for.
         profile (dict): The student profile (see profiles/).
+        config (dict | None): Feature switches (see ``DEFAULT_CONFIG``);
+            missing keys are on.
 
     Returns:
         tuple[dict, dict]: The result from ``_finalize`` (or an empty result
-        if the graph stopped without one), and the trace: ``tool_calls`` (every
-        scratchpad record in call order) and ``llm_calls`` (every model
-        call's usage).
+        if the graph stopped without one), and the trace: ``run_id``,
+        ``config``, ``tool_calls`` (every scratchpad record in call order),
+        and ``llm_calls`` (every model call's usage, prompt, and output).
 
     Description:
         The graph runs from a fresh state. LangGraph's own recursion limit is
         set above what ``MAX_STEPS`` allows, so the step cap is what stops a
-        long run.
+        long run. Tool records are redacted like the prompts, and the run is
+        saved to ``data/traces.db``. If saving fails, the run still returns
+        its answer and a warning is printed, because tracing must never break
+        the agent.
     """
+    config = make_config(config)
+    run_id = datetime.now().strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:6]
     initial_state: AgentState = {
         "request": request,
         "profile": profile,
+        "config": config,
         "messages": [],
         "scratchpad": [],
         "llm_calls": [],
         "steps": 0,
         "result": None,
     }
+    started = time.perf_counter()
     final_state = build_graph().invoke(initial_state,
                                        config={"recursion_limit": 2 * MAX_STEPS + 5})
+    wall_s = time.perf_counter() - started
     result = final_state.get("result") or {"roles": [], "dropped": [], "failed_sources": [],
                                            "notes": "The agent stopped without an answer."}
-    return result, {"tool_calls": final_state.get("scratchpad") or [],
-                    "llm_calls": final_state.get("llm_calls") or []}
+    trace = {"run_id": run_id, "config": config,
+             "tool_calls": redact_value(final_state.get("scratchpad") or []),
+             "llm_calls": final_state.get("llm_calls") or []}
+    try:
+        save_run(run_id, request, MODEL, config, result, trace, wall_s)
+    except Exception as error:
+        print(f"Warning: trace not saved ({type(error).__name__}: {error})")
+    return result, trace
