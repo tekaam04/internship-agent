@@ -4,10 +4,10 @@
   "tests": "Atlanta search must not pull LA",
   "kind": "listing",
   "request": "Software internships in Atlanta",
-  "profile": "profiles/sample_student.json",
+  "profile": "profiles/freshman_remote.json",
   "as_of": "2026-10-31",
   "snapshot": "2026-10-31",
-  "why": "17 active Summer 2027 Software listings include Atlanta. Mirror of dev_007.",
+  "why": "Retargeted to freshman_remote (prefers Remote). The request names Atlanta, which overrides the profile. 17 active Summer 2027 Software listings include Atlanta. Mirror of dev_007 (LA) with a different student.",
   "check_ideas": [
     "min_roles",
     "every_role_location_matches_any",
