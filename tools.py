@@ -15,7 +15,8 @@ import json
 import re
 from datetime import date, datetime, timezone
 
-from constraints import LOCATION_ALIASES, sentences
+from constraints import sentences
+from locations import location_matches
 from db import connect
 from outreach import OUTREACH_SCHEMAS, OUTREACH_TOOLS
 from sources import SourceError, greenhouse_job
@@ -28,29 +29,6 @@ DESCRIPTION_CHARS = 4000
 # Words that mark a sentence about who may apply (see eligibility_sentences).
 _ELIGIBILITY = re.compile(r"sponsor|visa|citizen|work authori[sz]|authorized to work|"
                           r"security clearance|graduat|ph\.?d|bachelor|undergrad", re.I)
-
-
-def _location_patterns(location: str) -> list[str]:
-    """_location_patterns - SQL LIKE patterns that match a location filter.
-
-    Parameters:
-        location (str): The location the model asked for, e.g. "New York".
-
-    Returns:
-        list[str]: Lowercase patterns; a listing matches if any one does.
-
-    Description:
-        SimplifyJobs writes some cities as short codes ("NYC" in 427 active
-        listings, "New York, NY" in 5). A code is matched only as a whole
-        list element ('"la"'), so "LA" does not match "Atlanta".
-    """
-    wanted = location.strip().lower()
-    codes = {code.lower() for code in LOCATION_ALIASES.values()}
-    patterns = [] if wanted in codes else [f"%{wanted}%"]
-    for name, code in LOCATION_ALIASES.items():
-        if name in wanted or wanted == code.lower():
-            patterns += [f"%{name}%", f'%"{code.lower()}"%']
-    return list(dict.fromkeys(patterns))
 
 
 def _posted_date(timestamp: int | None) -> str | None:
@@ -66,8 +44,8 @@ def search_listings(arguments: dict, context: dict | None = None) -> list[dict]:
     Parameters:
         arguments (dict): Any of ``keywords`` (words that must all appear in
             the title or company), ``category`` (e.g. "Software", matched as
-            a substring), ``location`` (substring of any location, e.g.
-            "New York" or "Remote"), ``posted_after`` (YYYY-MM-DD,
+            a substring), ``location`` (a city, state, country,
+            or "Remote", e.g. "New York", "California", "Canada"), ``posted_after`` (YYYY-MM-DD,
             inclusive), ``term`` (default "Summer 2027"), and ``limit``
             (default 20, at most 50).
         context (dict | None): Not used; every tool accepts it.
@@ -84,8 +62,8 @@ def search_listings(arguments: dict, context: dict | None = None) -> list[dict]:
 
     Description:
         Only active listings are searched. Matching is case-insensitive.
-        The filters are applied in SQL, so the model never sees the full
-        listings table.
+        The model never sees the full listings table. A location can be a
+        city, state, country, or "Remote" (see locations.py).
     """
     clauses, params = ["active = 1"], []
 
@@ -101,10 +79,6 @@ def search_listings(arguments: dict, context: dict | None = None) -> list[dict]:
         clauses.append("LOWER(category) LIKE ?")
         params.append(f"%{str(arguments['category']).lower()}%")
 
-    if arguments.get("location"):
-        patterns = _location_patterns(str(arguments["location"]))
-        clauses.append("(" + " OR ".join(["LOWER(locations) LIKE ?"] * len(patterns)) + ")")
-        params += patterns
 
     if arguments.get("posted_after"):
         try:
@@ -123,12 +97,20 @@ def search_listings(arguments: dict, context: dict | None = None) -> list[dict]:
         raise ValueError("limit must be a positive integer")
     limit = min(limit, MAX_SEARCH_LIMIT)
 
-    # Read extra rows so the list still has ``limit`` entries after merging
-    # duplicates.
+    # The location filter runs in Python with locations.location_matches,
+    # the same matcher check_location uses, so search and verdict agree. All
+    # other filters run in SQL first; the active Summer 2027 pool is a few
+    # thousand rows, so this stays fast.
     sql = (f"SELECT * FROM listings WHERE {' AND '.join(clauses)} "
-           "ORDER BY date_posted DESC, company LIMIT ?")
+           "ORDER BY date_posted DESC, company")
     with connect() as conn:
-        rows = conn.execute(sql, params + [limit * 3]).fetchall()
+        rows = conn.execute(sql, params).fetchall()
+    if arguments.get("location"):
+        place = str(arguments["location"])
+        rows = [row for row in rows if location_matches(place, json.loads(row["locations"]))]
+    # Extra rows are kept so the list still has ``limit`` entries after
+    # merging duplicates.
+    rows = rows[:limit * 3]
     return merge_duplicates([{
         "listing_id": row["id"], "company": row["company"], "title": row["title"],
         "category": row["category"], "locations": json.loads(row["locations"]),
@@ -249,7 +231,7 @@ TOOL_SCHEMAS = [
                            "category": {"type": "string",
                                         "description": "One of: Software, AI/ML/Data, Hardware, Product, Quant."},
                            "location": {"type": "string",
-                                        "description": "Part of a location, e.g. 'New York' or 'Remote'."},
+                                        "description": "One place: a city, US state, country, or 'Remote', e.g. 'New York', 'California', 'Canada', 'Remote'."},
                            "posted_after": {"type": "string",
                                             "description": "Only listings posted on or after this date, YYYY-MM-DD."},
                            "term": {"type": "string", "description": "Default 'Summer 2027'."},

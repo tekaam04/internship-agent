@@ -21,11 +21,10 @@ from __future__ import annotations
 import json
 import re
 
+from locations import location_matches
+
 PASS, FAIL, UNKNOWN = "pass", "fail", "unknown"
 
-# Full city name -> the short code SimplifyJobs uses for it ("NYC" in 427
-# active listings, "New York, NY" in 5). tools.py uses the same table.
-LOCATION_ALIASES = {"new york": "NYC", "san francisco": "SF", "los angeles": "LA"}
 
 # Sentences that refuse sponsorship. Checked before _SPONSOR_YES, because
 # "we do not offer sponsorship" also contains "offer sponsorship".
@@ -159,31 +158,6 @@ def check_class_year(profile: dict, row: dict, description: str | None) -> dict:
         return {"status": PASS,
                 "evidence": f"SimplifyJobs degrees include {', '.join(degrees)}; no graduation year stated"}
     return {"status": UNKNOWN, "evidence": "no degree or graduation year stated"}
-
-
-def location_matches(wanted: str, locations: list[str]) -> bool:
-    """location_matches - does any listing location match one wanted place?
-
-    Parameters:
-        wanted (str): A place, e.g. "New York", "NYC", or "Remote".
-        locations (list[str]): The listing's locations.
-
-    Returns:
-        bool: True if a location contains the place's name, or equals its
-        short code exactly (so "LA" does not match "Atlanta").
-    """
-    wanted = wanted.strip().lower()
-    names, codes = {wanted}, set()
-    for name, code in LOCATION_ALIASES.items():
-        if name in wanted or wanted == code.lower():
-            names.add(name)
-            codes.add(code.lower())
-    if wanted in {c.lower() for c in LOCATION_ALIASES.values()}:
-        names.discard(wanted)
-    for place in (p.strip().lower() for p in locations):
-        if place in codes or any(n in place for n in names):
-            return True
-    return False
 
 
 def check_location(profile: dict, row: dict) -> dict:
