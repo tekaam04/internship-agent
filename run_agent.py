@@ -110,6 +110,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Run the internship agent on one request.")
     parser.add_argument("request")
     parser.add_argument("--profile", type=Path, default=DEFAULT_PROFILE)
+    parser.add_argument("--confirm", action="store_true",
+                        help="I confirm: the agent may write calendar events in this run")
     args = parser.parse_args()
 
     try:
@@ -119,7 +121,7 @@ def main() -> None:
     for warning in warnings:
         print(f"Profile warning: {warning}")
     started = time.perf_counter()
-    result, trace = run(args.request, profile)
+    result, trace = run(args.request, profile, {"student_confirmed": args.confirm})
     summary = totals(trace, time.perf_counter() - started)
 
     RUNS.mkdir(exist_ok=True)

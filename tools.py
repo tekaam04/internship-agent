@@ -103,7 +103,7 @@ def search_listings(arguments: dict, context: dict | None = None) -> list[dict]:
     # thousand rows, so this stays fast.
     sql = (f"SELECT * FROM listings WHERE {' AND '.join(clauses)} "
            "ORDER BY date_posted DESC, company")
-    with connect() as conn:
+    with connect(readonly=True) as conn:
         rows = conn.execute(sql, params).fetchall()
     if arguments.get("location"):
         place = str(arguments["location"])
@@ -180,7 +180,7 @@ def get_job_detail(arguments: dict, context: dict | None = None) -> dict:
     listing_id = str(arguments.get("listing_id") or "").strip()
     if not listing_id:
         raise ValueError("listing_id is required")
-    with connect() as conn:
+    with connect(readonly=True) as conn:
         row = conn.execute("SELECT * FROM listings WHERE id = ?", (listing_id,)).fetchone()
     if row is None:
         raise ValueError(f"unknown listing_id {listing_id}")

@@ -35,7 +35,7 @@ def known_cities() -> set[str]:
         them, or an empty set if the database has not been built.
     """
     try:
-        with connect() as conn:
+        with connect(readonly=True) as conn:
             rows = conn.execute("SELECT DISTINCT locations FROM listings").fetchall()
     except Exception:
         return set()

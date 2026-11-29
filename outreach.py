@@ -73,7 +73,7 @@ def _company_postings(company: str, limit: int = 2) -> list[tuple[str, dict]]:
         list[tuple[str, dict]]: ``(apply url, greenhouse_job result)`` pairs.
         Postings that fail to load are skipped.
     """
-    with connect() as conn:
+    with connect(readonly=True) as conn:
         rows = conn.execute(
             "SELECT url, company FROM listings WHERE LOWER(company) = LOWER(?) AND active = 1 "
             "AND ats = 'greenhouse' ORDER BY date_posted DESC LIMIT ?", (company, limit)).fetchall()

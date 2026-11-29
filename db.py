@@ -36,13 +36,22 @@ CREATE TABLE IF NOT EXISTS listings (
 """
 
 
-def connect() -> sqlite3.Connection:
+def connect(readonly: bool = False) -> sqlite3.Connection:
     """connect - open the database and make sure the tables exist.
+
+    Parameters:
+        readonly (bool): Open it read-only. The agent's tools use this, so
+            no tool can change the listings even if asked to (F6: each tool
+            gets only the permissions it needs). Loading uses read-write.
 
     Returns:
         sqlite3.Connection: A connection whose rows can be read by column
         name.
     """
+    if readonly:
+        conn = sqlite3.connect(f"file:{DB_PATH}?mode=ro", uri=True)
+        conn.row_factory = sqlite3.Row
+        return conn
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
@@ -93,7 +102,7 @@ def listing_rows(ids: list[str]) -> dict[str, sqlite3.Row]:
     if not ids:
         return {}
     marks = ", ".join("?" * len(ids))
-    with connect() as conn:
+    with connect(readonly=True) as conn:
         rows = conn.execute(f"SELECT * FROM listings WHERE id IN ({marks})", list(ids)).fetchall()
     return {row["id"]: row for row in rows}
 

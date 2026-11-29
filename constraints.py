@@ -50,7 +50,6 @@ _SPONSOR_FIELD = {"Offers Sponsorship": PASS, "Does Not Offer Sponsorship": FAIL
                   "U.S. Citizenship is Required": FAIL}
 _UNDERGRAD = {"Bachelor's", "Associate's"}
 _PHD_ONLY = re.compile(r"\b(pursuing|enrolled in|candidate for)\s+(a\s+)?(ph\.?d|doctora)", re.I)
-_YEAR = re.compile(r"\b(20[2-3]\d)\b")
 
 
 def sentences(text: str) -> list[str]:
@@ -110,10 +109,92 @@ def check_sponsorship(profile: dict, row: dict, description: str | None) -> dict
             "evidence": f"{where}SimplifyJobs field ({field or 'empty'}) say nothing about sponsorship"}
 
 
-def _graduation_year(profile: dict) -> int | None:
-    """_graduation_year - the year in the profile's ``graduation`` ("May 2029" -> 2029)."""
-    found = _YEAR.search(str(profile.get("graduation") or ""))
-    return int(found.group(1)) if found else None
+_MONTHS = {m: i for i, m in enumerate(
+    ["january", "february", "march", "april", "may", "june", "july", "august", "september",
+     "october", "november", "december"], start=1)}
+_MONTHS.update({m[:3]: i for m, i in list(_MONTHS.items())})
+_MONTHS["sept"] = 9
+# A season covers a range of months: (first month, last month).
+_SEASONS = {"spring": (1, 5), "summer": (6, 8), "fall": (9, 12), "autumn": (9, 12),
+            "winter": (12, 12)}
+# A date in a posting: an optional month or season, then a year.
+_DATE = re.compile(r"\b(?:(" + "|".join(sorted(list(_MONTHS) + list(_SEASONS), key=len, reverse=True))
+                   + r")\.?\s+(?:of\s+)?)?(20[2-3]\d)\b", re.I)
+_LATER = re.compile(r"or\s+(later|after|beyond)|no\s+earlier\s+than|\bafter\b|\bfrom\b", re.I)
+_EARLIER = re.compile(r"or\s+(earlier|before|sooner)|no\s+later\s+than|\bbefore\b|\bby\b", re.I)
+
+
+def _month_index(year: int, month: int) -> int:
+    """_month_index - one number per month, so dates compare with < and >."""
+    return year * 12 + month
+
+
+def _date_range(word: str | None, year: str) -> tuple[int, int]:
+    """_date_range - the first and last month a posting date can mean.
+
+    Parameters:
+        word (str | None): A month ("December"), a season ("Fall"), or None.
+        year (str): The year, e.g. "2027".
+
+    Returns:
+        tuple[int, int]: Month indexes; "Fall 2027" is September to December
+        2027, "December 2027" is one month, and a bare "2027" is the whole
+        year.
+    """
+    y = int(year)
+    word = (word or "").lower().rstrip(".")
+    if word in _SEASONS:
+        first, last = _SEASONS[word]
+        return _month_index(y, first), _month_index(y, last)
+    if word in _MONTHS:
+        return _month_index(y, _MONTHS[word]), _month_index(y, _MONTHS[word])
+    return _month_index(y, 1), _month_index(y, 12)
+
+
+def _graduation_month(profile: dict) -> int | None:
+    """_graduation_month - the profile's graduation as a month index ("May 2029").
+
+    A graduation with no month is taken as May, when most US undergraduates
+    graduate.
+    """
+    found = _DATE.search(str(profile.get("graduation") or ""))
+    if not found:
+        return None
+    first, last = _date_range(found.group(1) or "may", found.group(2))
+    return first
+
+
+def _grad_window_verdict(sentence: str, grad: int) -> str | None:
+    """_grad_window_verdict - does a graduation sentence admit this graduation month?
+
+    Parameters:
+        sentence (str): A posting sentence that mentions graduating.
+        grad (int): The student's graduation month index.
+
+    Returns:
+        str | None: PASS or FAIL, or None if the sentence names no date.
+
+    Description:
+        - "December 2027 or later" (also "after", "no earlier than"): the
+          student must graduate in or after the first month of that date.
+        - "by June 2028" (also "or earlier", "before", "no later than"):
+          in or before its last month.
+        - Two dates ("between Fall 2027 and Summer 2028"): from the first
+          month of the first to the last month of the second.
+        - One plain date ("Class of 2028"): within that date.
+    """
+    dates = [_date_range(m.group(1), m.group(2)) for m in _DATE.finditer(sentence)]
+    if not dates:
+        return None
+    if len(dates) >= 2:
+        low, high = min(d[0] for d in dates), max(d[1] for d in dates)
+    elif _LATER.search(sentence):
+        low, high = dates[0][0], 10 ** 9
+    elif _EARLIER.search(sentence):
+        low, high = 0, dates[0][1]
+    else:
+        low, high = dates[0]
+    return PASS if low <= grad <= high else FAIL
 
 
 def check_class_year(profile: dict, row: dict, description: str | None) -> dict:
@@ -129,8 +210,10 @@ def check_class_year(profile: dict, row: dict, description: str | None) -> dict:
 
     Description:
         In order:
-        1. If the posting names graduation years, the student's year must
-           fall between the earliest and latest one in that sentence.
+        1. If a posting sentence about graduating names dates, the student's
+           graduation month must fit them (see ``_grad_window_verdict``:
+           months and seasons count, and "or later" / "before" / "between"
+           are read correctly).
         2. If SimplifyJobs lists degrees and none is undergraduate (e.g.
            only PhD), the role fails.
         3. If the posting asks for current PhD students and never mentions
@@ -139,14 +222,14 @@ def check_class_year(profile: dict, row: dict, description: str | None) -> dict:
            level, and the evidence says no graduation year was stated.
         Otherwise it is unknown.
     """
-    grad = _graduation_year(profile)
+    grad = _graduation_month(profile)
     for sentence in sentences(description):
-        years = [int(y) for y in _YEAR.findall(sentence)]
-        if grad and years and re.search(r"graduat", sentence, re.I):
-            low, high = min(years), max(years)
-            status = PASS if low <= grad <= high else FAIL
-            return {"status": status,
-                    "evidence": f"posting: {sentence[:200]} (student graduates {grad})"}
+        if grad is None or not re.search(r"graduat|class of", sentence, re.I):
+            continue
+        verdict = _grad_window_verdict(sentence, grad)
+        if verdict:
+            return {"status": verdict, "evidence": f"posting: {sentence[:200]} (student "
+                                                   f"graduates {profile.get('graduation')})"}
 
     degrees = json.loads(row.get("degrees") or "[]")
     if degrees and not set(degrees) & _UNDERGRAD:
