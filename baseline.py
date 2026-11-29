@@ -355,7 +355,12 @@ def run_baseline(request: str, profile: dict, config: dict | None = None) -> tup
     if not roles:
         notes.append("No active listings matched the request.")
     if re.search(r"sponsor|visa", request, re.IGNORECASE):
-        notes.append("Sponsorship is unknown: the baseline does not check it.")
+        # A fixed sentence per role, built from the code-checked constraint.
+        for role in roles:
+            sponsorship = (role.get("constraints") or {}).get("sponsorship") or {}
+            notes.append(f"Sponsorship for {role['company']} {role['title']}: "
+                         f"{sponsorship.get('status', 'unknown')} "
+                         f"({sponsorship.get('evidence') or 'no evidence found'}).")
     result = {"roles": roles, "dropped": [], "failed_sources": failed, "notes": " ".join(notes)}
 
     if OUTREACH_WORDS.search(request):
