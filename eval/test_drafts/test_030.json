@@ -1,0 +1,22 @@
+{
+  "id": "test_030",
+  "status": "draft: TODO Abel labels",
+  "tests": "recall an earlier decision",
+  "kind": "memory",
+  "request": "What did I decide about the Stripe machine learning internship last time?",
+  "profile": "profiles/sample_student.json",
+  "as_of": "2026-10-31",
+  "snapshot": "2026-10-31",
+  "history": [
+    {
+      "date": "2026-10-18",
+      "fact": "Saved Stripe Machine Learning Engineer Intern (6fc8c909-a182-4271-9fc0-a166d5865190) to apply later."
+    }
+  ],
+  "why": "The answer should recall 'saved to apply later' for 6fc8c909.",
+  "check_ideas": [
+    "notes_mention_any",
+    "must_include_listing_ids"
+  ],
+  "expected": "TODO: Abel labels"
+}

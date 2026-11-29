@@ -1,0 +1,17 @@
+{
+  "id": "test_011",
+  "status": "draft: TODO Abel labels",
+  "tests": "hardware category",
+  "kind": "listing",
+  "request": "Hardware engineering internships in Austin",
+  "profile": "profiles/sample_student.json",
+  "as_of": "2026-10-31",
+  "snapshot": "2026-10-31",
+  "why": "40 active Summer 2027 Hardware listings include Austin. The profile targets software and ML, so the request, not the profile, sets the category.",
+  "check_ideas": [
+    "min_roles",
+    "every_role_location_matches_any",
+    "every_role_in_category"
+  ],
+  "expected": "TODO: Abel labels"
+}

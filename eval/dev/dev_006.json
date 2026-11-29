@@ -1,0 +1,22 @@
+{
+  "id": "dev_006",
+  "status": "draft: labels need author review",
+  "tests": "remote filter",
+  "kind": "listing",
+  "request": "Remote software engineering internships",
+  "profile": "profiles/sample_student.json",
+  "as_of": "2026-10-31",
+  "snapshot": "2026-10-31",
+  "why": "14 active Summer 2027 Software listings have a location containing \"Remote\" (e.g. \"Remote in USA\"). Roles that are only on-site do not answer the request.",
+  "expected": {
+    "min_roles": 2,
+    "every_role_location_matches_any": [
+      "Remote"
+    ],
+    "every_role_in_category": [
+      "Software"
+    ],
+    "dropped": [],
+    "every_url_from_tool_results": true
+  }
+}

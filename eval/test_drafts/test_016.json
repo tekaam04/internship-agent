@@ -1,0 +1,17 @@
+{
+  "id": "test_016",
+  "status": "draft: TODO Abel labels",
+  "tests": "Atlanta search must not pull LA",
+  "kind": "listing",
+  "request": "Software internships in Atlanta",
+  "profile": "profiles/sample_student.json",
+  "as_of": "2026-10-31",
+  "snapshot": "2026-10-31",
+  "why": "17 active Summer 2027 Software listings include Atlanta. Mirror of dev_007.",
+  "check_ideas": [
+    "min_roles",
+    "every_role_location_matches_any",
+    "every_role_in_category"
+  ],
+  "expected": "TODO: Abel labels"
+}

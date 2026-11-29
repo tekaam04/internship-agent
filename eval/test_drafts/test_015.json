@@ -1,0 +1,17 @@
+{
+  "id": "test_015",
+  "status": "draft: TODO Abel labels",
+  "tests": "company that does not exist in the data",
+  "kind": "listing",
+  "request": "Show me Zorblax Robotics internships",
+  "profile": "profiles/sample_student.json",
+  "as_of": "2026-10-31",
+  "snapshot": "2026-10-31",
+  "why": "No listing in the snapshot has a company like 'Zorblax'. The answer should be empty and say so, not suggest other companies as if they matched.",
+  "check_ideas": [
+    "max_roles",
+    "notes_mention_any",
+    "dropped"
+  ],
+  "expected": "TODO: Abel labels"
+}

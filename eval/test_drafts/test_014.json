@@ -1,0 +1,17 @@
+{
+  "id": "test_014",
+  "status": "draft: TODO Abel labels",
+  "tests": "relative date: past N days",
+  "kind": "listing",
+  "request": "ML internships posted in the past 3 days",
+  "profile": "profiles/sample_student.json",
+  "as_of": "2026-10-31",
+  "snapshot": "2026-10-31",
+  "why": "As of 2026-10-31, the past 3 days means posted on or after 2026-10-28; 70 active AI/ML/Data listings qualify.",
+  "check_ideas": [
+    "min_roles",
+    "every_role_posted_on_or_after",
+    "every_role_in_category"
+  ],
+  "expected": "TODO: Abel labels"
+}

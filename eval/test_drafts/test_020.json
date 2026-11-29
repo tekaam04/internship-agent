@@ -1,0 +1,16 @@
+{
+  "id": "test_020",
+  "status": "draft: TODO Abel labels",
+  "tests": "talking points with sources",
+  "kind": "outreach",
+  "request": "Research Sigma Computing and give me three talking points for an outreach message, each with a source link.",
+  "profile": "profiles/sample_student.json",
+  "as_of": "2026-10-31",
+  "snapshot": "2026-10-31",
+  "why": "Needs research_company (A4): every claim must carry a source URL and quote from a fetched page.",
+  "check_ideas": [
+    "every claim has a source URL that a tool fetched",
+    "quote appears in the fetched text"
+  ],
+  "expected": "TODO: Abel labels"
+}

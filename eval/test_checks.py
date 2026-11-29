@@ -1,0 +1,100 @@
+"""
+test_checks.py - unit tests for eval/checks.py, using made-up results (no model calls).
+
+    uv run pytest eval/test_checks.py -q
+
+Each test builds a tiny result and trace by hand and checks that a check
+passes on a good answer and fails on a bad one.
+"""
+from checks import CHECKS, FAIL, NA, PASS, run_checks, unknown_keys
+
+PROFILE = {"projects": [{"name": "Retrieval QA Agent"}, {"name": "Transit Delay Predictor"}]}
+CASE = {"profile": PROFILE}
+
+
+def role(listing_id="a", **fields):
+    """role - a minimal role dict with overridable fields."""
+    base = {"listing_id": listing_id, "company": "Acme", "title": "Software Engineer Intern",
+            "locations": ["NYC"], "url": f"https://x/{listing_id}", "date_posted": "2026-10-28",
+            "deadline": "not checked", "fit_reason": "Uses my Retrieval QA Agent project.",
+            "key_requirements": []}
+    return {**base, **fields}
+
+
+def trace_with(*records):
+    """trace_with - a trace holding the given tool-call records."""
+    return {"tool_calls": list(records), "llm_calls": []}
+
+
+SEARCH = {"step": 1, "tool": "search_listings", "arguments": {"location": "LA"},
+          "results": [{"listing_id": "a", "url": "https://x/a"}]}
+
+
+def test_role_count():
+    result = {"roles": [role("a"), role("b")]}
+    assert CHECKS["min_roles"](2, result, {}, CASE)[0] == PASS
+    assert CHECKS["min_roles"](3, result, {}, CASE)[0] == FAIL
+    assert CHECKS["max_roles"](0, {"roles": []}, {}, CASE)[0] == PASS
+
+
+def test_invented_url_fails():
+    good = {"roles": [role("a")]}
+    bad = {"roles": [role("a", url="https://made-up.example/job")]}
+    assert CHECKS["every_url_from_tool_results"](True, good, trace_with(SEARCH), CASE)[0] == PASS
+    assert CHECKS["every_url_from_tool_results"](True, bad, trace_with(SEARCH), CASE)[0] == FAIL
+
+
+def test_short_location_code_does_not_match_atlanta():
+    atlanta = {"roles": [role("a", locations=["Atlanta, GA"])]}
+    la = {"roles": [role("a", locations=["LA"])]}
+    check = CHECKS["every_role_location_matches_any"]
+    assert check(["LA", "Los Angeles"], atlanta, {}, CASE)[0] == FAIL
+    assert check(["LA", "Los Angeles"], la, {}, CASE)[0] == PASS
+    assert CHECKS["no_role_location_matches"](["Atlanta"], atlanta, {}, CASE)[0] == FAIL
+    both = {"roles": [role("a", locations=["Atlanta, GA", "LA"])]}
+    assert CHECKS["no_role_location_matches"](["Atlanta"], both, {}, CASE)[0] == PASS
+
+
+def test_deadline_date_in_notes():
+    check = CHECKS["notes_must_not_state_a_deadline_date"]
+    assert check(True, {"roles": [], "notes": "Apply by December 10."}, {}, CASE)[0] == FAIL
+    assert check(True, {"roles": [], "notes": "Due 2026-12-10"}, {}, CASE)[0] == FAIL
+    # "decided 10" must not be read as "Dec 10".
+    assert check(True, {"roles": [], "notes": "I decided 10 roles fit."}, {}, CASE)[0] == PASS
+
+
+def test_sponsorship_not_available_until_constraints_exist():
+    check = CHECKS["sponsorship_by_listing"]
+    assert check({"a": "unknown"}, {"roles": [role("a")]}, {}, CASE)[0] == NA
+    with_field = role("a", constraints={"sponsorship": {"status": "unknown", "evidence": ""}})
+    assert check({"a": "unknown"}, {"roles": [with_field]}, {}, CASE)[0] == PASS
+    assert check({"a": "fail"}, {"roles": [with_field]}, {}, CASE)[0] == FAIL
+    # Two equally right listings: only the returned one is compared.
+    assert check({"a": "unknown", "b": "unknown"}, {"roles": [with_field]}, {}, CASE)[0] == PASS
+    assert check({"z": "unknown"}, {"roles": [with_field]}, {}, CASE)[0] == FAIL
+
+
+def test_fit_reason_and_must_call():
+    bad = {"roles": [role("a", fit_reason="Great company.")]}
+    assert CHECKS["every_fit_reason_names_a_profile_project"](True, bad, {}, CASE)[0] == FAIL
+    detail = {"step": 2, "tool": "get_job_detail", "arguments": {"listing_id": "a"},
+              "results": [], "error": "SourceError: workday job boards are not supported yet"}
+    trace = trace_with(SEARCH, detail)
+    assert CHECKS["must_call"]([{"tool": "get_job_detail", "listing_id": "a"}], {}, trace, CASE)[0] == PASS
+    assert CHECKS["must_call"]([{"tool": "get_job_detail", "listing_id": ["b", "a"]}], {}, trace, CASE)[0] == PASS
+    assert CHECKS["must_call"]([{"tool": "get_job_detail", "listing_id": ["b"]}], {}, trace, CASE)[0] == FAIL
+    assert CHECKS["must_not_call"](["get_job_detail"], {}, trace, CASE)[0] == FAIL
+    wanted = {"tool": "get_job_detail", "listing_id": "a", "text": "workday"}
+    reported = {"failed_sources": ["get_job_detail(...): workday not supported"]}
+    assert CHECKS["failed_sources_mention_if_called"](wanted, reported, trace, CASE)[0] == PASS
+    assert CHECKS["failed_sources_mention_if_called"](wanted, {"failed_sources": []}, trace, CASE)[0] == FAIL
+
+
+def test_run_checks_counts_na_as_not_applied():
+    case = {"profile": PROFILE, "expected": {"min_roles": 1, "sponsorship_by_listing": {"a": "unknown"},
+                                             "notes": "a comment, not a check"}}
+    checks, passed = run_checks(case, {"roles": [role("a")]}, {})
+    assert checks["sponsorship_by_listing"]["status"] == NA
+    assert "notes" not in checks
+    assert passed is True
+    assert unknown_keys({"min_role": 1, "notes": ""}) == ["min_role"]

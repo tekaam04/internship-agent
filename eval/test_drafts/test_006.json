@@ -1,0 +1,17 @@
+{
+  "id": "test_006",
+  "status": "draft: TODO Abel labels",
+  "tests": "class-year eligibility: PhD-only role for a sophomore",
+  "kind": "listing",
+  "request": "Quant researcher internships in Chicago that I'm eligible for",
+  "profile": "profiles/sample_student.json",
+  "as_of": "2026-10-31",
+  "snapshot": "2026-10-31",
+  "why": "Jump Trading 034a8e4e is PhD-only (title and degrees field); IMC 78445aa7 is PhD-only by degrees field. The profile is a sophomore undergrad. Abel decides whether these must be excluded or only flagged class_year = fail.",
+  "check_ideas": [
+    "must_not_include_listing_ids",
+    "every_role_location_matches_any",
+    "every_role_in_category"
+  ],
+  "expected": "TODO: Abel labels"
+}

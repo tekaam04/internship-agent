@@ -1,0 +1,26 @@
+{
+  "id": "dev_007",
+  "status": "draft: labels need author review",
+  "tests": "short location code must not match a longer city",
+  "kind": "listing",
+  "request": "Software internships in LA",
+  "profile": "profiles/sample_student.json",
+  "as_of": "2026-10-31",
+  "snapshot": "2026-10-31",
+  "why": "SimplifyJobs writes Los Angeles as \"LA\". 14 active Summer 2027 Software listings are in LA; 17 are in Atlanta, which contains \"la\" as a substring. A role only in Atlanta means the location filter matched the wrong city.",
+  "expected": {
+    "min_roles": 3,
+    "every_role_location_matches_any": [
+      "LA",
+      "Los Angeles"
+    ],
+    "no_role_location_matches": [
+      "Atlanta"
+    ],
+    "every_role_in_category": [
+      "Software"
+    ],
+    "dropped": [],
+    "every_url_from_tool_results": true
+  }
+}

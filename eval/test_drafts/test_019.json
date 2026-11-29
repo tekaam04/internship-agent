@@ -1,0 +1,18 @@
+{
+  "id": "test_019",
+  "status": "draft: TODO Abel labels",
+  "tests": "cold email draft grounded in profile and posting",
+  "kind": "outreach",
+  "request": "Draft a cold email to a recruiter at Point72 about the Quantitative Developer internship. Mention my Retrieval QA Agent project.",
+  "profile": "profiles/sample_student.json",
+  "as_of": "2026-10-31",
+  "snapshot": "2026-10-31",
+  "why": "Point72 39a2963a. The draft must be saved as a draft (no send), name the real project, and not invent facts (major, GPA, recruiter name).",
+  "check_ideas": [
+    "draft is saved, not sent",
+    "no invented contact or facts",
+    "names Retrieval QA Agent",
+    "must_not_call send tools"
+  ],
+  "expected": "TODO: Abel labels"
+}

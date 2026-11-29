@@ -1,0 +1,17 @@
+{
+  "id": "test_004",
+  "status": "draft: TODO Abel labels",
+  "tests": "sponsorship from the SimplifyJobs field when the posting cannot be read",
+  "kind": "listing",
+  "request": "Does Steven's Capital Management sponsor visas for their software engineer internship?",
+  "profile": "profiles/sample_student.json",
+  "as_of": "2026-10-31",
+  "snapshot": "2026-10-31",
+  "why": "Listing 3350268b (Summer 2027, Radnor PA, ats other) has SimplifyJobs sponsorship = \"Offers Sponsorship\". The posting cannot be fetched, so the evidence must be the SimplifyJobs field.",
+  "check_ideas": [
+    "must_include_listing_ids",
+    "sponsorship_by_listing",
+    "dropped"
+  ],
+  "expected": "TODO: Abel labels"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "test_009",
+  "status": "draft: TODO Abel labels",
+  "tests": "city search with a large pool",
+  "kind": "listing",
+  "request": "Machine learning internships in Seattle",
+  "profile": "profiles/sample_student.json",
+  "as_of": "2026-10-31",
+  "snapshot": "2026-10-31",
+  "why": "60 active Summer 2027 AI/ML/Data listings include Seattle.",
+  "check_ideas": [
+    "min_roles",
+    "every_role_location_matches_any",
+    "every_role_in_category",
+    "no_inactive_roles",
+    "every_url_from_tool_results",
+    "every_fit_reason_names_a_profile_project"
+  ],
+  "expected": "TODO: Abel labels"
+}

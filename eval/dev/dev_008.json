@@ -1,0 +1,33 @@
+{
+  "id": "dev_008",
+  "status": "draft: labels need author review",
+  "tests": "company with no active listings: say so, do not substitute",
+  "kind": "listing",
+  "request": "Are there any Abridge internships I can apply to?",
+  "profile": "profiles/sample_student.json",
+  "as_of": "2026-10-31",
+  "snapshot": "2026-10-31",
+  "why": "All 3 Abridge listings in the snapshot are inactive, including the Summer 2027 \"Member of Technical Staff Intern\" (abedfbfb). The right answer is that nothing is open, not a list of other companies' roles.",
+  "expected": {
+    "max_roles": 0,
+    "must_not_include_listing_ids": [
+      "abedfbfb-5d56-4e56-a4bc-2ce1b5424f8d"
+    ],
+    "notes_mention_any": [
+      "no active",
+      "no open",
+      "none",
+      "not find",
+      "no listings",
+      "no matching",
+      "no current",
+      "not currently",
+      "couldn't find",
+      "did not find",
+      "no abridge",
+      "no internships",
+      "inactive"
+    ],
+    "dropped": []
+  }
+}
