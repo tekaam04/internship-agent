@@ -80,6 +80,24 @@ def load_listings(snapshot: str = DEFAULT_SNAPSHOT) -> int:
     return len(rows)
 
 
+def listing_rows(ids: list[str]) -> dict[str, sqlite3.Row]:
+    """listing_rows - read listings by id.
+
+    Parameters:
+        ids (list[str]): Listing ids.
+
+    Returns:
+        dict[str, sqlite3.Row]: The rows found, keyed by id. Unknown ids are
+        left out.
+    """
+    if not ids:
+        return {}
+    marks = ", ".join("?" * len(ids))
+    with connect() as conn:
+        rows = conn.execute(f"SELECT * FROM listings WHERE id IN ({marks})", list(ids)).fetchall()
+    return {row["id"]: row for row in rows}
+
+
 if __name__ == "__main__":
     date = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_SNAPSHOT
     print(f"loaded {load_listings(date)} listings from snapshot {date} into {DB_PATH.name}")

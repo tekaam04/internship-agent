@@ -27,6 +27,8 @@ from langgraph.graph import StateGraph, END
 from typing import TypedDict, Annotated, Optional
 import operator
 
+from constraints import check_constraints, statuses
+from db import listing_rows
 from llm import DEV_MODEL, complete_with_usage
 from sources import DEFAULT_SNAPSHOT
 from tools import TOOL_SCHEMAS, TOOLS
@@ -184,11 +186,24 @@ Rules:
 - Start with search_listings to build a pool, using filters from the request
   and the profile (category, location, posted_after). Turn relative dates
   such as "since Monday" into YYYY-MM-DD using today's date.
-- Call get_job_detail on the most promising listings whose ats is
-  "greenhouse" before ranking them, so their requirements and deadline are
-  known. If a tool returns an error, continue with the other listings.
-- Rank roles best fit first. Include only listing_ids that appear in the
-  tool data above. Return at most 10 roles.
+- Search more than once when the request or profile allows more than one
+  value: for example one search per category ("software or ML" means both
+  Software and AI/ML/Data) or per preferred location (each place in the
+  profile, including Remote), unless the request names one.
+- Call get_job_detail on up to 5 of the most promising listings whose ats is
+  "greenhouse" before ranking them, so their requirements, deadline, and
+  eligibility are known. If a tool returns an error, continue with the
+  other listings.
+- Each listing has "constraints" checked by code: sponsorship, class_year,
+  and location, each "pass", "fail", or "unknown". Rank "pass" above
+  "unknown" above "fail". Never claim a constraint is met when it says
+  "unknown"; say it is unknown.
+- Return every listing in the tool data that fits the request, best fit
+  first, up to 10. Do not stop at one role when more fit.
+- If the request asks about one specific role or company, include that
+  role in "roles" even when a constraint fails, and explain the failure in
+  notes.
+- Include only listing_ids that appear in the tool data above.
 - fit_reason is one sentence that names one of the student's projects by its
   exact name and says why it is relevant to this role.
 - key_requirements lists up to 4 short requirements, copied in meaning from
@@ -284,7 +299,9 @@ def _finalize(state: AgentState, answer: dict) -> dict:
         from the model, so the answer cannot contain an invented link. The
         deadline is the posting's own field when get_job_detail ran, "none
         stated" when the posting has none, and "not checked" otherwise. A
-        listing that appears twice is kept once, at its best rank.
+        listing that appears twice is kept once, at its best rank. Each role
+        gets ``constraints`` from ``constraints.check_constraints``, computed
+        here in code from the listing and the fetched posting (if any).
     """
     seen, details = {}, {}
     failed = []
@@ -316,8 +333,62 @@ def _finalize(state: AgentState, answer: dict) -> dict:
                       "date_posted": listing["date_posted"], "deadline": deadline,
                       "fit_reason": str(role.get("fit_reason") or ""),
                       "key_requirements": [str(x) for x in role.get("key_requirements") or []]})
+
+    rows = listing_rows([r["listing_id"] for r in roles])
+    for role in roles:
+        row = rows.get(role["listing_id"])
+        text = _posting_text(details.get(role["listing_id"]))
+        role["constraints"] = check_constraints(state["profile"], row, text) if row else {}
     return {"roles": roles, "dropped": dropped, "failed_sources": failed,
             "notes": answer.get("notes", "")}
+
+
+def _posting_text(detail: dict | None) -> str | None:
+    """_posting_text - the posting text constraints are checked against.
+
+    Parameters:
+        detail (dict | None): A ``get_job_detail`` result, or None if the
+            posting was not fetched.
+
+    Returns:
+        str | None: The (cut) description plus the eligibility sentences
+        taken from the full posting, or None.
+    """
+    if not detail:
+        return None
+    return detail.get("description", "") + "\n" + "\n".join(detail.get("eligibility_text") or [])
+
+
+def _add_constraints(record: dict, profile: dict) -> None:
+    """_add_constraints - attach constraint results to a tool's output, in place.
+
+    Parameters:
+        record (dict): A scratchpad record from ``_run_tool``.
+        profile (dict): The student profile.
+
+    Returns:
+        None: ``record["results"]`` is changed in place.
+
+    Description:
+        Search results get just the three statuses, so the model can rank
+        without a long prompt. A fetched posting gets the full checks with
+        evidence. The model sees these results but cannot change them;
+        ``_finalize`` recomputes them for the final roles.
+    """
+    if record.get("error"):
+        return
+    if record["tool"] == "search_listings":
+        rows = listing_rows([listing["listing_id"] for listing in record["results"]])
+        for listing in record["results"]:
+            row = rows.get(listing["listing_id"])
+            if row is not None:
+                listing["constraints"] = statuses(check_constraints(profile, row))
+    elif record["tool"] == "get_job_detail":
+        rows = listing_rows([record["results"]["listing_id"]])
+        row = rows.get(record["results"]["listing_id"])
+        if row is not None:
+            record["results"]["constraints"] = check_constraints(
+                profile, row, _posting_text(record["results"]))
 
 
 def _model_failed(state: AgentState, error: Exception) -> dict:
@@ -479,6 +550,7 @@ def tools_node(state: AgentState) -> dict:
                   "error": f"Invalid tool request. Use one of {', '.join(TOOLS)}."}
     else:
         record = _run_tool(tool, arguments, steps + 1, payload.get("thought", ""))
+        _add_constraints(record, state["profile"])
 
     if record.get("error"):
         observation = f"Observation: {record['tool']} failed: {record['error']}"

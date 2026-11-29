@@ -27,6 +27,10 @@ SIMPLIFY_LIVE_URL = ("https://raw.githubusercontent.com/SimplifyJobs/"
 HTTP_TIMEOUT_S = 20
 # Greenhouse posting URLs look like https://job-boards.greenhouse.io/<board>/jobs/<id>.
 _GREENHOUSE_URL = re.compile(r"https?://(?:job-)?boards(\.eu)?\.greenhouse\.io/([^/?#]+)/jobs/(\d+)")
+# Trailing words in a listing's company name that are not part of the
+# Greenhouse board name ("Akuna Capital University" -> "akunacapital").
+_COMPANY_SUFFIXES = {"university", "inc", "llc", "ltd", "corp", "corporation", "co",
+                     "group", "technologies", "careers", "campus", "early", "talent"}
 
 
 class SourceError(Exception):
@@ -126,6 +130,9 @@ def ats_of(url: str) -> str:
     Returns:
         str: "greenhouse", "lever", "ashby", "workday", or "other".
     """
+    # Company career sites that embed Greenhouse put the job id in gh_jid.
+    if "gh_jid=" in url:
+        return "greenhouse"
     for name, marker in (("greenhouse", "greenhouse.io"), ("lever", "lever.co"),
                          ("ashby", "ashbyhq.com"), ("workday", "myworkdayjobs.com")):
         if marker in url:
@@ -151,11 +158,67 @@ def html_to_text(raw: str) -> str:
     return re.sub(r"\n\s*\n+", "\n", text).strip()
 
 
-def greenhouse_job(url: str) -> dict:
+def board_guesses(company: str) -> list[str]:
+    """board_guesses - likely Greenhouse board names for a company.
+
+    Parameters:
+        company (str): The company name from the listing, e.g.
+            "Akuna Capital University".
+
+    Returns:
+        list[str]: Candidate board names, most likely first, without
+        duplicates: the whole name squashed ("akunacapitaluniversity"),
+        the name without a trailing word like "University" or "Inc", and
+        the first word ("akuna").
+
+    Description:
+        A company-site link such as ``optiver.com/...?gh_jid=123`` has the
+        Greenhouse job id but not the board name the API needs. Boards are
+        usually the company name in lowercase without spaces, so these
+        guesses are tried in order.
+    """
+    words = re.findall(r"[a-z0-9]+", company.lower())
+    trimmed = words[:-1] if len(words) > 1 and words[-1] in _COMPANY_SUFFIXES else words
+    guesses = ["".join(words), "".join(trimmed), "-".join(trimmed), words[0] if words else ""]
+    return [g for g in dict.fromkeys(guesses) if g]
+
+
+def _greenhouse_by_gh_jid(url: str, company: str | None) -> tuple[str, str, dict]:
+    """_greenhouse_by_gh_jid - fetch a posting linked from a company site.
+
+    Parameters:
+        url (str): A link containing ``gh_jid=<id>``.
+        company (str | None): The listing's company name, for board guesses.
+
+    Returns:
+        tuple[str, str, dict]: The board that worked, its API URL, and the
+        posting JSON.
+
+    Raises:
+        SourceError: If the link has no ``gh_jid``, no company is given, or
+        no guessed board has the job.
+    """
+    found = re.search(r"gh_jid=(\d+)", url)
+    if not found or not company:
+        raise SourceError(f"not a Greenhouse posting URL: {url}")
+    job_id = found.group(1)
+    for board in board_guesses(company):
+        api_url = f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs/{job_id}?content=true"
+        try:
+            return board, api_url, http_get_json(api_url)
+        except SourceError:
+            continue
+    raise SourceError(f"could not find the Greenhouse board for {company} (job {job_id})")
+
+
+def greenhouse_job(url: str, company: str | None = None) -> dict:
     """greenhouse_job - fetch the full posting behind a Greenhouse apply link.
 
     Parameters:
-        url (str): A Greenhouse posting URL from the listings.
+        url (str): A Greenhouse posting URL from the listings, or a company
+            site link with ``gh_jid=<id>``.
+        company (str | None): The listing's company name; needed only for
+            ``gh_jid`` links, to guess the board (see ``board_guesses``).
 
     Returns:
         dict: ``title``, ``company``, ``location``, ``deadline`` (the
@@ -167,13 +230,14 @@ def greenhouse_job(url: str) -> dict:
         fails.
     """
     match = _GREENHOUSE_URL.match(url)
-    if not match:
-        raise SourceError(f"not a Greenhouse posting URL: {url}")
-    eu, board, job_id = match.groups()
-    api_url = f"https://boards-api{eu or ''}.greenhouse.io/v1/boards/{board}/jobs/{job_id}?content=true"
-    job = http_get_json(api_url)
+    if match:
+        eu, board, job_id = match.groups()
+        api_url = f"https://boards-api{eu or ''}.greenhouse.io/v1/boards/{board}/jobs/{job_id}?content=true"
+        job = http_get_json(api_url)
+    else:
+        board, api_url, job = _greenhouse_by_gh_jid(url, company)
     if not isinstance(job, dict) or "title" not in job:
-        raise SourceError(f"Greenhouse returned no posting for {board}/{job_id}")
+        raise SourceError(f"Greenhouse returned no posting for {board}/{api_url}")
     return {
         "title": job.get("title"),
         "company": job.get("company_name") or board,
