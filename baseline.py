@@ -32,6 +32,13 @@ from llm import complete_with_usage
 from tools import TOOLS
 from traces import redact, redact_value, save_run
 
+try:
+    # Session A's constraint checks (step A2). Imported this way so the
+    # baseline still runs on a branch that does not have constraints.py yet.
+    from constraints import check_constraints
+except ImportError:
+    check_constraints = None
+
 MAX_ROLES = 10
 # A category is used only when exactly one of these matches the request;
 # "software or ML internships" matches two, so no category filter is set.
@@ -331,6 +338,22 @@ def run_baseline(request: str, profile: dict, config: dict | None = None) -> tup
                       "deadline": deadline_from(detail) if detail else "not checked",
                       "fit_reason": fit_reason(profile, listing, detail),
                       "key_requirements": requirements_from(detail["description"]) if detail else []})
+    if check_constraints is not None:
+        # The same code check as graph._finalize: listing row plus posting text.
+        with connect() as conn:
+            rows = {r["id"]: dict(r) for r in conn.execute(
+                f"SELECT * FROM listings WHERE id IN ({','.join('?' * len(roles))})",
+                [r["listing_id"] for r in roles])} if roles else {}
+        texts = {}
+        for record in tool_calls:
+            if record["tool"] == "get_job_detail" and not record.get("error"):
+                detail = record["results"]
+                texts[detail["listing_id"]] = (detail.get("description", "") + "\n" +
+                                               "\n".join(detail.get("eligibility_text") or []))
+        for role in roles:
+            row = rows.get(role["listing_id"])
+            role["constraints"] = (check_constraints(profile, row, texts.get(role["listing_id"]))
+                                   if row else {})
     for record in tool_calls:
         if record.get("error"):
             failed.append(f"{record['tool']}({json.dumps(record['arguments'])}): {record['error']}")
