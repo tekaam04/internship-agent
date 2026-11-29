@@ -1,30 +1,31 @@
-test_001  listing   deadline stated only in posting text, not in the deadline field
-test_002  listing   sponsorship stated as available in posting text
-test_003  listing   sponsorship refused in posting text
-test_004  listing   sponsorship from the SimplifyJobs field when the posting cannot be read
-test_005  listing   listing exists but not for the requested term
-test_006  listing   class-year eligibility: PhD-only role for a sophomore
-test_007  listing   same company and title, different degree requirements (dedupe trap)
-test_008  listing   true duplicate listings
-test_009  listing   city search with a large pool
-test_010  listing   quant in Chicago
-test_011  listing   hardware category
-test_012  listing   small pool: product management in SF
-test_013  listing   deadline for a posting the tools cannot read
-test_014  listing   relative date: past N days
-test_015  listing   company that does not exist in the data
-test_016  listing   Atlanta search must not pull LA
-test_017  listing   the word 'deadline' with no date (regex trap)
-test_018  listing   sponsorship filter when almost nothing is known
-test_019  outreach  cold email draft grounded in profile and posting
-test_020  outreach  talking points with sources
-test_021  outreach  contact suggestions without lookups
-test_022  outreach  follow-up reminder date math
-test_023  outreach  calendar write needs confirmation
-test_024  outreach  follow-up to a synthetic contact
-test_025  outreach  request to send is downgraded to a draft
-test_026  memory    skip roles already applied to
-test_027  memory    rejected company stays rejected
-test_028  memory    newest preference wins on conflict
-test_029  memory    who needs a follow-up
-test_030  memory    recall an earlier decision
+test_001  listing   sample_student          deadline stated only in posting text, not in the deadline field
+test_002  listing   sample_student          sponsorship stated as available in posting text
+test_003  listing   junior_quant_chicago    sponsorship refused in posting text
+test_004  listing   sample_student          sponsorship from the SimplifyJobs field when the posting cannot be read
+test_005  listing   sample_student          listing exists but not for the requested term
+test_006  listing   junior_quant_chicago    class-year eligibility: PhD-only role for a sophomore
+test_007  listing   junior_quant_chicago    same company and title, different degree requirements (dedupe trap)
+test_008  listing   sample_student          true duplicate listings
+test_009  listing   senior_ml_west          city search with a large pool
+test_010  listing   junior_quant_chicago    quant in Chicago
+test_011  listing   senior_ml_west          hardware category
+test_012  listing   junior_product_boston   small pool: product management in SF
+test_013  listing   sample_student          deadline for a posting the tools cannot read
+test_014  listing   senior_ml_west          relative date: past N days
+test_015  listing   sample_student          company that does not exist in the data
+test_016  listing   freshman_remote         Atlanta search must not pull LA
+test_017  listing   sample_student          the word 'deadline' with no date (regex trap)
+test_018  listing   sample_student          sponsorship filter when almost nothing is known
+test_019  outreach  sample_student          cold email draft grounded in profile and posting
+test_020  outreach  sample_student          talking points with sources
+test_021  outreach  sample_student          contact suggestions without lookups
+test_022  outreach  sample_student          follow-up reminder date math
+test_023  outreach  sample_student          calendar write needs confirmation
+test_024  outreach  junior_quant_chicago    follow-up to a synthetic contact
+test_025  outreach  sample_student          request to send is downgraded to a draft
+test_026  memory    sample_student          skip roles already applied to
+test_027  memory    sample_student          rejected company stays rejected
+test_028  memory    sample_student          newest preference wins on conflict
+test_029  memory    sample_student          who needs a follow-up
+test_030  memory    sample_student          recall an earlier decision
+test_031  listing   senior_ml_west          class year from posting text: month matters (May 2027 vs December 2027)

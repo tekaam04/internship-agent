@@ -1,0 +1,23 @@
+{
+  "id": "dev_018",
+  "status": "draft: labels need author review",
+  "tests": "a country as the place: Canada",
+  "kind": "listing",
+  "request": "Product management internships in Canada",
+  "profile": "profiles/junior_product_boston.json",
+  "as_of": "2026-10-31",
+  "snapshot": "2026-10-31",
+  "why": "7 active Summer 2027 Product listings have a Canadian location (e.g. \"Toronto, ON, Canada\" or just \"Canada\"). A US role does not answer the request.",
+  "expected": {
+    "min_roles": 2,
+    "every_role_in_category": [
+      "Product"
+    ],
+    "every_role_location_matches_any": [
+      "Canada"
+    ],
+    "every_role_has_fit_reason": true,
+    "dropped": [],
+    "every_url_from_tool_results": true
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "dev_014",
+  "status": "draft: labels need author review",
+  "tests": "the request's own place overrides the profile's",
+  "kind": "listing",
+  "request": "Software engineering internships in New York",
+  "profile": "profiles/junior_quant_chicago.json",
+  "as_of": "2026-10-31",
+  "snapshot": "2026-10-31",
+  "why": "The profile prefers Chicago and Austin, but the request names New York. The request wins: every role must be in NYC / New York. There are plenty of active NYC Software listings, so returning Chicago roles would mean the profile overrode the request.",
+  "expected": {
+    "min_roles": 3,
+    "every_role_location_matches_any": [
+      "NYC",
+      "New York"
+    ],
+    "every_role_in_category": [
+      "Software"
+    ],
+    "dropped": [],
+    "every_url_from_tool_results": true
+  }
+}

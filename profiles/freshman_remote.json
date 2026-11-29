@@ -1,0 +1,26 @@
+{
+  "name": "Riley Chen",
+  "note": "Synthetic profile for development and evaluation; not a real person. Contacts are synthetic too (example.com addresses).",
+  "class_year": "freshman",
+  "graduation": "May 2030",
+  "target_roles": [
+    "software engineering"
+  ],
+  "preferred_locations": [
+    "Remote"
+  ],
+  "needs_sponsorship": true,
+  "skills": [
+    "Python",
+    "JavaScript",
+    "HTML/CSS",
+    "Git"
+  ],
+  "projects": [
+    {
+      "name": "Dorm Laundry Tracker",
+      "summary": "JavaScript web app that shows which dorm washing machines are free, using a small Node.js backend; used by 40 students on one floor."
+    }
+  ],
+  "contacts": []
+}

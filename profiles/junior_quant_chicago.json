@@ -1,0 +1,55 @@
+{
+  "name": "Marcus Okafor",
+  "note": "Synthetic profile for development and evaluation; not a real person. Contacts are synthetic too (example.com addresses).",
+  "class_year": "junior",
+  "graduation": "May 2028",
+  "target_roles": [
+    "quantitative trading",
+    "software engineering"
+  ],
+  "preferred_locations": [
+    "Chicago",
+    "Austin"
+  ],
+  "needs_sponsorship": true,
+  "skills": [
+    "Python",
+    "C++",
+    "NumPy",
+    "pandas",
+    "SQL",
+    "Linux"
+  ],
+  "projects": [
+    {
+      "name": "Options Pricing Engine",
+      "summary": "C++ library that prices European and American options with Black-Scholes and binomial trees; tested against published values."
+    },
+    {
+      "name": "Market Data Backtester",
+      "summary": "Python backtesting framework for intraday strategies on minute-level equity data, with transaction costs and a Sharpe ratio report."
+    },
+    {
+      "name": "Order Book Simulator",
+      "summary": "C++ limit order book with price-time priority matching; handles one million orders per second in benchmarks."
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Elena Petrova",
+      "company": "IMC Trading",
+      "role": "Campus Recruiter",
+      "email": "elena.petrova@example.com",
+      "last_contact": "2026-10-14",
+      "note": "Met at the trading firm info session; said to apply for the Chicago quant trader internship."
+    },
+    {
+      "name": "David Nguyen",
+      "company": "Akuna Capital",
+      "role": "Quant Developer (alumnus)",
+      "email": "david.nguyen@example.com",
+      "last_contact": "2026-10-02",
+      "note": "Club alumnus in Chicago; offered a resume review."
+    }
+  ]
+}

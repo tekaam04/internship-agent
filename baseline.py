@@ -56,7 +56,7 @@ LOCATION_WORDS = [
     (r"\bseattle\b", "Seattle"), (r"\bboston\b", "Boston"), (r"\bchicago\b", "Chicago"),
     (r"\baustin\b", "Austin"), (r"\batlanta\b", "Atlanta"), (r"\bremote\b", "Remote"),
     (r"\bphiladelphia\b", "Philadelphia"), (r"\bwashington\b", "Washington"),
-    (r"\blondon\b", "London"), (r"\btoronto\b", "Toronto"),
+    (r"\blondon\b", "London"), (r"\btoronto\b", "Toronto"), (r"\bcanada\b", "Canada"),
 ]
 CASE_SENSITIVE_LOCATIONS = [(r"\bLA\b", "Los Angeles")]
 # Company names that are also ordinary request words, so they are never
@@ -209,7 +209,8 @@ def fit_reason(profile: dict, listing: dict, detail: dict | None) -> str:
         detail (dict | None): Its ``get_job_detail`` result, if fetched.
 
     Returns:
-        str: One sentence naming the project and up to 3 shared words.
+        str: One sentence naming the project and up to 3 shared words; for
+        a profile with no projects, the profile skills the posting mentions.
 
     Description:
         Words are lowercase, 4+ letters, minus ``_FIT_STOPWORDS``. Ties go to
@@ -224,7 +225,12 @@ def fit_reason(profile: dict, listing: dict, detail: dict | None) -> str:
         if best is None or len(shared) > len(best_shared):
             best, best_shared = project, shared
     if best is None:
-        return ""
+        # No projects in the profile: name the skills the posting mentions
+        # instead, and never a project.
+        skills = [sk for sk in profile.get("skills") or [] if sk.lower() in posting]
+        if skills:
+            return f"Your skills match the posting: {', '.join(skills[:3])}."
+        return "No project or listed skill of yours appears in this posting."
     if not best_shared:
         return f"Your {best['name']} project is the closest match in your profile (no shared terms found)."
     return f"Your {best['name']} project shares these terms with the posting: {', '.join(best_shared[:3])}."
