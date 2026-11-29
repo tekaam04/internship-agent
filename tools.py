@@ -10,8 +10,10 @@ graph.py turns both into error records instead of crashing.
 """
 from __future__ import annotations
 import json
+import re
 from datetime import date, datetime, timezone
 
+from constraints import LOCATION_ALIASES, sentences
 from db import connect
 from sources import SourceError, greenhouse_job
 
@@ -20,8 +22,9 @@ SEARCH_LIMIT = 20
 MAX_SEARCH_LIMIT = 50
 # Long postings are cut so a few detail calls still fit in one prompt.
 DESCRIPTION_CHARS = 4000
-# Full city name -> the short code SimplifyJobs uses for it.
-LOCATION_ALIASES = {"new york": "NYC", "san francisco": "SF", "los angeles": "LA"}
+# Words that mark a sentence about who may apply (see eligibility_sentences).
+_ELIGIBILITY = re.compile(r"sponsor|visa|citizen|work authori[sz]|authorized to work|"
+                          r"security clearance|graduat|ph\.?d|bachelor|undergrad", re.I)
 
 
 def _location_patterns(location: str) -> list[str]:
@@ -68,7 +71,8 @@ def search_listings(arguments: dict) -> list[dict]:
     Returns:
         list[dict]: Matching listings, newest first, each with
         ``listing_id``, ``company``, ``title``, ``category``, ``locations``,
-        ``date_posted``, ``url``, and ``ats``.
+        ``date_posted``, ``url``, and ``ats``, plus ``duplicate_ids`` when
+        duplicate listings were merged into it (see ``merge_duplicates``).
 
     Raises:
         ValueError: If ``posted_after`` is not a date or ``limit`` is not a
@@ -115,15 +119,54 @@ def search_listings(arguments: dict) -> list[dict]:
         raise ValueError("limit must be a positive integer")
     limit = min(limit, MAX_SEARCH_LIMIT)
 
+    # Read extra rows so the list still has ``limit`` entries after merging
+    # duplicates.
     sql = (f"SELECT * FROM listings WHERE {' AND '.join(clauses)} "
            "ORDER BY date_posted DESC, company LIMIT ?")
     with connect() as conn:
-        rows = conn.execute(sql, params + [limit]).fetchall()
-    return [{"listing_id": row["id"], "company": row["company"], "title": row["title"],
-             "category": row["category"], "locations": json.loads(row["locations"]),
-             "date_posted": _posted_date(row["date_posted"]), "url": row["url"],
-             "ats": row["ats"]}
-            for row in rows]
+        rows = conn.execute(sql, params + [limit * 3]).fetchall()
+    return merge_duplicates([{
+        "listing_id": row["id"], "company": row["company"], "title": row["title"],
+        "category": row["category"], "locations": json.loads(row["locations"]),
+        "date_posted": _posted_date(row["date_posted"]), "url": row["url"],
+        "ats": row["ats"], "_degrees": row["degrees"]} for row in rows])[:limit]
+
+
+def _normal_title(title: str) -> str:
+    """_normal_title - lowercase a title and drop punctuation and extra spaces."""
+    return " ".join(re.findall(r"[a-z0-9]+", title.lower()))
+
+
+def merge_duplicates(listings: list[dict]) -> list[dict]:
+    """merge_duplicates - keep one listing per real role.
+
+    Parameters:
+        listings (list[dict]): Search results, newest first, each with a
+            ``_degrees`` field (the listing's degrees as JSON text).
+
+    Returns:
+        list[dict]: The same listings in the same order, keeping the first
+        (newest) of each duplicate group. A kept listing gets
+        ``duplicate_ids`` naming the listings merged into it. ``_degrees`` is
+        removed.
+
+    Description:
+        Two listings are the same role when the company, the title (ignoring
+        case and punctuation), the locations, and the degrees all match.
+        Degrees are part of the key because some companies post the same
+        title twice, once for Bachelor's and once for PhD students, and
+        those are different roles.
+    """
+    kept, by_key = [], {}
+    for listing in listings:
+        key = (listing["company"].lower(), _normal_title(listing["title"]),
+               json.dumps(sorted(listing["locations"])), listing.pop("_degrees"))
+        if key in by_key:
+            by_key[key].setdefault("duplicate_ids", []).append(listing["listing_id"])
+            continue
+        by_key[key] = listing
+        kept.append(listing)
+    return kept
 
 
 def get_job_detail(arguments: dict) -> dict:
@@ -157,13 +200,34 @@ def get_job_detail(arguments: dict) -> dict:
     if row["ats"] != "greenhouse":
         raise SourceError(f"full posting not available: {row['ats']} job boards are not supported yet")
 
-    job = greenhouse_job(row["url"])
+    job = greenhouse_job(row["url"], row["company"])
     description = job["description"]
     if len(description) > DESCRIPTION_CHARS:
         description = description[:DESCRIPTION_CHARS] + " [...]"
     return {"listing_id": listing_id, "company": row["company"], "title": job["title"],
             "location": job["location"], "deadline": job["deadline"], "url": row["url"],
-            "description": description}
+            "description": description,
+            "eligibility_text": eligibility_sentences(job["description"])}
+
+
+def eligibility_sentences(text: str, limit: int = 8) -> list[str]:
+    """eligibility_sentences - the sentences of a posting about who may apply.
+
+    Parameters:
+        text (str): The full posting text (before it is cut).
+        limit (int): The most sentences to return.
+
+    Returns:
+        list[str]: Sentences that mention sponsorship, visas, citizenship,
+        work authorization, security clearance, graduation, or degree level,
+        in posting order.
+
+    Description:
+        Postings often put this near the end, past ``DESCRIPTION_CHARS``, so
+        these sentences are taken from the full text. ``constraints.py``
+        reads them, and the model sees them too.
+    """
+    return [s[:300] for s in sentences(text) if _ELIGIBILITY.search(s)][:limit]
 
 
 TOOL_SCHEMAS = [

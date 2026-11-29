@@ -29,9 +29,12 @@ from google.genai import types
 load_dotenv(Path(__file__).parent / ".env")
 
 CACHE_DIR = Path(__file__).parent / ".cache"
-# An alias that Google may point at a newer model. Final eval runs should set
-# GEMINI_MODEL to a fixed model name and record it with the run date.
-DEV_MODEL = "gemini-flash-lite-latest"
+# A fixed model name (not an alias like "gemini-flash-lite-latest", which
+# Google can repoint), so every eval run uses the same model. Chosen on the
+# dev set on 2026-11-28: gemini-3.1-flash-lite passed 10/10 dev cases and
+# gemini-3.5-flash-lite 8/10 (it returned one role where several fit).
+# GEMINI_MODEL in .env overrides it.
+DEV_MODEL = "gemini-3.1-flash-lite"
 # The free Gemini API limits how quickly requests can be sent. An agent may
 # make several requests for one task, so waiting 4.2 seconds between real
 # requests reduces HTTP 429 ("Too Many Requests") failures.
