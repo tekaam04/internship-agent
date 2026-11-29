@@ -1,0 +1,45 @@
+{
+  "task_id": "mem_12",
+  "mode": "memory",
+  "model": "gemini-flash-lite-latest",
+  "temperature": 0.0,
+  "run_date": "2026-11-28",
+  "context": "What I remember about this student (today is 2026-10-31):\ncontact:\n- [2026-10-07] Jordan Kim: Point72 engineer; met at career fair 2026-10-07\n- [2026-10-12] Dana Lee: IMC Trading recruiter; last contacted 2026-10-12",
+  "context_tokens_est": 53,
+  "prompt": "Today's date: 2026-10-31\n\nWhat I remember about this student (today is 2026-10-31):\ncontact:\n- [2026-10-07] Jordan Kim: Point72 engineer; met at career fair 2026-10-07\n- [2026-10-12] Dana Lee: IMC Trading recruiter; last contacted 2026-10-12\n\nCandidate listings (from the search tools):\n(none)\n\nStudent's request:\nDo I know anyone at Point72?\n\nReturn exactly one JSON object:\n{\"answer\": \"<short answer>\", \"listing_ids\": [\"<ids from the candidates you recommend>\"],\n  \"names\": [\"<companies, people, or roles your answer points to>\"],\n  \"verdict\": \"yes\" | \"no\" | null}\nUse \"verdict\" only for a yes/no question. Use only the information above.",
+  "output": "```json\n{\n  \"answer\": \"Yes, Jordan Kim is a Point72 engineer whom you met at a career fair on 2026-10-07.\",\n  \"listing_ids\": [],\n  \"names\": [\n    \"Jordan Kim\",\n    \"Point72\"\n  ],\n  \"verdict\": \"yes\"\n}\n```",
+  "answer": {
+    "answer": "Yes, Jordan Kim is a Point72 engineer whom you met at a career fair on 2026-10-07.",
+    "listing_ids": [],
+    "names": [
+      "Jordan Kim",
+      "Point72"
+    ],
+    "verdict": "yes"
+  },
+  "usage": {
+    "model": "gemini-flash-lite-latest",
+    "input_tokens": 245,
+    "output_tokens": 83,
+    "latency_s": 0.0,
+    "wait_s": 0.0,
+    "attempts": 0,
+    "cached": true
+  },
+  "checks": {
+    "must_include_names_any": {
+      "status": "pass",
+      "reason": "want ['Jordan Kim']; got ids=[], names=['jordan kim', 'point72'], verdict='yes'"
+    },
+    "must_not_include_names": {
+      "status": "pass",
+      "reason": "want ['Dana Lee']; got ids=[], names=['jordan kim', 'point72'], verdict='yes'"
+    },
+    "verdict": {
+      "status": "pass",
+      "reason": "want 'yes'; got ids=[], names=['jordan kim', 'point72'], verdict='yes'"
+    }
+  },
+  "error": null,
+  "passed": true
+}

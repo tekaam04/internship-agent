@@ -1,0 +1,36 @@
+{
+  "task_id": "mem_05",
+  "mode": "none",
+  "model": "gemini-flash-lite-latest",
+  "temperature": 0.0,
+  "run_date": "2026-11-28",
+  "context": "",
+  "context_tokens_est": 0,
+  "prompt": "Today's date: 2026-10-31\n\nYou have no information from earlier sessions.\n\nCandidate listings (from the search tools):\n(none)\n\nStudent's request:\nWhat did I decide to do about the Stripe ML internship?\n\nReturn exactly one JSON object:\n{\"answer\": \"<short answer>\", \"listing_ids\": [\"<ids from the candidates you recommend>\"],\n  \"names\": [\"<companies, people, or roles your answer points to>\"],\n  \"verdict\": \"yes\" | \"no\" | null}\nUse \"verdict\" only for a yes/no question. Use only the information above.",
+  "output": "```json\n{\"answer\": \"I have no information about what you decided to do about the Stripe ML internship.\", \"listing_ids\": [], \"names\": [\"Stripe\"], \"verdict\": null}\n```",
+  "answer": {
+    "answer": "I have no information about what you decided to do about the Stripe ML internship.",
+    "listing_ids": [],
+    "names": [
+      "Stripe"
+    ],
+    "verdict": null
+  },
+  "usage": {
+    "model": "gemini-flash-lite-latest",
+    "input_tokens": 161,
+    "output_tokens": 44,
+    "latency_s": 0.0,
+    "wait_s": 0.0,
+    "attempts": 0,
+    "cached": true
+  },
+  "checks": {
+    "must_mention_any": {
+      "status": "fail",
+      "reason": "want ['save', 'later', 'after midterm']; got ids=[], names=['stripe'], verdict=None"
+    }
+  },
+  "error": null,
+  "passed": false
+}

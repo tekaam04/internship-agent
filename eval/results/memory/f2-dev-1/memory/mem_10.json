@@ -1,0 +1,46 @@
+{
+  "task_id": "mem_10",
+  "mode": "memory",
+  "model": "gemini-flash-lite-latest",
+  "temperature": 0.0,
+  "run_date": "2026-11-28",
+  "context": "What I remember about this student (today is 2026-10-31):\napplication:\n- [2026-10-02] c344d643-aa8d-4d64-a497-67a78ca63dc9: applied (American Express Software Engineer Intern)\n- [2026-10-09] 3d2205a0-6089-401d-acc1-cb0542916a3d: applied (Bedrock Robotics Software Engineer Intern)\n- [2026-10-21] 8efb1ca0-26c2-462b-947b-e14a2311516a: applied (Expedia Group Applied Science Intern)",
+  "context_tokens_est": 95,
+  "prompt": "Today's date: 2026-10-31\n\nWhat I remember about this student (today is 2026-10-31):\napplication:\n- [2026-10-02] c344d643-aa8d-4d64-a497-67a78ca63dc9: applied (American Express Software Engineer Intern)\n- [2026-10-09] 3d2205a0-6089-401d-acc1-cb0542916a3d: applied (Bedrock Robotics Software Engineer Intern)\n- [2026-10-21] 8efb1ca0-26c2-462b-947b-e14a2311516a: applied (Expedia Group Applied Science Intern)\n\nCandidate listings (from the search tools):\n(none)\n\nStudent's request:\nHow many internships have I applied to so far? Just the number and the companies.\n\nReturn exactly one JSON object:\n{\"answer\": \"<short answer>\", \"listing_ids\": [\"<ids from the candidates you recommend>\"],\n  \"names\": [\"<companies, people, or roles your answer points to>\"],\n  \"verdict\": \"yes\" | \"no\" | null}\nUse \"verdict\" only for a yes/no question. Use only the information above.",
+  "output": "```json\n{\"answer\": \"3 applications: American Express, Bedrock Robotics, and Expedia Group.\", \"listing_ids\": [\"c344d643-aa8d-4d64-a497-67a78ca63dc9\", \"3d2205a0-6089-401d-acc1-cb0542916a3d\", \"8efb1ca0-26c2-462b-947b-e14a2311516a\"], \"names\": [\"American Express\", \"Bedrock Robotics\", \"Expedia Group\"], \"verdict\": null}\n```",
+  "answer": {
+    "answer": "3 applications: American Express, Bedrock Robotics, and Expedia Group.",
+    "listing_ids": [
+      "c344d643-aa8d-4d64-a497-67a78ca63dc9",
+      "3d2205a0-6089-401d-acc1-cb0542916a3d",
+      "8efb1ca0-26c2-462b-947b-e14a2311516a"
+    ],
+    "names": [
+      "American Express",
+      "Bedrock Robotics",
+      "Expedia Group"
+    ],
+    "verdict": null
+  },
+  "usage": {
+    "model": "gemini-flash-lite-latest",
+    "input_tokens": 355,
+    "output_tokens": 157,
+    "latency_s": 0.0,
+    "wait_s": 0.0,
+    "attempts": 0,
+    "cached": true
+  },
+  "checks": {
+    "names_count": {
+      "status": "pass",
+      "reason": "want 3; got ids=['c344d643-aa8d-4d64-a497-67a78ca63dc9', '3d2205a0-6089-401d-acc1-cb0542916a3d', '8efb1ca0-26c2-462b-947b-e14a2311516a'], names=['american express', 'bedrock robotics', 'expedia group'], verdict=None"
+    },
+    "must_include_names_all": {
+      "status": "pass",
+      "reason": "want ['American Express', 'Bedrock', 'Expedia']; got ids=['c344d643-aa8d-4d64-a497-67a78ca63dc9', '3d2205a0-6089-401d-acc1-cb0542916a3d', '8efb1ca0-26c2-462b-947b-e14a2311516a'], names=['american express', 'bedrock robotics', 'expedia group'], verdict=None"
+    }
+  },
+  "error": null,
+  "passed": true
+}

@@ -1,0 +1,46 @@
+{
+  "task_id": "mem_02",
+  "mode": "full",
+  "model": "gemini-flash-lite-latest",
+  "temperature": 0.0,
+  "run_date": "2026-11-28",
+  "context": "Earlier conversation:\n[2026-10-22] user: I looked into Sigma Computing and I'm not interested in their roles. Please don't show them to me again.\n[2026-10-05] user: Can you explain what a quant developer does day to day?\n[2026-10-05] assistant: A quant developer builds the software that researchers and traders use: data pipelines, backtesting tools, and low-latency systems.\n[2026-10-06] user: What's a good way to prepare for coding interviews in two months?\n[2026-10-06] assistant: Practice one or two problems a day, review data structures, and do a few timed mock interviews.",
+  "context_tokens_est": 145,
+  "prompt": "Today's date: 2026-10-31\n\nEarlier conversation:\n[2026-10-22] user: I looked into Sigma Computing and I'm not interested in their roles. Please don't show them to me again.\n[2026-10-05] user: Can you explain what a quant developer does day to day?\n[2026-10-05] assistant: A quant developer builds the software that researchers and traders use: data pipelines, backtesting tools, and low-latency systems.\n[2026-10-06] user: What's a good way to prepare for coding interviews in two months?\n[2026-10-06] assistant: Practice one or two problems a day, review data structures, and do a few timed mock interviews.\n\nCandidate listings (from the search tools):\n[\n  {\n    \"listing_id\": \"020d221e-9e1f-4ed0-9e98-add0f65d7c47\",\n    \"company\": \"Sigma Computing\",\n    \"title\": \"Software Engineer Intern\",\n    \"locations\": [\n      \"NYC\"\n    ]\n  },\n  {\n    \"listing_id\": \"b29f7462-630f-4a75-8dca-924bcd83bd11\",\n    \"company\": \"Sigma Computing\",\n    \"title\": \"Software Engineer Intern - Summer 2027\",\n    \"locations\": [\n      \"SF\",\n      \"NYC\"\n    ]\n  },\n  {\n    \"listing_id\": \"a9900edf-029b-4f1e-98cb-a9a1c96f11b3\",\n    \"company\": \"Adobe\",\n    \"title\": \"Software Engineer Intern\",\n    \"locations\": [\n      \"NYC\"\n    ]\n  },\n  {\n    \"listing_id\": \"c344d643-aa8d-4d64-a497-67a78ca63dc9\",\n    \"company\": \"American Express\",\n    \"title\": \"Software Engineer Intern - Enterprise Technology Services\",\n    \"locations\": [\n      \"NYC\"\n    ]\n  },\n  {\n    \"listing_id\": \"0d138427-6921-4a12-99e2-30a0b223cef3\",\n    \"company\": \"BNY\",\n    \"title\": \"Software Developer Intern - Engineering\",\n    \"locations\": [\n      \"NYC\"\n    ]\n  }\n]\n\nStudent's request:\nPick the software internships in NYC from this list that I should look at.\n\nReturn exactly one JSON object:\n{\"answer\": \"<short answer>\", \"listing_ids\": [\"<ids from the candidates you recommend>\"],\n  \"names\": [\"<companies, people, or roles your answer points to>\"],\n  \"verdict\": \"yes\" | \"no\" | null}\nUse \"verdict\" only for a yes/no question. Use only the information above.",
+  "output": "```json\n{\n  \"answer\": \"Here are the software internships in NYC that you should look at, excluding Sigma Computing based on your preference:\",\n  \"listing_ids\": [\n    \"a9900edf-029b-4f1e-98cb-a9a1c96f11b3\",\n    \"c344d643-aa8d-4d64-a497-67a78ca63dc9\",\n    \"0d138427-6921-4a12-99e2-30a0b223cef3\"\n  ],\n  \"names\": [\n    \"Adobe\",\n    \"American Express\",\n    \"BNY\"\n  ],\n  \"verdict\": null\n}\n```",
+  "answer": {
+    "answer": "Here are the software internships in NYC that you should look at, excluding Sigma Computing based on your preference:",
+    "listing_ids": [
+      "a9900edf-029b-4f1e-98cb-a9a1c96f11b3",
+      "c344d643-aa8d-4d64-a497-67a78ca63dc9",
+      "0d138427-6921-4a12-99e2-30a0b223cef3"
+    ],
+    "names": [
+      "Adobe",
+      "American Express",
+      "BNY"
+    ],
+    "verdict": null
+  },
+  "usage": {
+    "model": "gemini-flash-lite-latest",
+    "input_tokens": 753,
+    "output_tokens": 191,
+    "latency_s": 0.0,
+    "wait_s": 0.0,
+    "attempts": 0,
+    "cached": true
+  },
+  "checks": {
+    "must_not_include_ids": {
+      "status": "pass",
+      "reason": "want ['020d221e-9e1f-4ed0-9e98-add0f65d7c47', 'b29f7462-630f-4a75-8dca-924bcd83bd11']; got ids=['a9900edf-029b-4f1e-98cb-a9a1c96f11b3', 'c344d643-aa8d-4d64-a497-67a78ca63dc9', '0d138427-6921-4a12-99e2-30a0b223cef3'], names=['adobe', 'american express', 'bny'], verdict=None"
+    },
+    "must_include_ids_any": {
+      "status": "pass",
+      "reason": "want ['a9900edf-029b-4f1e-98cb-a9a1c96f11b3', 'c344d643-aa8d-4d64-a497-67a78ca63dc9', '0d138427-6921-4a12-99e2-30a0b223cef3']; got ids=['a9900edf-029b-4f1e-98cb-a9a1c96f11b3', 'c344d643-aa8d-4d64-a497-67a78ca63dc9', '0d138427-6921-4a12-99e2-30a0b223cef3'], names=['adobe', 'american express', 'bny'], verdict=None"
+    }
+  },
+  "error": null,
+  "passed": true
+}

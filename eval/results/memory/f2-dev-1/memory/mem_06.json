@@ -1,0 +1,38 @@
+{
+  "task_id": "mem_06",
+  "mode": "memory",
+  "model": "gemini-flash-lite-latest",
+  "temperature": 0.0,
+  "run_date": "2026-11-28",
+  "context": "What I remember about this student (today is 2026-10-31):\npreference:\n- [2026-10-27] location: Seattle",
+  "context_tokens_est": 25,
+  "prompt": "Today's date: 2026-10-31\n\nWhat I remember about this student (today is 2026-10-31):\npreference:\n- [2026-10-27] location: Seattle\n\nCandidate listings (from the search tools):\n(none)\n\nStudent's request:\nRemind me: what location am I targeting right now?\n\nReturn exactly one JSON object:\n{\"answer\": \"<short answer>\", \"listing_ids\": [\"<ids from the candidates you recommend>\"],\n  \"names\": [\"<companies, people, or roles your answer points to>\"],\n  \"verdict\": \"yes\" | \"no\" | null}\nUse \"verdict\" only for a yes/no question. Use only the information above.",
+  "output": "```json\n{\"answer\": \"Seattle\", \"listing_ids\": [], \"names\": [], \"verdict\": null}\n```",
+  "answer": {
+    "answer": "Seattle",
+    "listing_ids": [],
+    "names": [],
+    "verdict": null
+  },
+  "usage": {
+    "model": "gemini-flash-lite-latest",
+    "input_tokens": 194,
+    "output_tokens": 27,
+    "latency_s": 0.0,
+    "wait_s": 0.0,
+    "attempts": 0,
+    "cached": true
+  },
+  "checks": {
+    "must_mention_any": {
+      "status": "pass",
+      "reason": "want ['Seattle']; got ids=[], names=[], verdict=None"
+    },
+    "must_not_include_names": {
+      "status": "pass",
+      "reason": "want ['New York', 'Remote']; got ids=[], names=[], verdict=None"
+    }
+  },
+  "error": null,
+  "passed": true
+}

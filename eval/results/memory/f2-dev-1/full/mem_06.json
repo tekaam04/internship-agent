@@ -1,0 +1,38 @@
+{
+  "task_id": "mem_06",
+  "mode": "full",
+  "model": "gemini-flash-lite-latest",
+  "temperature": 0.0,
+  "run_date": "2026-11-28",
+  "context": "Earlier conversation:\n[2026-10-03] user: I want to stay in New York.\n[2026-10-15] user: Actually remote would be best for me.\n[2026-10-05] user: Can you explain what a quant developer does day to day?\n[2026-10-05] assistant: A quant developer builds the software that researchers and traders use: data pipelines, backtesting tools, and low-latency systems.\n[2026-10-06] user: What's a good way to prepare for coding interviews in two months?\n[2026-10-06] assistant: Practice one or two problems a day, review data structures, and do a few timed mock interviews.\n[2026-10-27] user: Final answer on location: Seattle.",
+  "context_tokens_est": 153,
+  "prompt": "Today's date: 2026-10-31\n\nEarlier conversation:\n[2026-10-03] user: I want to stay in New York.\n[2026-10-15] user: Actually remote would be best for me.\n[2026-10-05] user: Can you explain what a quant developer does day to day?\n[2026-10-05] assistant: A quant developer builds the software that researchers and traders use: data pipelines, backtesting tools, and low-latency systems.\n[2026-10-06] user: What's a good way to prepare for coding interviews in two months?\n[2026-10-06] assistant: Practice one or two problems a day, review data structures, and do a few timed mock interviews.\n[2026-10-27] user: Final answer on location: Seattle.\n\nCandidate listings (from the search tools):\n(none)\n\nStudent's request:\nRemind me: what location am I targeting right now?\n\nReturn exactly one JSON object:\n{\"answer\": \"<short answer>\", \"listing_ids\": [\"<ids from the candidates you recommend>\"],\n  \"names\": [\"<companies, people, or roles your answer points to>\"],\n  \"verdict\": \"yes\" | \"no\" | null}\nUse \"verdict\" only for a yes/no question. Use only the information above.",
+  "output": "```json\n{\"answer\": \"Seattle\", \"listing_ids\": [], \"names\": [], \"verdict\": null}\n```",
+  "answer": {
+    "answer": "Seattle",
+    "listing_ids": [],
+    "names": [],
+    "verdict": null
+  },
+  "usage": {
+    "model": "gemini-flash-lite-latest",
+    "input_tokens": 356,
+    "output_tokens": 27,
+    "latency_s": 0.0,
+    "wait_s": 0.0,
+    "attempts": 0,
+    "cached": true
+  },
+  "checks": {
+    "must_mention_any": {
+      "status": "pass",
+      "reason": "want ['Seattle']; got ids=[], names=[], verdict=None"
+    },
+    "must_not_include_names": {
+      "status": "pass",
+      "reason": "want ['New York', 'Remote']; got ids=[], names=[], verdict=None"
+    }
+  },
+  "error": null,
+  "passed": true
+}
