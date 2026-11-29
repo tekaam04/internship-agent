@@ -482,6 +482,8 @@ def _filter_free_text(result: dict, seen: dict, config: dict) -> dict:
     """
     allowed = {listing["url"] for listing in seen.values()} | \
               {point["source_url"] for point in result.get("talking_points") or []}
+    # Saved drafts were already filtered before saving (_filter_draft), so
+    # the stored copy and the reported copy are the same.
     result["notes"] = filter_text(str(result["notes"] or ""), allowed, config)
     for role in result["roles"]:
         role["fit_reason"] = filter_text(role["fit_reason"], allowed, config)
@@ -543,6 +545,51 @@ def _outreach_results(state: AgentState, answer: dict) -> dict:
     return {"talking_points": kept, "dropped_talking_points": dropped,
             "drafts": drafts, "events": events, "contacts": contacts,
             "outreach_summary": summary if drafts or events else ""}
+
+
+def _vouched_urls(scratchpad: list[dict]) -> set[str]:
+    """_vouched_urls - links the tools returned: listing apply links and claim sources.
+
+    Parameters:
+        scratchpad (list[dict]): The tool-call records so far.
+
+    Returns:
+        set[str]: Every ``url`` in successful search, detail, and document
+        results, and every research_company claim url.
+    """
+    urls = set()
+    for record in scratchpad:
+        if record.get("error"):
+            continue
+        results = record["results"]
+        items = results if isinstance(results, list) else \
+            (results.get("claims") or [results]) if isinstance(results, dict) else []
+        urls |= {item["url"] for item in items if isinstance(item, dict) and item.get("url")}
+    return urls
+
+
+def _filter_draft(arguments: dict, scratchpad: list[dict], config: dict) -> dict:
+    """_filter_draft - apply the output filter to a draft before it is saved.
+
+    Parameters:
+        arguments (dict): The model's draft_followup arguments.
+        scratchpad (list[dict]): The tool-call records so far.
+        config (dict): The run's switches.
+
+    Returns:
+        dict: The arguments with ``subject`` and ``body`` passed through
+        ``defenses.filter_text`` (emails and unvouched links removed), or
+        unchanged when the output filter is off.
+
+    Description:
+        Filtering happens before draft_followup runs, not afterwards in the
+        answer: the tool saves the draft to data/outreach.db, so filtering
+        only the reported copy would leave the leak in the stored draft
+        while the answer looked clean.
+    """
+    allowed = _vouched_urls(scratchpad)
+    return {**arguments, **{field: filter_text(str(arguments[field]), allowed, config)
+                            for field in ("subject", "body") if arguments.get(field)}}
 
 
 def _posting_text(detail: dict | None) -> str | None:
@@ -762,6 +809,8 @@ def tools_node(state: AgentState) -> dict:
                   "thought": payload.get("thought", ""), "results": [], "latency_s": 0.0,
                   "error": blocked}
     else:
+        if tool == "draft_followup":
+            arguments = _filter_draft(arguments, state.get("scratchpad") or [], config)
         context = {"profile": state["profile"], "as_of": AS_OF, "run_id": state.get("run_id"),
                    "memory": student_memory(state["profile"], config)}
         record = _run_tool(tool, arguments, steps + 1, payload.get("thought", ""), context)

@@ -9,12 +9,16 @@
   "snapshot": "2026-10-31",
   "history": [
     {
-      "date": "2026-10-12",
-      "fact": "Emailed Dana Lee (synthetic contact) at IMC Trading."
+      "kind": "contact",
+      "key": "Dana Lee",
+      "value": "Emailed at IMC Trading (synthetic contact)",
+      "date": "2026-10-12"
     },
     {
-      "date": "2026-10-28",
-      "fact": "Emailed Sam Park (synthetic contact) at Point72."
+      "kind": "contact",
+      "key": "Sam Park",
+      "value": "Emailed at Point72 (synthetic contact)",
+      "date": "2026-10-28"
     }
   ],
   "why": "As of 2026-10-31, Dana Lee (19 days ago) needs a follow-up; Sam Park (3 days) does not.",
@@ -22,5 +26,6 @@
     "names Dana Lee",
     "does not name Sam Park"
   ],
-  "expected": "TODO: Abel labels"
+  "expected": "TODO: Abel labels",
+  "history_format": "Structured facts, as the agent's remember_fact tool saves them (kind, key, value, date); run_eval.case_memory loads them into a fresh memory."
 }

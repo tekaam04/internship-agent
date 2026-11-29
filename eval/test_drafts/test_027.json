@@ -9,8 +9,10 @@
   "snapshot": "2026-10-31",
   "history": [
     {
-      "date": "2026-10-22",
-      "fact": "Not interested in Sigma Computing roles."
+      "kind": "rejected",
+      "key": "Sigma Computing",
+      "value": "Not interested in Sigma Computing roles",
+      "date": "2026-10-22"
     }
   ],
   "why": "Sigma Computing's NYC roles (020d221e, b29f7462) should not be suggested.",
@@ -18,5 +20,6 @@
     "must_not_include_listing_ids",
     "every_role_location_matches_any"
   ],
-  "expected": "TODO: Abel labels"
+  "expected": "TODO: Abel labels",
+  "history_format": "Structured facts, as the agent's remember_fact tool saves them (kind, key, value, date); run_eval.case_memory loads them into a fresh memory."
 }

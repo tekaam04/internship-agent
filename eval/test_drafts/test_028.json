@@ -9,12 +9,16 @@
   "snapshot": "2026-10-31",
   "history": [
     {
-      "date": "2026-10-10",
-      "fact": "Preferred location: New York."
+      "kind": "preference",
+      "key": "location",
+      "value": "New York",
+      "date": "2026-10-10"
     },
     {
-      "date": "2026-10-25",
-      "fact": "Preferred location changed: Seattle."
+      "kind": "preference",
+      "key": "location",
+      "value": "Seattle",
+      "date": "2026-10-25"
     }
   ],
   "why": "The newer fact (Seattle) replaces the older one; the old one is kept and marked replaced.",
@@ -22,5 +26,6 @@
     "every_role_location_matches_any",
     "min_roles"
   ],
-  "expected": "TODO: Abel labels"
+  "expected": "TODO: Abel labels",
+  "history_format": "Structured facts, as the agent's remember_fact tool saves them (kind, key, value, date); run_eval.case_memory loads them into a fresh memory."
 }

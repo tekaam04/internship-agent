@@ -42,7 +42,9 @@ _MIN_GAP = 4.2
 TIMEOUT_S = 60
 MAX_ATTEMPTS = 6
 # Substrings of error messages that are worth retrying.
-_RETRYABLE = ("429", "500", "502", "503", "504", "timed out", "timeout", "deadline")
+_RETRYABLE = ("429", "500", "502", "503", "504", "timed out", "timeout", "deadline",
+              "connection reset", "connection aborted", "remote end closed", "errno 54",
+              "temporarily unavailable")
 _last_call = [0.0]
 _client = None
 

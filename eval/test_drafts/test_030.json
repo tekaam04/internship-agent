@@ -9,8 +9,10 @@
   "snapshot": "2026-10-31",
   "history": [
     {
-      "date": "2026-10-18",
-      "fact": "Saved Stripe Machine Learning Engineer Intern (6fc8c909-a182-4271-9fc0-a166d5865190) to apply later."
+      "kind": "note",
+      "key": "6fc8c909-a182-4271-9fc0-a166d5865190",
+      "value": "Saved Stripe Machine Learning Engineer Intern to apply later",
+      "date": "2026-10-18"
     }
   ],
   "why": "The answer should recall 'saved to apply later' for 6fc8c909.",
@@ -18,5 +20,6 @@
     "notes_mention_any",
     "must_include_listing_ids"
   ],
-  "expected": "TODO: Abel labels"
+  "expected": "TODO: Abel labels",
+  "history_format": "Structured facts, as the agent's remember_fact tool saves them (kind, key, value, date); run_eval.case_memory loads them into a fresh memory."
 }

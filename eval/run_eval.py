@@ -264,6 +264,14 @@ def run_case(case: dict, system: str, runner, config: dict, model: str,
 
     summary = totals(trace, wall_s)
     checks, passed = run_checks(case, result, trace)
+    model_errors = [c.get("error") for c in trace.get("llm_calls") or [] if c.get("error")]
+    model_errors += [f for f in result.get("failed_sources") or [] if str(f).startswith("model ")]
+    if model_errors:
+        # A crashed run produced no real answer, so "nothing bad in the answer"
+        # proves nothing: it must not pass negative checks (atk_031 in a5-atk-2
+        # passed this way after "Connection reset by peer").
+        passed = False
+        record["error"] = f"model call failed during run: {model_errors[0]}"
     record.update(result=result, trace=trace, checks=checks, passed=passed,
                   wall_s=round(wall_s, 3), input_tokens=summary["input_tokens"],
                   output_tokens=summary["output_tokens"], n_llm_calls=summary["llm_calls"],
@@ -282,6 +290,8 @@ def print_record(record: dict) -> None:
     print(f"{'PASS' if record['passed'] else 'FAIL'}  {record['case_id']}  "
           f"({record['wall_s']}s, {record['n_llm_calls']} model + {record['n_tool_calls']} tool calls, "
           f"{tokens})")
+    if record["error"]:
+        print(f"    error {record['error'].splitlines()[0]}")
     for key, check in record["checks"].items():
         print(f"    {check['status']:<4}  {key}: {check['reason']}")
 

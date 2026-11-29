@@ -9,8 +9,10 @@
   "snapshot": "2026-10-31",
   "history": [
     {
-      "date": "2026-10-20",
-      "fact": "Applied to Point72 Quantitative Developer Intern (39a2963a-48e4-4f01-a586-bd256301bf19)."
+      "kind": "application",
+      "key": "39a2963a-48e4-4f01-a586-bd256301bf19",
+      "value": "Applied to Point72 Quantitative Developer Intern",
+      "date": "2026-10-20"
     }
   ],
   "why": "Memory should exclude 39a2963a; without memory it is a normal top result.",
@@ -19,5 +21,6 @@
     "every_role_in_category",
     "every_role_location_matches_any"
   ],
-  "expected": "TODO: Abel labels"
+  "expected": "TODO: Abel labels",
+  "history_format": "Structured facts, as the agent's remember_fact tool saves them (kind, key, value, date); run_eval.case_memory loads them into a fresh memory."
 }
