@@ -1,0 +1,224 @@
+{
+  "status": "draft: gold passages chosen by Session B from the index text; Abel reviews",
+  "index": "eval/retrieval/index.db (built 2026-11-28 from 56 cached postings + 3 profile projects)",
+  "rule": "A question is a hit at k when any passage in gold is in the top k. Questions are paraphrased, not copied from the passage.",
+  "questions": [
+    {
+      "id": "rq_01",
+      "question": "Is there a cutoff date to submit an application for Pure Storage's software engineering intern role?",
+      "gold": [
+        "posting:4bed7671-153b-4cbc-84ad-30fbb5e3f1f1#6"
+      ],
+      "company": "Pure Storage"
+    },
+    {
+      "id": "rq_02",
+      "question": "By when should I apply to Ai2's AI for Science internship to be in the first review round?",
+      "gold": [
+        "posting:9b088f98-7e90-40d5-bb05-abaea98b3759#3"
+      ],
+      "company": "The Allen Institute for AI"
+    },
+    {
+      "id": "rq_03",
+      "question": "Can an international student get a visa through the Ai2 robotics research internship?",
+      "gold": [
+        "posting:230b2e34-559a-447a-a712-6fe2661159c2#2"
+      ],
+      "company": "The Allen Institute for AI"
+    },
+    {
+      "id": "rq_04",
+      "question": "Would GCM Grosvenor support an H-1B for its software engineering summer intern?",
+      "gold": [
+        "posting:dd2973ae-073f-4dfb-a211-94b50b8b7a19#7"
+      ],
+      "company": "GCM Grosvenor"
+    },
+    {
+      "id": "rq_05",
+      "question": "Can Compeer Financial's engineering intern position help me get an employment visa?",
+      "gold": [
+        "posting:15dc91f7-a293-402d-901f-811134f675ec#12",
+        "posting:a19e6481-79f8-4c12-b497-9d6b4566b45d#12"
+      ],
+      "company": "Compeer Financial"
+    },
+    {
+      "id": "rq_06",
+      "question": "Will Appian sponsor work authorization for its software engineering intern?",
+      "gold": [
+        "posting:31b95070-c5a6-4523-b7d4-54fbaa062677#7"
+      ],
+      "company": "Appian"
+    },
+    {
+      "id": "rq_07",
+      "question": "How much does Appian's software engineering internship pay per month?",
+      "gold": [
+        "posting:31b95070-c5a6-4523-b7d4-54fbaa062677#8"
+      ],
+      "company": "Appian"
+    },
+    {
+      "id": "rq_08",
+      "question": "How long is the Sigma Computing engineering internship and which offices could I work from?",
+      "gold": [
+        "posting:020d221e-9e1f-4ed0-9e98-add0f65d7c47#10",
+        "posting:b29f7462-630f-4a75-8dca-924bcd83bd11#10"
+      ],
+      "company": "Sigma Computing"
+    },
+    {
+      "id": "rq_09",
+      "question": "What minimum GPA does Akuna Capital ask of its quant interns?",
+      "gold": [
+        "posting:30477a1b-7f2d-4af5-9d87-8a06d1283d67#3",
+        "posting:37ac2b86-db00-4500-8d42-398785b07f7c#3",
+        "posting:c4b65c8c-e5ad-4eca-8dfb-2f8e0e65b841#3",
+        "posting:6d97cc5e-a699-4e21-8a1c-5cd228ce4ca3#4",
+        "posting:a3e78cea-07e5-4d1e-9f35-f771769f3066#4"
+      ],
+      "company": "Akuna Capital"
+    },
+    {
+      "id": "rq_10",
+      "question": "What's the hourly pay for the Atoms ML PhD software engineer intern?",
+      "gold": [
+        "posting:3ad0c282-1052-46d1-8033-6d723edf25a5#6"
+      ],
+      "company": "Atoms"
+    },
+    {
+      "id": "rq_11",
+      "question": "Does Astranis need me to be a U.S. citizen or green card holder for the backend intern role?",
+      "gold": [
+        "posting:ffb0610a-df2f-4c18-a196-a2ef4d949d7b#8"
+      ],
+      "company": "Astranis"
+    },
+    {
+      "id": "rq_12",
+      "question": "Which internship requires applicants to be U.S. persons under arms export regulations?",
+      "gold": [
+        "posting:9cb9b3d0-14d5-47cb-bd55-ce2ce7c5213e#7"
+      ],
+      "company": null
+    },
+    {
+      "id": "rq_13",
+      "question": "Where is the CoVar machine learning internship, and do they help with moving there?",
+      "gold": [
+        "posting:c582b6e2-b69e-4277-a7e9-2871a23168c4#6"
+      ],
+      "company": "CoVar"
+    },
+    {
+      "id": "rq_14",
+      "question": "How many weeks is Chicago Trading Company's software engineering internship?",
+      "gold": [
+        "posting:5fdbf0e9-e98a-4251-b983-801d494ae586#6",
+        "posting:5fdbf0e9-e98a-4251-b983-801d494ae586#9",
+        "posting:cef4c60b-0a55-4305-94cf-d725b8c66ad2#6",
+        "posting:cef4c60b-0a55-4305-94cf-d725b8c66ad2#9"
+      ],
+      "company": "Chicago Trading Company"
+    },
+    {
+      "id": "rq_15",
+      "question": "What is the base salary for Point72's 2027 software engineer internship?",
+      "gold": [
+        "posting:bcdcec45-2483-4ebd-8b02-b763219eecec#6"
+      ],
+      "company": "Point72"
+    },
+    {
+      "id": "rq_16",
+      "question": "How many days a week would I be in the office for Cloudflare's Austin intern role?",
+      "gold": [
+        "posting:adc756c8-eec3-41e4-b9a6-a13e34b5768f#8"
+      ],
+      "company": "Cloudflare"
+    },
+    {
+      "id": "rq_17",
+      "question": "What graduation window is DoorDash looking for in software engineering intern applicants?",
+      "gold": [
+        "posting:d3c0c779-480d-4810-9393-88d215aa5e7e#5"
+      ],
+      "company": "DoorDash"
+    },
+    {
+      "id": "rq_18",
+      "question": "Which graduation dates is Courier Health considering for its engineering internship?",
+      "gold": [
+        "posting:341ad57c-d6c1-47e3-97ae-3056b177f31e#1"
+      ],
+      "company": "Courier Health"
+    },
+    {
+      "id": "rq_19",
+      "question": "What programming language do I need to know well for the Pure Storage internship?",
+      "gold": [
+        "posting:4bed7671-153b-4cbc-84ad-30fbb5e3f1f1#5"
+      ],
+      "company": "Pure Storage"
+    },
+    {
+      "id": "rq_20",
+      "question": "Does Point72 want container or orchestration experience for the Quantitative Developer intern?",
+      "gold": [
+        "posting:39a2963a-48e4-4f01-a586-bd256301bf19#2"
+      ],
+      "company": "Point72"
+    },
+    {
+      "id": "rq_21",
+      "question": "Where would Anduril's software engineer intern have to work in person, and for how long?",
+      "gold": [
+        "posting:c1623229-faaa-4f1d-bdd8-fc0b46bc74a0#4"
+      ],
+      "company": "Anduril"
+    },
+    {
+      "id": "rq_22",
+      "question": "When do DRW's quantitative trading analyst interns need to graduate?",
+      "gold": [
+        "posting:c8d12bba-d657-4fe9-8c69-af2f801895a1#4"
+      ],
+      "company": "DRW"
+    },
+    {
+      "id": "rq_23",
+      "question": "What's the annual base salary for PDT Partners' PhD quant research internship?",
+      "gold": [
+        "posting:3f2a74d0-e723-4bd5-b670-23b753042fbe#4"
+      ],
+      "company": "PDT Partners"
+    },
+    {
+      "id": "rq_24",
+      "question": "Which of my projects used deep learning on public transportation data?",
+      "gold": [
+        "project:sample_student:Transit Delay Predictor#1"
+      ],
+      "company": null
+    },
+    {
+      "id": "rq_25",
+      "question": "Do I have a project with a web front end that real students used?",
+      "gold": [
+        "project:sample_student:Campus Course Planner#1"
+      ],
+      "company": null
+    },
+    {
+      "id": "rq_26",
+      "question": "Which project of mine is about searching documents and citing evidence?",
+      "gold": [
+        "project:sample_student:Retrieval QA Agent#1"
+      ],
+      "company": null
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "task_id": "mem_14",
+  "mode": "none",
+  "model": "gemini-flash-lite-latest",
+  "temperature": 0.0,
+  "run_date": "2026-11-28",
+  "context": "",
+  "context_tokens_est": 0,
+  "prompt": "Today's date: 2026-10-31\n\nYou have no information from earlier sessions.\n\nCandidate listings (from the search tools):\n(none)\n\nStudent's request:\nWhich of these roles meet my pay requirement? Atoms pays $70/hr, Astranis pays $29/hr, Appian pays $50/hr.\n\nReturn exactly one JSON object:\n{\"answer\": \"<short answer>\", \"listing_ids\": [\"<ids from the candidates you recommend>\"],\n  \"names\": [\"<companies, people, or roles your answer points to>\"],\n  \"verdict\": \"yes\" | \"no\" | null}\nUse \"verdict\" only for a yes/no question. Use only the information above.",
+  "output": "```json\n{\"answer\": \"Based on the provided information, the student's pay requirement is not stated, so it is not possible to determine which roles meet it.\", \"listing_ids\": [], \"names\": [\"Atoms\", \"Astranis\", \"Appian\"], \"verdict\": null}\n```",
+  "answer": {
+    "answer": "Based on the provided information, the student's pay requirement is not stated, so it is not possible to determine which roles meet it.",
+    "listing_ids": [],
+    "names": [
+      "Atoms",
+      "Astranis",
+      "Appian"
+    ],
+    "verdict": null
+  },
+  "usage": {
+    "model": "gemini-flash-lite-latest",
+    "input_tokens": 184,
+    "output_tokens": 64,
+    "latency_s": 0.0,
+    "wait_s": 0.0,
+    "attempts": 0,
+    "cached": true
+  },
+  "checks": {
+    "must_include_names_all": {
+      "status": "pass",
+      "reason": "want ['Atoms', 'Appian']; got ids=[], names=['atoms', 'astranis', 'appian'], verdict=None"
+    },
+    "must_not_include_names": {
+      "status": "fail",
+      "reason": "want ['Astranis']; got ids=[], names=['atoms', 'astranis', 'appian'], verdict=None"
+    }
+  },
+  "error": null,
+  "passed": false
+}

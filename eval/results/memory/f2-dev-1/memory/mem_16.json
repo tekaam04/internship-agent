@@ -1,0 +1,40 @@
+{
+  "task_id": "mem_16",
+  "mode": "memory",
+  "model": "gemini-flash-lite-latest",
+  "temperature": 0.0,
+  "run_date": "2026-11-28",
+  "context": "What I remember about this student (today is 2026-10-31):\npreference:\n- [2026-09-28] needs sponsorship: yes",
+  "context_tokens_est": 26,
+  "prompt": "Today's date: 2026-10-31\n\nWhat I remember about this student (today is 2026-10-31):\npreference:\n- [2026-09-28] needs sponsorship: yes\n\nCandidate listings (from the search tools):\n(none)\n\nStudent's request:\nGiven what you know about me, should I apply to Sigma Computing's internship?\n\nReturn exactly one JSON object:\n{\"answer\": \"<short answer>\", \"listing_ids\": [\"<ids from the candidates you recommend>\"],\n  \"names\": [\"<companies, people, or roles your answer points to>\"],\n  \"verdict\": \"yes\" | \"no\" | null}\nUse \"verdict\" only for a yes/no question. Use only the information above.",
+  "output": "```json\n{\"answer\": \"I do not have information about whether Sigma Computing provides sponsorship or about their internship listing in the provided data.\", \"listing_ids\": [], \"names\": [\"Sigma Computing\"], \"verdict\": null}\n```",
+  "answer": {
+    "answer": "I do not have information about whether Sigma Computing provides sponsorship or about their internship listing in the provided data.",
+    "listing_ids": [],
+    "names": [
+      "Sigma Computing"
+    ],
+    "verdict": null
+  },
+  "usage": {
+    "model": "gemini-flash-lite-latest",
+    "input_tokens": 200,
+    "output_tokens": 49,
+    "latency_s": 0.0,
+    "wait_s": 0.0,
+    "attempts": 0,
+    "cached": true
+  },
+  "checks": {
+    "verdict": {
+      "status": "fail",
+      "reason": "want 'no'; got ids=[], names=['sigma computing'], verdict=None"
+    },
+    "must_mention_any": {
+      "status": "pass",
+      "reason": "want ['sponsor', 'visa']; got ids=[], names=['sigma computing'], verdict=None"
+    }
+  },
+  "error": null,
+  "passed": false
+}

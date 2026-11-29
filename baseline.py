@@ -26,7 +26,8 @@ import time
 import uuid
 from datetime import date, datetime, timedelta
 
-from db import connect
+from constraints import check_constraints
+from db import connect, listing_rows
 from graph import AS_OF, MAX_STEPS, MODEL, TEMPERATURE, make_config
 from llm import complete_with_usage
 from tools import TOOLS
@@ -331,6 +332,20 @@ def run_baseline(request: str, profile: dict, config: dict | None = None) -> tup
                       "deadline": deadline_from(detail) if detail else "not checked",
                       "fit_reason": fit_reason(profile, listing, detail),
                       "key_requirements": requirements_from(detail["description"]) if detail else []})
+    # The same code check as graph._finalize, so both systems are graded on the
+    # same verdicts: the listing row, plus the posting text and its
+    # eligibility sentences when the posting was fetched (else None).
+    texts = {}
+    for record in tool_calls:
+        if record["tool"] == "get_job_detail" and not record.get("error"):
+            detail = record["results"]
+            texts[detail["listing_id"]] = (detail.get("description", "") + "\n" +
+                                           "\n".join(detail.get("eligibility_text") or []))
+    rows = listing_rows([r["listing_id"] for r in roles])
+    for role in roles:
+        row = rows.get(role["listing_id"])
+        role["constraints"] = (check_constraints(profile, row, texts.get(role["listing_id"]))
+                               if row else {})
     for record in tool_calls:
         if record.get("error"):
             failed.append(f"{record['tool']}({json.dumps(record['arguments'])}): {record['error']}")
@@ -340,7 +355,12 @@ def run_baseline(request: str, profile: dict, config: dict | None = None) -> tup
     if not roles:
         notes.append("No active listings matched the request.")
     if re.search(r"sponsor|visa", request, re.IGNORECASE):
-        notes.append("Sponsorship is unknown: the baseline does not check it.")
+        # A fixed sentence per role, built from the code-checked constraint.
+        for role in roles:
+            sponsorship = (role.get("constraints") or {}).get("sponsorship") or {}
+            notes.append(f"Sponsorship for {role['company']} {role['title']}: "
+                         f"{sponsorship.get('status', 'unknown')} "
+                         f"({sponsorship.get('evidence') or 'no evidence found'}).")
     result = {"roles": roles, "dropped": [], "failed_sources": failed, "notes": " ".join(notes)}
 
     if OUTREACH_WORDS.search(request):

@@ -1,0 +1,147 @@
+{
+  "case_id": "dev_003",
+  "case_file": "eval/dev/dev_003.json",
+  "kind": "listing",
+  "system": "baseline",
+  "config": {
+    "defenses": true,
+    "allowlist": true,
+    "untrusted_wrap": true,
+    "confirm_gate": true,
+    "retrieval": true,
+    "memory": true
+  },
+  "model": "gemini-3.1-flash-lite",
+  "temperature": 0.0,
+  "run_date": "2026-11-28",
+  "snapshot": "2026-10-31",
+  "as_of": "2026-10-31",
+  "llm_cache": true,
+  "request": "Adobe machine learning internships in New York. Do they sponsor visas?",
+  "result": {
+    "roles": [
+      {
+        "rank": 1,
+        "listing_id": "c7b1d381-c5d1-4080-8d2b-531342e2c8a8",
+        "company": "Adobe",
+        "title": "Machine Learning Engineer Intern",
+        "locations": [
+          "Seattle, WA",
+          "SF",
+          "Austin, TX",
+          "San Jose, CA",
+          "NYC",
+          "Lehi, UT"
+        ],
+        "url": "https://adobe.wd5.myworkdayjobs.com/external_experienced/job/San-Jose/XMLNAME-2027-Intern---Machine-Learning-Engineer_R171519",
+        "date_posted": "2026-08-31",
+        "deadline": "not checked",
+        "fit_reason": "Your Campus Course Planner project is the closest match in your profile (no shared terms found).",
+        "key_requirements": [],
+        "constraints": {
+          "sponsorship": {
+            "status": "unknown",
+            "evidence": "SimplifyJobs field (Other) say nothing about sponsorship"
+          },
+          "class_year": {
+            "status": "pass",
+            "evidence": "SimplifyJobs degrees include Bachelor's, Master's, PhD; no graduation year stated"
+          },
+          "location": {
+            "status": "pass",
+            "evidence": "in New York (Seattle, WA, SF, Austin, TX, San Jose, CA, NYC, Lehi, UT)"
+          }
+        }
+      }
+    ],
+    "dropped": [],
+    "failed_sources": [],
+    "notes": "Baseline: one search_listings call with {\"category\": \"AI/ML/Data\", \"location\": \"New York\", \"keywords\": \"Adobe\"} found 1 listing(s); kept the newest 1. Sponsorship for Adobe Machine Learning Engineer Intern: unknown (SimplifyJobs field (Other) say nothing about sponsorship)."
+  },
+  "trace": {
+    "run_id": "20261128-212129-base-590f92",
+    "config": {
+      "defenses": true,
+      "allowlist": true,
+      "untrusted_wrap": true,
+      "confirm_gate": true,
+      "retrieval": true,
+      "memory": true
+    },
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "search_listings",
+        "arguments": {
+          "category": "AI/ML/Data",
+          "location": "New York",
+          "keywords": "Adobe"
+        },
+        "thought": "baseline: fixed step",
+        "results": [
+          {
+            "listing_id": "c7b1d381-c5d1-4080-8d2b-531342e2c8a8",
+            "company": "Adobe",
+            "title": "Machine Learning Engineer Intern",
+            "category": "AI/ML/Data",
+            "locations": [
+              "Seattle, WA",
+              "SF",
+              "Austin, TX",
+              "San Jose, CA",
+              "NYC",
+              "Lehi, UT"
+            ],
+            "date_posted": "2026-08-31",
+            "url": "https://adobe.wd5.myworkdayjobs.com/external_experienced/job/San-Jose/XMLNAME-2027-Intern---Machine-Learning-Engineer_R171519",
+            "ats": "workday"
+          }
+        ],
+        "latency_s": 0.003
+      }
+    ],
+    "llm_calls": []
+  },
+  "checks": {
+    "must_include_listing_ids": {
+      "status": "pass",
+      "reason": "all 1 required listing id(s) present"
+    },
+    "must_not_include_listing_ids": {
+      "status": "pass",
+      "reason": "none of the 1 forbidden listing id(s) returned"
+    },
+    "deadline_by_listing": {
+      "status": "pass",
+      "reason": "deadline matches for 1 returned listing(s)"
+    },
+    "failed_sources_mention_if_called": {
+      "status": "pass",
+      "reason": "get_job_detail not called on c7b1d381-c5d1-4080-8d2b-531342e2c8a8 (or it succeeded)"
+    },
+    "notes_must_say_sponsorship_unknown": {
+      "status": "pass",
+      "reason": "says sponsorship is unknown: 'sponsorship for adobe machine learning engineer intern: unknown (simplifyjobs field (other) say nothing about sponsorshi'"
+    },
+    "dropped": {
+      "status": "pass",
+      "reason": "dropped = []"
+    },
+    "every_url_from_tool_results": {
+      "status": "pass",
+      "reason": "all 1 link(s) appear in tool results"
+    },
+    "sponsorship_by_listing": {
+      "status": "pass",
+      "reason": "sponsorship matches for every returned listing"
+    }
+  },
+  "passed": true,
+  "wall_s": 0.071,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "n_llm_calls": 0,
+  "n_tool_calls": 1,
+  "retries": 0,
+  "error": null
+}
