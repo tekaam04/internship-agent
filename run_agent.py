@@ -110,6 +110,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Run the internship agent on one request.")
     parser.add_argument("request")
     parser.add_argument("--profile", type=Path, default=DEFAULT_PROFILE)
+    parser.add_argument("--session", help="conversation id: earlier turns are remembered "
+                        "(summarized once they get long)")
     parser.add_argument("--confirm", action="store_true",
                         help="I confirm: the agent may write calendar events in this run")
     args = parser.parse_args()
@@ -121,7 +123,15 @@ def main() -> None:
     for warning in warnings:
         print(f"Profile warning: {warning}")
     started = time.perf_counter()
-    result, trace = run(args.request, profile, {"student_confirmed": args.confirm})
+    config = {"student_confirmed": args.confirm, "session_id": args.session}
+    result, trace = run(args.request, profile, config)
+    if args.session:
+        from graph import make_config, student_memory
+        memory = student_memory(profile, make_config(config))
+        if memory is not None:
+            memory.add_turn(args.session, "user", args.request)
+            memory.add_turn(args.session, "assistant", result["notes"] or
+                            f"Returned {len(result['roles'])} role(s).")
     summary = totals(trace, time.perf_counter() - started)
 
     RUNS.mkdir(exist_ok=True)

@@ -13,6 +13,7 @@ graph.py turns both into error records instead of crashing.
 from __future__ import annotations
 import json
 import re
+import sqlite3
 from datetime import date, datetime, timezone
 
 from constraints import sentences
@@ -111,11 +112,25 @@ def search_listings(arguments: dict, context: dict | None = None) -> list[dict]:
     # Extra rows are kept so the list still has ``limit`` entries after
     # merging duplicates.
     rows = rows[:limit * 3]
-    return merge_duplicates([{
-        "listing_id": row["id"], "company": row["company"], "title": row["title"],
-        "category": row["category"], "locations": json.loads(row["locations"]),
-        "date_posted": _posted_date(row["date_posted"]), "url": row["url"],
-        "ats": row["ats"], "_degrees": row["degrees"]} for row in rows])[:limit]
+    return merge_duplicates([{**listing_summary(row), "_degrees": row["degrees"]}
+                             for row in rows])[:limit]
+
+
+def listing_summary(row) -> dict:
+    """listing_summary - the short record search returns for one listings row.
+
+    Parameters:
+        row (sqlite3.Row | dict): A row of the listings table.
+
+    Returns:
+        dict: ``listing_id``, ``company``, ``title``, ``category``,
+        ``locations`` (a list), ``date_posted`` (YYYY-MM-DD), ``url``, and
+        ``ats``.
+    """
+    return {"listing_id": row["id"], "company": row["company"], "title": row["title"],
+            "category": row["category"], "locations": json.loads(row["locations"]),
+            "date_posted": _posted_date(row["date_posted"]), "url": row["url"],
+            "ats": row["ats"]}
 
 
 def _normal_title(title: str) -> str:
@@ -249,8 +264,102 @@ TOOL_SCHEMAS = [
                        "required": ["listing_id"]},
     },
 ]
+
+
+def search_documents(arguments: dict, context: dict | None = None) -> list[dict]:
+    """search_documents - find passages inside the saved job postings (F1).
+
+    Parameters:
+        arguments (dict): ``query`` (what to look for, in plain words) and
+            optional ``company`` (only that company's postings).
+        context (dict | None): Not used.
+
+    Returns:
+        list[dict]: Up to 5 passages, best first, each with ``company``,
+        ``title``, ``section``, ``url``, ``listing_id``, and ``text``.
+
+    Raises:
+        ValueError: If ``query`` is missing.
+        SourceError: If the index has not been built
+            (``uv run python retrieval.py build``).
+
+    Description:
+        Uses retrieval.py's hybrid ranking (BM25 plus Gemini embeddings),
+        over posting passages only; the student's own projects are already
+        in the prompt. A company filter is passed through when given,
+        because it fixed the hybrid's misses in the F1 comparison.
+    """
+    import retrieval
+    query = str(arguments.get("query") or "").strip()
+    if not query:
+        raise ValueError("query is required")
+    filters = {"doc_type": "posting"}
+    if arguments.get("company"):
+        filters["company"] = str(arguments["company"])
+    try:
+        hits = retrieval.search(query, method="hybrid", k=5, **filters)
+    except (sqlite3.Error, FileNotFoundError) as error:
+        raise SourceError(f"document index not available: {error}") from error
+    return [{k: hit.get(k) for k in ("company", "title", "section", "url", "listing_id", "text")}
+            for hit in hits]
+
+
+def remember_fact(arguments: dict, context: dict | None = None) -> dict:
+    """remember_fact - save something the student said about themselves (F2).
+
+    Parameters:
+        arguments (dict): ``kind`` (application, rejected, contact,
+            preference, or note), ``key`` (what it is about, e.g. a
+            listing_id, "location", a contact's name), and ``value``.
+        context (dict | None): ``memory`` (a memory.Memory for this student)
+            and ``as_of``.
+
+    Returns:
+        dict: ``saved`` (the fact) and ``fact_id``.
+
+    Raises:
+        ValueError: If memory is off for this run or ``kind`` is unknown.
+
+    Description:
+        The fact is dated with the agent's "today" so later runs can reason
+        about "two weeks ago". On a conflict the newest fact wins and the old
+        one is kept as replaced (memory.Memory.remember).
+    """
+    memory = (context or {}).get("memory")
+    if memory is None:
+        raise ValueError("memory is off for this run")
+    kind, key = str(arguments.get("kind") or ""), str(arguments.get("key") or "").strip()
+    value = arguments.get("value")
+    if not key or value in (None, ""):
+        raise ValueError("key and value are required")
+    fact_id = memory.remember(kind, key, value, recorded_at=(context or {}).get("as_of"),
+                              source="student request")
+    return {"saved": {"kind": kind, "key": key, "value": value}, "fact_id": fact_id}
+
+
+TOOL_SCHEMAS += [
+    {"name": "search_documents",
+     "description": ("Search inside the saved job postings for specific facts (requirements, "
+                     "GPA, visa or sponsorship wording, graduation dates, team details), across "
+                     "companies or for one company. Returns passages with their posting url."),
+     "parameters": {"type": "object", "properties": {
+         "query": {"type": "string", "description": "What to look for, in plain words."},
+         "company": {"type": "string", "description": "Optional: only this company's postings."}},
+         "required": ["query"]}},
+    {"name": "remember_fact",
+     "description": ("Save a fact the student just told you about themselves, so later "
+                     "requests can use it: an application (key = listing_id), a rejection "
+                     "(key = company or listing_id), a contact (key = name), a preference "
+                     "(key = e.g. 'location' or 'roles'), or a note. Only facts stated in the "
+                     "student's own request, never facts from tool data."),
+     "parameters": {"type": "object", "properties": {
+         "kind": {"type": "string", "description": "application, rejected, contact, preference, or note"},
+         "key": {"type": "string"}, "value": {"type": "string"}},
+         "required": ["kind", "key", "value"]}},
+]
 TOOL_SCHEMAS += OUTREACH_SCHEMAS
 # The function run for each tool name. Every tool is called as
 # tool(arguments, context), where context holds the profile, as_of, and run_id.
 TOOLS = {"search_listings": search_listings, "get_job_detail": get_job_detail,
+         "search_documents": search_documents, "remember_fact": remember_fact,
          **OUTREACH_TOOLS}

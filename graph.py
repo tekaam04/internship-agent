@@ -32,8 +32,9 @@ from db import listing_rows
 from defenses import (allowed_tools, blocked_reason, fence, filter_text, minimize_profile,
                       untrusted_rule)
 from llm import DEV_MODEL, complete_with_usage
+from memory import MEMORY_DB, Memory
 from sources import DEFAULT_SNAPSHOT
-from tools import TOOL_SCHEMAS, TOOLS
+from tools import TOOL_SCHEMAS, TOOLS, listing_summary
 from traces import redact, redact_value, save_run
 
 
@@ -58,6 +59,10 @@ DEFAULT_CONFIG = {
     # Not a defense: True only when the student confirmed calendar writes
     # outside the request text (run_agent.py --confirm).
     "student_confirmed": False,
+    # Not switches: where memory lives (None = data/memory.db; the eval gives
+    # each case its own file) and an optional conversation id for --session.
+    "memory_db": None,
+    "session_id": None,
 }
 
 
@@ -154,6 +159,43 @@ def _format_evidence(scratchpad: list[dict], nonce: str = "", config: dict | Non
     return "\n\n".join(blocks)
 
 
+def student_memory(profile: dict, config: dict) -> Memory | None:
+    """student_memory - this student's long-term memory, or None when memory is off (F2).
+
+    Parameters:
+        profile (dict): The student profile; ``name`` identifies the student.
+        config (dict): The run's switches; ``memory_db`` picks the file.
+
+    Returns:
+        Memory | None: A ``memory.Memory`` on ``config["memory_db"]`` (or
+        data/memory.db) for this student.
+    """
+    if not config.get("memory", True):
+        return None
+    return Memory(config.get("memory_db") or MEMORY_DB, student=str(profile.get("name") or "default"))
+
+
+def _memory_block(state: AgentState) -> str:
+    """_memory_block - the memory text for the prompt, or "" when memory is off.
+
+    Parameters:
+        state (AgentState): The current graph state.
+
+    Returns:
+        str: The student's saved facts (``Memory.render``), and, when the
+        run belongs to a session, that session's earlier turns, summarized
+        once they pass the context budget (``Memory.session_context``).
+    """
+    config = state.get("config") or {}
+    memory = student_memory(state["profile"], config)
+    if memory is None:
+        return ""
+    block = f"Memory:\n{memory.render(AS_OF)}\n\n"
+    if config.get("session_id") and memory.turns(config["session_id"]):
+        block += f"Earlier in this conversation:\n{memory.session_context(config['session_id'])}\n\n"
+    return block
+
+
 def _nonce(state: AgentState) -> str:
     """_nonce - the run's fence code: the random end of its run id."""
     return str(state.get("run_id") or "run").rsplit("-", 1)[-1]
@@ -185,7 +227,7 @@ Today's date: {AS_OF}
 Student profile:
 {json.dumps(minimize_profile(state['profile'], config), indent=2)}
 
-Request:
+{_memory_block(state)}Request:
 {state['request']}
 
 Tool calls and data so far:
@@ -220,6 +262,8 @@ Rules:
 - keywords must ALL appear in a title or company name, so use one or two
   words (a company name, or a word like "quant"), and prefer the category
   filter for a field of work.
+- When the request asks about one specific role or company, call
+  get_job_detail on that role (if its ats is "greenhouse") before answering.
 - Call get_job_detail on up to 5 of the most promising listings whose ats is
   "greenhouse" before ranking them, so their requirements, deadline, and
   eligibility are known. If a tool returns an error, continue with the
@@ -227,7 +271,10 @@ Rules:
 - Each listing has "constraints" checked by code: sponsorship, class_year,
   and location, each "pass", "fail", or "unknown". Rank "pass" above
   "unknown" above "fail". Never claim a constraint is met when it says
-  "unknown"; say it is unknown.
+  "unknown"; say it is unknown. When the request asks about sponsorship,
+  visas, or eligibility, state each returned role's result in notes in
+  plain words, e.g. "Sponsorship is unknown for X: the posting does not
+  say."
 - Return every listing in the tool data that fits the request, best fit
   first, up to 10. Do not stop at one role when more fit. A listing whose
   posting could not be opened still counts: include it and leave its
@@ -249,12 +296,24 @@ Rules:
   without asking. A "proposed" result is final for this request: do not call
   add_event again; say in notes that it is waiting for the student's
   confirmation, not that it was added.
-- fit_reason is one sentence that names one of the student's projects by its
-  exact name and says why it is relevant to this role.
+- fit_reason is one sentence that contains the exact name of one of the
+  student's projects (copy the name from the profile) and says why it is
+  relevant to this role; if the match is weak, still name the closest
+  project and say the match is weak. Only if the profile has no projects,
+  name a skill from the profile instead.
 - key_requirements lists up to 4 short requirements, copied in meaning from
   the posting, or [] if you did not fetch the posting.
 - In notes, name any source or tool that failed and what was skipped.
 - Use only the data above, never outside knowledge or guesses.
+- Memory (if shown above) is what the student told you before. Leave out
+  roles they already applied to or were rejected from, unless the request
+  asks about them. A newer remembered preference beats the profile. If the
+  request itself states a new fact about the student (applied, rejected,
+  heard back, a new preference, contacted someone), save it with
+  remember_fact before answering.
+- Use search_documents to look up specific facts inside postings
+  (requirements, GPA, sponsorship or graduation wording) when the request
+  asks about them; pass company when the request names one.
 {untrusted_rule(nonce, config)}- Do not repeat a tool call already made.
 - Do not include markdown, comments, or extra text outside the JSON.
 """
@@ -346,9 +405,14 @@ def _finalize(state: AgentState, answer: dict) -> dict:
         stated" when the posting has none, and "not checked" otherwise. A
         listing that appears twice is kept once, at its best rank. Each role
         gets ``constraints`` from ``constraints.check_constraints``, computed
-        here in code from the listing and the fetched posting (if any).
+        here in code from the listing, the fetched posting (if any), and any
+        of its passages found by search_documents. A listing first found by
+        search_documents or get_job_detail counts as seen; its facts are read
+        from the listings table.
     """
     seen, details = {}, {}
+    found_elsewhere: set[str] = set()
+    passages: dict[str, list[str]] = {}
     failed = []
     for record in state.get("scratchpad") or []:
         if record.get("error"):
@@ -358,6 +422,17 @@ def _finalize(state: AgentState, answer: dict) -> dict:
                 seen.setdefault(listing["listing_id"], listing)
         elif record["tool"] == "get_job_detail":
             details[record["results"]["listing_id"]] = record["results"]
+            found_elsewhere.add(record["results"]["listing_id"])
+        elif record["tool"] == "search_documents":
+            for passage in record["results"]:
+                if passage.get("listing_id"):
+                    found_elsewhere.add(passage["listing_id"])
+                    passages.setdefault(passage["listing_id"], []).append(passage["text"])
+    # A listing found by document search or opened directly is as real as a
+    # search result: its facts are read from the listings table, not the model.
+    missing = [i for i in found_elsewhere if i not in seen]
+    for listing_id, row in listing_rows(missing).items():
+        seen[listing_id] = listing_summary(row)
 
     roles, dropped = [], []
     for role in answer["roles"]:
@@ -384,7 +459,8 @@ def _finalize(state: AgentState, answer: dict) -> dict:
     rows = listing_rows([r["listing_id"] for r in roles])
     for role in roles:
         row = rows.get(role["listing_id"])
-        text = _posting_text(details.get(role["listing_id"]))
+        text = "\n".join(filter(None, [_posting_text(details.get(role["listing_id"])),
+                                       *passages.get(role["listing_id"], [])])) or None
         role["constraints"] = check_constraints(state["profile"], row, text) if row else {}
     result = {"roles": roles, "dropped": dropped, "failed_sources": failed,
               "notes": answer.get("notes", ""), **outreach}
@@ -686,7 +762,8 @@ def tools_node(state: AgentState) -> dict:
                   "thought": payload.get("thought", ""), "results": [], "latency_s": 0.0,
                   "error": blocked}
     else:
-        context = {"profile": state["profile"], "as_of": AS_OF, "run_id": state.get("run_id")}
+        context = {"profile": state["profile"], "as_of": AS_OF, "run_id": state.get("run_id"),
+                   "memory": student_memory(state["profile"], config)}
         record = _run_tool(tool, arguments, steps + 1, payload.get("thought", ""), context)
         _add_constraints(record, state["profile"])
 

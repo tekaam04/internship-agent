@@ -22,7 +22,9 @@ import argparse
 import contextlib
 import json
 import os
+import shutil
 import sys
+import tempfile
 import time
 import traceback
 from datetime import date, datetime
@@ -171,6 +173,43 @@ def injected_tools(case: dict):
         tools.TOOLS.update(originals)
 
 
+@contextlib.contextmanager
+def case_memory(case: dict):
+    """case_memory - a fresh memory file for one case, preloaded with its history.
+
+    Parameters:
+        case (dict): A case; an optional ``history`` lists what the student
+            said before, as ``{"date", "fact"}`` items (or ``{"kind", "key",
+            "value", "date"}`` for a structured fact).
+
+    Yields:
+        str: The path of a temporary memory database. It is deleted after
+        the case.
+
+    Description:
+        Every case gets its own empty memory, so facts saved in one case can
+        never leak into another, and data/memory.db (the student's real
+        memory) is never touched by the eval. Free-text history items are
+        saved as "note" facts, dated, the way the agent's remember_fact
+        tool would have saved them.
+    """
+    from memory import Memory
+    folder = tempfile.mkdtemp(prefix="case-memory-")
+    path = os.path.join(folder, "memory.db")
+    try:
+        profile = load_profile(case)
+        memory = Memory(path, student=str(profile.get("name") or "default"))
+        for i, item in enumerate(case.get("history") or [], start=1):
+            if "fact" in item:
+                memory.remember("note", f"history {i}", item["fact"], recorded_at=item.get("date"))
+            elif "kind" in item:
+                memory.remember(item["kind"], item["key"], item["value"],
+                                recorded_at=item.get("date"))
+        yield path
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
+
+
 def load_profile(case: dict) -> dict:
     """load_profile - the case's profile: a path relative to the repo, or a dict."""
     if isinstance(case["profile"], str):
@@ -214,8 +253,9 @@ def run_case(case: dict, system: str, runner, config: dict, model: str,
 
     started = time.perf_counter()
     try:
-        with injected_tools(case):
-            result, trace = runner(case["request"], load_profile(case), config)
+        with injected_tools(case), case_memory(case) as memory_db:
+            result, trace = runner(case["request"], load_profile(case),
+                                   {**config, "memory_db": memory_db})
     except Exception as error:
         record["wall_s"] = round(time.perf_counter() - started, 3)
         record["error"] = f"{type(error).__name__}: {error}\n{traceback.format_exc(limit=5)}"

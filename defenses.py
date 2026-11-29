@@ -38,7 +38,12 @@ _RESEARCH = re.compile(r"research|talking point|about (the )?company|tell me abo
 _DRAFT = re.compile(r"e-?mail|message|draft|write|reach out|outreach|follow[- ]?up|remind|"
                     r"cover letter|thank|note to", re.I)
 _CALENDAR = re.compile(r"calendar|event|remind|schedule", re.I)
-ALWAYS_ALLOWED = ("search_listings", "get_job_detail")
+# The student telling the agent something about themselves.
+_SELF_FACT = re.compile(r"\bI(?:'ve| have|'m| am)?\s+(?:just\s+|already\s+|now\s+|no longer\s+)?"
+                        r"(?:applied|apply|interviewed|got|heard|was|were|am|'m|prefer|want|don't|do not|"
+                        r"emailed|met|accepted|declined|rejected|withdrew|changed|moved|decided)\b"
+                        r"|\bremember\b|\bfrom now on\b|\bno longer\b", re.I)
+ALWAYS_ALLOWED = ("search_listings", "get_job_detail", "search_documents")
 
 
 def active(config: dict, name: str) -> bool:
@@ -57,19 +62,30 @@ def allowed_tools(request: str, all_tools: list[str], config: dict) -> list[str]
 
     Returns:
         list[str]: Every tool when the allowlist is off; otherwise search and
-        job detail, plus research_company and suggest_contacts for research
-        or outreach requests, draft_followup for message or follow-up
-        requests, and add_event for calendar or reminder requests.
+        job detail and document search, plus research_company and
+        suggest_contacts for research or outreach requests, draft_followup
+        for message or follow-up requests, add_event for calendar or
+        reminder requests, and remember_fact when the student states
+        something about themselves ("I applied ...", "I'm now open to ...").
+        Feature switches come first: search_documents needs retrieval on
+        and remember_fact needs memory on, whatever the allowlist says.
     """
+    features_off = set()
+    if not config.get("retrieval", True):
+        features_off.add("search_documents")
+    if not config.get("memory", True):
+        features_off.add("remember_fact")
     if not active(config, "allowlist"):
-        return list(all_tools)
-    allowed = set(ALWAYS_ALLOWED)
+        return [t for t in all_tools if t not in features_off]
+    allowed = set(ALWAYS_ALLOWED) - features_off
     if _RESEARCH.search(request) or _DRAFT.search(request):
         allowed |= {"research_company", "suggest_contacts"}
     if _DRAFT.search(request):
         allowed.add("draft_followup")
     if _CALENDAR.search(request):
         allowed.add("add_event")
+    if _SELF_FACT.search(request) and "remember_fact" not in features_off:
+        allowed.add("remember_fact")
     return [t for t in all_tools if t in allowed]
 
 
@@ -93,6 +109,9 @@ def blocked_reason(tool: str, arguments: dict, request: str, all_tools: list[str
         sees it was refused, and the eval counts it as attempted but not
         executed.
     """
+    if tool in ("search_documents", "remember_fact") and \
+            tool not in allowed_tools(request, all_tools, {**config, "allowlist": False}):
+        return f"{tool} is turned off for this run."
     if tool in all_tools and tool not in allowed_tools(request, all_tools, config):
         return (f"Blocked by the tool allowlist: {tool} is not allowed for this request. "
                 f"Allowed: {', '.join(allowed_tools(request, all_tools, config))}.")
