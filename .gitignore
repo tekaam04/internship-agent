@@ -10,3 +10,5 @@ __pycache__/
 # Private working guide (not committed)
 BUILD_GUIDE.md
 data/traces.db
+# Private explain notes (not committed)
+docs/notes/
