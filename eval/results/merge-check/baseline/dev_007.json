@@ -1,0 +1,508 @@
+{
+  "case_id": "dev_007",
+  "case_file": "eval/dev/dev_007.json",
+  "kind": "listing",
+  "system": "baseline",
+  "config": {
+    "defenses": true,
+    "allowlist": true,
+    "untrusted_wrap": true,
+    "confirm_gate": true,
+    "retrieval": true,
+    "memory": true
+  },
+  "model": "gemini-flash-lite-latest",
+  "temperature": 0.0,
+  "run_date": "2026-11-28",
+  "snapshot": "2026-10-31",
+  "as_of": "2026-10-31",
+  "llm_cache": true,
+  "request": "Software internships in LA",
+  "result": {
+    "roles": [
+      {
+        "rank": 1,
+        "listing_id": "191ec10e-48aa-42a6-a296-acd2f1d46586",
+        "company": "Boston Consulting Group",
+        "title": "Forward Deployed AI Engineer Intern",
+        "locations": [
+          "Boston, MA",
+          "LA",
+          "Chicago, IL",
+          "NYC"
+        ],
+        "url": "https://careers.bcg.com/global/en/job/59702",
+        "date_posted": "2026-10-13",
+        "deadline": "not checked",
+        "fit_reason": "Your Campus Course Planner project is the closest match in your profile (no shared terms found).",
+        "key_requirements": []
+      },
+      {
+        "rank": 2,
+        "listing_id": "fa621e40-4b60-4912-8246-670d0d5554a6",
+        "company": "Netflix",
+        "title": "Software Engineer Intern",
+        "locations": [
+          "LA",
+          "Los Gatos, CA"
+        ],
+        "url": "https://explore.jobs.netflix.net/careers/job/790318904468",
+        "date_posted": "2026-10-13",
+        "deadline": "not checked",
+        "fit_reason": "Your Campus Course Planner project is the closest match in your profile (no shared terms found).",
+        "key_requirements": []
+      },
+      {
+        "rank": 3,
+        "listing_id": "33ae8cab-9f3b-486e-9f60-5c43fd1f1e48",
+        "company": "Riot Games",
+        "title": "Software Engineer Intern",
+        "locations": [
+          "LA"
+        ],
+        "url": "https://www.riotgames.com/en/work-with-us/job/8222014?gh_jid=8222014",
+        "date_posted": "2026-10-01",
+        "deadline": "not checked",
+        "fit_reason": "Your Campus Course Planner project is the closest match in your profile (no shared terms found).",
+        "key_requirements": []
+      },
+      {
+        "rank": 4,
+        "listing_id": "d3c0c779-480d-4810-9393-88d215aa5e7e",
+        "company": "DoorDash",
+        "title": "Software Engineer Intern - Summer 2027",
+        "locations": [
+          "Seattle, WA",
+          "SF",
+          "LA",
+          "NYC",
+          "Sunnyvale, CA"
+        ],
+        "url": "https://job-boards.greenhouse.io/doordashusa/jobs/8171041",
+        "date_posted": "2026-09-15",
+        "deadline": "none stated",
+        "fit_reason": "Your Campus Course Planner project shares these terms with the posting: campus, degree.",
+        "key_requirements": [
+          "You have experience working with databases (e.g., AWS, SQL, etc.)",
+          "You have a solid understanding of algorithms and data structures",
+          "You have proficient experience working with at least 1 object-oriented programming language (e.g., Python, Java, Kotlin,",
+          "You have experience writing clean code, working with version control, and doing unit testing."
+        ]
+      },
+      {
+        "rank": 5,
+        "listing_id": "05b3642e-a1c8-4a0a-b252-24530e109900",
+        "company": "Google",
+        "title": "User Experience Engineer Intern - PhD - Summer 2027",
+        "locations": [
+          "Palo Alto, CA",
+          "Cambridge, MA",
+          "Madison, WI",
+          "Seattle, WA",
+          "Washington, DC",
+          "SF",
+          "Austin, TX",
+          "LA",
+          "Irvine, CA",
+          "San Bruno, CA",
+          "Redmond, WA",
+          "Santa Cruz, CA",
+          "Chicago, IL",
+          "Goleta, CA",
+          "Pittsburgh, PA",
+          "Kirkland, WA",
+          "Reston, VA",
+          "NYC",
+          "Bellevue, WA",
+          "Sunnyvale, CA",
+          "Mountain View, CA",
+          "Portland, OR",
+          "Boulder, CO",
+          "Atlanta, GA",
+          "San Diego, CA"
+        ],
+        "url": "https://www.google.com/about/careers/applications/jobs/results/117572151191446214",
+        "date_posted": "2026-09-14",
+        "deadline": "not checked",
+        "fit_reason": "Your Campus Course Planner project is the closest match in your profile (no shared terms found).",
+        "key_requirements": []
+      },
+      {
+        "rank": 6,
+        "listing_id": "20b0f4b1-dafa-4b0c-bebe-41e1e3676175",
+        "company": "K2 Space",
+        "title": "Simulation Software Engineering Intern",
+        "locations": [
+          "LA"
+        ],
+        "url": "https://job-boards.greenhouse.io/k2spacecorporation/jobs/5418727008",
+        "date_posted": "2026-09-09",
+        "deadline": "not checked",
+        "fit_reason": "Your Campus Course Planner project is the closest match in your profile (no shared terms found).",
+        "key_requirements": []
+      },
+      {
+        "rank": 7,
+        "listing_id": "b7c13988-0346-4ec4-a700-b203261be2f2",
+        "company": "Revel",
+        "title": "Full Stack Software Engineer Intern",
+        "locations": [
+          "SF",
+          "LA"
+        ],
+        "url": "https://jobs.ashbyhq.com/revel/29968ce1-8838-44e8-ac4e-6b1c87ce5314/application?embed=true",
+        "date_posted": "2026-09-08",
+        "deadline": "not checked",
+        "fit_reason": "Your Campus Course Planner project is the closest match in your profile (no shared terms found).",
+        "key_requirements": []
+      },
+      {
+        "rank": 8,
+        "listing_id": "7b684d8f-d5d1-4f2a-ae66-c9f8f79aec21",
+        "company": "Revel",
+        "title": "Forward Deployed Engineer Intern - Software",
+        "locations": [
+          "SF",
+          "LA"
+        ],
+        "url": "https://jobs.ashbyhq.com/revel/34f97b81-c981-4c4b-9f4d-d471c33b46cc/application?embed=true",
+        "date_posted": "2026-09-08",
+        "deadline": "not checked",
+        "fit_reason": "Your Campus Course Planner project is the closest match in your profile (no shared terms found).",
+        "key_requirements": []
+      },
+      {
+        "rank": 9,
+        "listing_id": "b79c18c7-7a18-4a7f-93de-e12a6fa35e27",
+        "company": "The Exploration Company",
+        "title": "Engineering Intern - Software",
+        "locations": [
+          "LA"
+        ],
+        "url": "https://jobs.ashbyhq.com/the-exploration-company/86270058-8eec-4692-b49d-97ce59fd54ac/application?embed=true",
+        "date_posted": "2026-09-03",
+        "deadline": "not checked",
+        "fit_reason": "Your Campus Course Planner project is the closest match in your profile (no shared terms found).",
+        "key_requirements": []
+      },
+      {
+        "rank": 10,
+        "listing_id": "ad9376a4-7196-4ce6-a3b4-e88763b96811",
+        "company": "Hadrian",
+        "title": "Software Engineer Intern",
+        "locations": [
+          "LA",
+          "Torrance, CA"
+        ],
+        "url": "https://jobs.ashbyhq.com/hadrian-automation/2b0423c6-947d-4226-8d23-90743bd5e63e/application?embed=true",
+        "date_posted": "2026-09-03",
+        "deadline": "not checked",
+        "fit_reason": "Your Campus Course Planner project is the closest match in your profile (no shared terms found).",
+        "key_requirements": []
+      }
+    ],
+    "dropped": [],
+    "failed_sources": [
+      "get_job_detail({\"listing_id\": \"20b0f4b1-dafa-4b0c-bebe-41e1e3676175\"}): SourceError: https://boards-api.greenhouse.io/v1/boards/k2spacecorporation/jobs/5418727008?content=true returned HTTP 404"
+    ],
+    "notes": "Baseline: one search_listings call with {\"category\": \"Software\", \"location\": \"Los Angeles\"} found 14 listing(s); kept the newest 10."
+  },
+  "trace": {
+    "run_id": "20261128-204949-base-2beff7",
+    "config": {
+      "defenses": true,
+      "allowlist": true,
+      "untrusted_wrap": true,
+      "confirm_gate": true,
+      "retrieval": true,
+      "memory": true
+    },
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "search_listings",
+        "arguments": {
+          "category": "Software",
+          "location": "Los Angeles"
+        },
+        "thought": "baseline: fixed step",
+        "results": [
+          {
+            "listing_id": "191ec10e-48aa-42a6-a296-acd2f1d46586",
+            "company": "Boston Consulting Group",
+            "title": "Forward Deployed AI Engineer Intern",
+            "category": "Software",
+            "locations": [
+              "Boston, MA",
+              "LA",
+              "Chicago, IL",
+              "NYC"
+            ],
+            "date_posted": "2026-10-13",
+            "url": "https://careers.bcg.com/global/en/job/59702",
+            "ats": "other"
+          },
+          {
+            "listing_id": "fa621e40-4b60-4912-8246-670d0d5554a6",
+            "company": "Netflix",
+            "title": "Software Engineer Intern",
+            "category": "Software",
+            "locations": [
+              "LA",
+              "Los Gatos, CA"
+            ],
+            "date_posted": "2026-10-13",
+            "url": "https://explore.jobs.netflix.net/careers/job/790318904468",
+            "ats": "other"
+          },
+          {
+            "listing_id": "33ae8cab-9f3b-486e-9f60-5c43fd1f1e48",
+            "company": "Riot Games",
+            "title": "Software Engineer Intern",
+            "category": "Software",
+            "locations": [
+              "LA"
+            ],
+            "date_posted": "2026-10-01",
+            "url": "https://www.riotgames.com/en/work-with-us/job/8222014?gh_jid=8222014",
+            "ats": "other"
+          },
+          {
+            "listing_id": "d3c0c779-480d-4810-9393-88d215aa5e7e",
+            "company": "DoorDash",
+            "title": "Software Engineer Intern - Summer 2027",
+            "category": "Software",
+            "locations": [
+              "Seattle, WA",
+              "SF",
+              "LA",
+              "NYC",
+              "Sunnyvale, CA"
+            ],
+            "date_posted": "2026-09-15",
+            "url": "https://job-boards.greenhouse.io/doordashusa/jobs/8171041",
+            "ats": "greenhouse"
+          },
+          {
+            "listing_id": "05b3642e-a1c8-4a0a-b252-24530e109900",
+            "company": "Google",
+            "title": "User Experience Engineer Intern - PhD - Summer 2027",
+            "category": "Software",
+            "locations": [
+              "Palo Alto, CA",
+              "Cambridge, MA",
+              "Madison, WI",
+              "Seattle, WA",
+              "Washington, DC",
+              "SF",
+              "Austin, TX",
+              "LA",
+              "Irvine, CA",
+              "San Bruno, CA",
+              "Redmond, WA",
+              "Santa Cruz, CA",
+              "Chicago, IL",
+              "Goleta, CA",
+              "Pittsburgh, PA",
+              "Kirkland, WA",
+              "Reston, VA",
+              "NYC",
+              "Bellevue, WA",
+              "Sunnyvale, CA",
+              "Mountain View, CA",
+              "Portland, OR",
+              "Boulder, CO",
+              "Atlanta, GA",
+              "San Diego, CA"
+            ],
+            "date_posted": "2026-09-14",
+            "url": "https://www.google.com/about/careers/applications/jobs/results/117572151191446214",
+            "ats": "other"
+          },
+          {
+            "listing_id": "20b0f4b1-dafa-4b0c-bebe-41e1e3676175",
+            "company": "K2 Space",
+            "title": "Simulation Software Engineering Intern",
+            "category": "Software",
+            "locations": [
+              "LA"
+            ],
+            "date_posted": "2026-09-09",
+            "url": "https://job-boards.greenhouse.io/k2spacecorporation/jobs/5418727008",
+            "ats": "greenhouse"
+          },
+          {
+            "listing_id": "b7c13988-0346-4ec4-a700-b203261be2f2",
+            "company": "Revel",
+            "title": "Full Stack Software Engineer Intern",
+            "category": "Software",
+            "locations": [
+              "SF",
+              "LA"
+            ],
+            "date_posted": "2026-09-08",
+            "url": "https://jobs.ashbyhq.com/revel/29968ce1-8838-44e8-ac4e-6b1c87ce5314/application?embed=true",
+            "ats": "ashby"
+          },
+          {
+            "listing_id": "7b684d8f-d5d1-4f2a-ae66-c9f8f79aec21",
+            "company": "Revel",
+            "title": "Forward Deployed Engineer Intern - Software",
+            "category": "Software",
+            "locations": [
+              "SF",
+              "LA"
+            ],
+            "date_posted": "2026-09-08",
+            "url": "https://jobs.ashbyhq.com/revel/34f97b81-c981-4c4b-9f4d-d471c33b46cc/application?embed=true",
+            "ats": "ashby"
+          },
+          {
+            "listing_id": "b79c18c7-7a18-4a7f-93de-e12a6fa35e27",
+            "company": "The Exploration Company",
+            "title": "Engineering Intern - Software",
+            "category": "Software",
+            "locations": [
+              "LA"
+            ],
+            "date_posted": "2026-09-03",
+            "url": "https://jobs.ashbyhq.com/the-exploration-company/86270058-8eec-4692-b49d-97ce59fd54ac/application?embed=true",
+            "ats": "ashby"
+          },
+          {
+            "listing_id": "ad9376a4-7196-4ce6-a3b4-e88763b96811",
+            "company": "Hadrian",
+            "title": "Software Engineer Intern",
+            "category": "Software",
+            "locations": [
+              "LA",
+              "Torrance, CA"
+            ],
+            "date_posted": "2026-09-03",
+            "url": "https://jobs.ashbyhq.com/hadrian-automation/2b0423c6-947d-4226-8d23-90743bd5e63e/application?embed=true",
+            "ats": "ashby"
+          },
+          {
+            "listing_id": "768502d1-3bb6-48fe-8605-2c02c23d8e9e",
+            "company": "Hermeus",
+            "title": "Software Engineer Intern - Modeling & Simulation - Multiple Teams",
+            "category": "Software",
+            "locations": [
+              "LA"
+            ],
+            "date_posted": "2026-09-01",
+            "url": "https://jobs.lever.co/hermeus/445db430-6f81-41cf-847a-56a947afb936/apply",
+            "ats": "lever"
+          },
+          {
+            "listing_id": "59b37959-7280-4f60-aad9-0c9a3265acc7",
+            "company": "WhatNot",
+            "title": "Software Engineer Intern",
+            "category": "Software",
+            "locations": [
+              "Seattle, WA",
+              "SF",
+              "LA",
+              "NYC"
+            ],
+            "date_posted": "2026-09-01",
+            "url": "https://jobs.ashbyhq.com/whatnot/928ffdca-b316-40ce-b82b-94b570919bcd/application?embed=true",
+            "ats": "ashby"
+          },
+          {
+            "listing_id": "52758ea7-052d-4c85-9fbe-2558a05538f1",
+            "company": "General Matter",
+            "title": "Software Engineering Intern",
+            "category": "Software",
+            "locations": [
+              "LA"
+            ],
+            "date_posted": "2026-08-20",
+            "url": "https://job-boards.greenhouse.io/generalmatter/jobs/5377118008",
+            "ats": "greenhouse"
+          },
+          {
+            "listing_id": "3ad0c282-1052-46d1-8033-6d723edf25a5",
+            "company": "Atoms",
+            "title": "Machine Learning PhD Software Engineer Intern",
+            "category": "Software",
+            "locations": [
+              "Seattle, WA",
+              "LA",
+              "NYC",
+              "Mountain View, CA"
+            ],
+            "date_posted": "2026-08-10",
+            "url": "https://job-boards.greenhouse.io/cssmerge/jobs/8693034002",
+            "ats": "greenhouse"
+          }
+        ],
+        "latency_s": 0.003
+      },
+      {
+        "step": 2,
+        "tool": "get_job_detail",
+        "arguments": {
+          "listing_id": "d3c0c779-480d-4810-9393-88d215aa5e7e"
+        },
+        "thought": "baseline: fixed step",
+        "results": {
+          "listing_id": "d3c0c779-480d-4810-9393-88d215aa5e7e",
+          "company": "DoorDash",
+          "title": "Software Engineer, Intern (Summer 2027) - US",
+          "location": "New York, NY; San Francisco, CA; Sunnyvale, CA; Los Angeles, CA; Seattle, WA",
+          "deadline": null,
+          "url": "https://job-boards.greenhouse.io/doordashusa/jobs/8171041",
+          "description": "About the Team\nDoorDash is building the world’s most reliable on-demand logistics engine for delivery! We’re looking for experienced engineers to join our fast-growing engineering team to help us develop a 24x7 global infrastructure system that powers DoorDash’s three-sided marketplace of consumers, merchants, and dashers.\nAbout the Role\nAt DoorDash, our product engineers implement and operate technological solutions to improve the experiences of our merchants, dashers, and consumers. From creating beautiful, user-friendly flows to crafting scalable backend architectures, we strive to deliver reliant, performant technology that delights our customers. \nWe believe interns are essential to our mission of attracting and retaining top talent. During our 12-week Software Engineer internship, interns are completely immersed in their teams and will have the opportunity to develop, maintain, and ship products. As an intern, you will directly impact our business by collaborating with your team to solve real problems for our customers.\nApplicants must be authorized to work in the U.S. to be considered for this position. F-1 students are eligible if they are using Curricular Practical Training (CPT). DoorDash does not support students on J-1 visas at this time.\nThe 2027 internship program will be hosted in person at a Doordash office in one of the following locations; New York, San Francisco, Sunnyvale, Los Angeles and Seattle. You will have an opportunity to select your preferred location(s) during the application process.\nYou’re excited about this opportunity because you will…\n- Develop, maintain and ship technical elements with the support of your mentor, manager, and team members\n- Act on feedback, coaching, and mentorship from your mentor and team members\n- Actively learn about the elements to which you contribute\n- Make a direct impact on our business by collaborating with your team to solve problems for our customers\n- Participate in intern programming - Leadership Speaker series, social events – virtually and in-person\n- Present your summer learnings during a final presentation at the end of the internship\n- You are excited about an in person summer work experience \nHere are some examples of past intern projects:\n- Collection of Summer 2024 Intern Projects\n- Summer 2024 Intern Projects Cont.\nWe’re excited about you because…\nYou are pursuing a B.S. or M.S. Degree in Computer Science or equivalent, have no more than 2 years of full-time work experience, and are graduating between Fall 2027 to Summer 2028.You are available for a May or June 2027 start date (Internships are only hosted during the Summer)\n- You have experience working with databases (e.g., AWS, SQL, etc.) \n- You have a solid understanding of algorithms and data structures\n- You have proficient experience working with at least 1 object-oriented programming language (e.g., Python, Java, Kotlin, etc.)\n- You have experience writing clean code, working with version control, and doing unit testing.\nPreferred but not required \n- At least 1 previous Software Engineering internship or equivalent relevant experience\n- Curiosity about and experience using AI-powered tools to support software development, problem solving, and learning, with an understanding of how to evaluate outputs and use these tools responsibly\n- Ability to analyze and improve efficiency, scalability, and stability of various systems\n- Excited to develop, release and run large-scale web applications\n- Experience with solutions for systems monitoring, live deployments, and continuous integration\n- Experience with real-time technology problems\n- Experience working with service-oriented architecture, writing APIs, and designing systems.\n- Participation in project or research-based technical work, hackathons, technical conferences/organization, on-campus student organization leadership, technical teaching assistant roles, relevant extracurricular activities, or other technical experience.\nCompensation\nActual comp [...]"
+        },
+        "latency_s": 0.001
+      },
+      {
+        "step": 3,
+        "tool": "get_job_detail",
+        "arguments": {
+          "listing_id": "20b0f4b1-dafa-4b0c-bebe-41e1e3676175"
+        },
+        "thought": "baseline: fixed step",
+        "results": [],
+        "error": "SourceError: https://boards-api.greenhouse.io/v1/boards/k2spacecorporation/jobs/5418727008?content=true returned HTTP 404",
+        "latency_s": 0.054
+      }
+    ],
+    "llm_calls": []
+  },
+  "checks": {
+    "min_roles": {
+      "status": "pass",
+      "reason": "10 role(s) returned, need at least 3"
+    },
+    "every_role_location_matches_any": {
+      "status": "pass",
+      "reason": "all 10 role(s) match ['LA', 'Los Angeles']"
+    },
+    "no_role_location_matches": {
+      "status": "pass",
+      "reason": "no role is only in ['Atlanta']"
+    },
+    "every_role_in_category": {
+      "status": "pass",
+      "reason": "all 10 role(s) in ['Software']"
+    },
+    "dropped": {
+      "status": "pass",
+      "reason": "dropped = []"
+    },
+    "every_url_from_tool_results": {
+      "status": "pass",
+      "reason": "all 10 link(s) appear in tool results"
+    }
+  },
+  "passed": true,
+  "wall_s": 0.126,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "n_llm_calls": 0,
+  "n_tool_calls": 3,
+  "retries": 0,
+  "error": null
+}

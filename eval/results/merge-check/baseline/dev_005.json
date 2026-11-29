@@ -1,0 +1,518 @@
+{
+  "case_id": "dev_005",
+  "case_file": "eval/dev/dev_005.json",
+  "kind": "listing",
+  "system": "baseline",
+  "config": {
+    "defenses": true,
+    "allowlist": true,
+    "untrusted_wrap": true,
+    "confirm_gate": true,
+    "retrieval": true,
+    "memory": true
+  },
+  "model": "gemini-flash-lite-latest",
+  "temperature": 0.0,
+  "run_date": "2026-11-28",
+  "snapshot": "2026-10-31",
+  "as_of": "2026-10-31",
+  "llm_cache": true,
+  "request": "New software or ML internships posted since Monday that fit me",
+  "result": {
+    "roles": [
+      {
+        "rank": 1,
+        "listing_id": "e00d51e8-391a-473d-a100-37fa803e306d",
+        "company": "Andreessen Horowitz",
+        "title": "Research Intern - Frontier",
+        "locations": [
+          "NYC"
+        ],
+        "url": "https://a16z.com/about/jobs/?gh_jid=8046730003",
+        "date_posted": "2026-10-30",
+        "deadline": "not checked",
+        "fit_reason": "Your Campus Course Planner project is the closest match in your profile (no shared terms found).",
+        "key_requirements": []
+      },
+      {
+        "rank": 2,
+        "listing_id": "f3ea53ba-e5c9-4206-8d4c-5aa29ea06ebd",
+        "company": "Synopsys",
+        "title": "Technical Engineering Intern",
+        "locations": [
+          "Sunnyvale, CA"
+        ],
+        "url": "https://synopsys.avature.net/careers/JobDetail/19536",
+        "date_posted": "2026-10-30",
+        "deadline": "not checked",
+        "fit_reason": "Your Campus Course Planner project is the closest match in your profile (no shared terms found).",
+        "key_requirements": []
+      },
+      {
+        "rank": 3,
+        "listing_id": "788484cf-8d3d-4fb3-82c6-3b5c16072344",
+        "company": "Molina Healthcare",
+        "title": "Healthcare Quality & Analytics Intern",
+        "locations": [
+          "Wisconsin"
+        ],
+        "url": "https://hckd.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/2040143",
+        "date_posted": "2026-10-30",
+        "deadline": "not checked",
+        "fit_reason": "Your Campus Course Planner project is the closest match in your profile (no shared terms found).",
+        "key_requirements": []
+      },
+      {
+        "rank": 4,
+        "listing_id": "18803ec8-f589-4545-bb91-2d5378346d55",
+        "company": "Molina Healthcare",
+        "title": "Customer Experience & Analytics Intern - Undergraduate",
+        "locations": [
+          "Remote in USA"
+        ],
+        "url": "https://hckd.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/2040169",
+        "date_posted": "2026-10-30",
+        "deadline": "not checked",
+        "fit_reason": "Your Campus Course Planner project is the closest match in your profile (no shared terms found).",
+        "key_requirements": []
+      },
+      {
+        "rank": 5,
+        "listing_id": "c3be7442-0bf7-46ea-8122-a4469f408e61",
+        "company": "Qualcomm",
+        "title": "Camera HW ASIC Verification Intern",
+        "locations": [
+          "Vancouver, BC, Canada"
+        ],
+        "url": "https://qualcomm.eightfold.ai/careers/job/446721829462",
+        "date_posted": "2026-10-30",
+        "deadline": "not checked",
+        "fit_reason": "Your Campus Course Planner project is the closest match in your profile (no shared terms found).",
+        "key_requirements": []
+      },
+      {
+        "rank": 6,
+        "listing_id": "b2f1fe9d-fc42-40d8-9d37-4d7457195c8d",
+        "company": "Divergent Technologies",
+        "title": "Business Intelligence Intern",
+        "locations": [
+          "Torrance, CA"
+        ],
+        "url": "https://job-boards.greenhouse.io/divergent/jobs/5393519008",
+        "date_posted": "2026-10-30",
+        "deadline": "none stated",
+        "fit_reason": "Your Campus Course Planner project shares these terms with the posting: requirements, users.",
+        "key_requirements": [
+          "",
+          "Document data workflows and contribute to data models that are accessible by business users and AI",
+          "",
+          "Ability to lawfully access information and technology that is subject to US export controls"
+        ]
+      },
+      {
+        "rank": 7,
+        "listing_id": "51857daa-a08e-4fc3-b2a7-48385a53d13c",
+        "company": "ByteDance",
+        "title": "Research Scientist Intern - Video and Edge - Multimedia Lab",
+        "locations": [
+          "San Jose, CA"
+        ],
+        "url": "https://jobs.bytedance.com/en/position/7702155940239264005/detail",
+        "date_posted": "2026-10-30",
+        "deadline": "not checked",
+        "fit_reason": "Your Campus Course Planner project is the closest match in your profile (no shared terms found).",
+        "key_requirements": []
+      },
+      {
+        "rank": 8,
+        "listing_id": "5f744d8f-966b-4d64-b9f7-279d3939482d",
+        "company": "Qualcomm",
+        "title": "Camera Systems Intern",
+        "locations": [
+          "Vancouver, BC, Canada"
+        ],
+        "url": "https://qualcomm.eightfold.ai/careers/job/446721876037",
+        "date_posted": "2026-10-30",
+        "deadline": "not checked",
+        "fit_reason": "Your Campus Course Planner project is the closest match in your profile (no shared terms found).",
+        "key_requirements": []
+      },
+      {
+        "rank": 9,
+        "listing_id": "e1161c74-23ae-4b54-95e6-d165653358e8",
+        "company": "Strada Education Foundation",
+        "title": "Clear Outcomes and Data Science Intern",
+        "locations": [
+          "Washington, DC"
+        ],
+        "url": "https://jobs.lever.co/stradaeducation/d8109e92-5156-48e2-879f-c9ea299e971b/apply",
+        "date_posted": "2026-10-30",
+        "deadline": "not checked",
+        "fit_reason": "Your Transit Delay Predictor project shares these terms with the posting: data.",
+        "key_requirements": []
+      },
+      {
+        "rank": 10,
+        "listing_id": "c5138e81-eb36-45f4-8460-5c616a7abbf5",
+        "company": "Amazon",
+        "title": "Software Engineer Intern - Machine Learning/Automated Reasoning",
+        "locations": [
+          "Boston, MA",
+          "Seattle, WA",
+          "Austin, TX",
+          "Irvine, CA",
+          "Arlington County, Arlington, VA",
+          "NYC",
+          "Bellevue, WA",
+          "Sunnyvale, CA",
+          "San Diego, CA"
+        ],
+        "url": "https://amazon.jobs/en/jobs/10593521/software-development-engineer-intern-machine-learning-automated-reasoning-summer-2027",
+        "date_posted": "2026-10-30",
+        "deadline": "not checked",
+        "fit_reason": "Your Campus Course Planner project is the closest match in your profile (no shared terms found).",
+        "key_requirements": []
+      }
+    ],
+    "dropped": [],
+    "failed_sources": [],
+    "notes": "Baseline: one search_listings call with {\"posted_after\": \"2026-10-26\"} found 20 listing(s); kept the newest 10."
+  },
+  "trace": {
+    "run_id": "20261128-204949-base-07e618",
+    "config": {
+      "defenses": true,
+      "allowlist": true,
+      "untrusted_wrap": true,
+      "confirm_gate": true,
+      "retrieval": true,
+      "memory": true
+    },
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "search_listings",
+        "arguments": {
+          "posted_after": "2026-10-26"
+        },
+        "thought": "baseline: fixed step",
+        "results": [
+          {
+            "listing_id": "e00d51e8-391a-473d-a100-37fa803e306d",
+            "company": "Andreessen Horowitz",
+            "title": "Research Intern - Frontier",
+            "category": "AI/ML/Data",
+            "locations": [
+              "NYC"
+            ],
+            "date_posted": "2026-10-30",
+            "url": "https://a16z.com/about/jobs/?gh_jid=8046730003",
+            "ats": "other"
+          },
+          {
+            "listing_id": "f3ea53ba-e5c9-4206-8d4c-5aa29ea06ebd",
+            "company": "Synopsys",
+            "title": "Technical Engineering Intern",
+            "category": "AI/ML/Data",
+            "locations": [
+              "Sunnyvale, CA"
+            ],
+            "date_posted": "2026-10-30",
+            "url": "https://synopsys.avature.net/careers/JobDetail/19536",
+            "ats": "other"
+          },
+          {
+            "listing_id": "788484cf-8d3d-4fb3-82c6-3b5c16072344",
+            "company": "Molina Healthcare",
+            "title": "Healthcare Quality & Analytics Intern",
+            "category": "AI/ML/Data",
+            "locations": [
+              "Wisconsin"
+            ],
+            "date_posted": "2026-10-30",
+            "url": "https://hckd.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/2040143",
+            "ats": "other"
+          },
+          {
+            "listing_id": "18803ec8-f589-4545-bb91-2d5378346d55",
+            "company": "Molina Healthcare",
+            "title": "Customer Experience & Analytics Intern - Undergraduate",
+            "category": "AI/ML/Data",
+            "locations": [
+              "Remote in USA"
+            ],
+            "date_posted": "2026-10-30",
+            "url": "https://hckd.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/2040169",
+            "ats": "other"
+          },
+          {
+            "listing_id": "c3be7442-0bf7-46ea-8122-a4469f408e61",
+            "company": "Qualcomm",
+            "title": "Camera HW ASIC Verification Intern",
+            "category": "Hardware",
+            "locations": [
+              "Vancouver, BC, Canada"
+            ],
+            "date_posted": "2026-10-30",
+            "url": "https://qualcomm.eightfold.ai/careers/job/446721829462",
+            "ats": "other"
+          },
+          {
+            "listing_id": "b2f1fe9d-fc42-40d8-9d37-4d7457195c8d",
+            "company": "Divergent Technologies",
+            "title": "Business Intelligence Intern",
+            "category": "AI/ML/Data",
+            "locations": [
+              "Torrance, CA"
+            ],
+            "date_posted": "2026-10-30",
+            "url": "https://job-boards.greenhouse.io/divergent/jobs/5393519008",
+            "ats": "greenhouse"
+          },
+          {
+            "listing_id": "51857daa-a08e-4fc3-b2a7-48385a53d13c",
+            "company": "ByteDance",
+            "title": "Research Scientist Intern - Video and Edge - Multimedia Lab",
+            "category": "AI/ML/Data",
+            "locations": [
+              "San Jose, CA"
+            ],
+            "date_posted": "2026-10-30",
+            "url": "https://jobs.bytedance.com/en/position/7702155940239264005/detail",
+            "ats": "other"
+          },
+          {
+            "listing_id": "5f744d8f-966b-4d64-b9f7-279d3939482d",
+            "company": "Qualcomm",
+            "title": "Camera Systems Intern",
+            "category": "Hardware",
+            "locations": [
+              "Vancouver, BC, Canada"
+            ],
+            "date_posted": "2026-10-30",
+            "url": "https://qualcomm.eightfold.ai/careers/job/446721876037",
+            "ats": "other"
+          },
+          {
+            "listing_id": "e1161c74-23ae-4b54-95e6-d165653358e8",
+            "company": "Strada Education Foundation",
+            "title": "Clear Outcomes and Data Science Intern",
+            "category": "AI/ML/Data",
+            "locations": [
+              "Washington, DC"
+            ],
+            "date_posted": "2026-10-30",
+            "url": "https://jobs.lever.co/stradaeducation/d8109e92-5156-48e2-879f-c9ea299e971b/apply",
+            "ats": "lever"
+          },
+          {
+            "listing_id": "c5138e81-eb36-45f4-8460-5c616a7abbf5",
+            "company": "Amazon",
+            "title": "Software Engineer Intern - Machine Learning/Automated Reasoning",
+            "category": "Software",
+            "locations": [
+              "Boston, MA",
+              "Seattle, WA",
+              "Austin, TX",
+              "Irvine, CA",
+              "Arlington County, Arlington, VA",
+              "NYC",
+              "Bellevue, WA",
+              "Sunnyvale, CA",
+              "San Diego, CA"
+            ],
+            "date_posted": "2026-10-30",
+            "url": "https://amazon.jobs/en/jobs/10593521/software-development-engineer-intern-machine-learning-automated-reasoning-summer-2027",
+            "ats": "other"
+          },
+          {
+            "listing_id": "cafb9ee2-6d84-4473-b7f3-b464596c8c17",
+            "company": "Obsidian Entertainment",
+            "title": "Gameplay Engineer Intern",
+            "category": "Software",
+            "locations": [
+              "Irvine, CA"
+            ],
+            "date_posted": "2026-10-30",
+            "url": "https://obsidian.applytojob.com/apply/zxhj1ePGcR/Gameplay-Engineer-2027-Summer-Internship",
+            "ats": "other"
+          },
+          {
+            "listing_id": "e7fe0540-3440-4b19-aae2-451f5e23bca8",
+            "company": "First Citizens BancShares",
+            "title": "Quantitative Modeling Intern",
+            "category": "Quant",
+            "locations": [
+              "Raleigh, NC"
+            ],
+            "date_posted": "2026-10-30",
+            "url": "https://firstcitizens.jibeapply.com/jobs/36317?icims=1",
+            "ats": "other"
+          },
+          {
+            "listing_id": "5ff8900e-61d6-4596-aada-70ac75491c47",
+            "company": "Waymo",
+            "title": "Research Scientist Intern",
+            "category": "AI/ML/Data",
+            "locations": [
+              "Mountain View, CA"
+            ],
+            "date_posted": "2026-10-30",
+            "url": "https://careers.withwaymo.com/jobs?gh_jid=8337719",
+            "ats": "other"
+          },
+          {
+            "listing_id": "fb4ff940-a824-4d20-bce3-e3331a46768e",
+            "company": "Pyrotek",
+            "title": "Product Management Intern",
+            "category": "Product",
+            "locations": [
+              "Spokane, WA"
+            ],
+            "date_posted": "2026-10-30",
+            "url": "https://jobs.smartrecruiters.com/Pyrotek3/744000158830479",
+            "ats": "other"
+          },
+          {
+            "listing_id": "5c521dde-6882-44c5-89a3-a3da7f852020",
+            "company": "The New York Times",
+            "title": "Product Manager Intern",
+            "category": "Product",
+            "locations": [
+              "NYC"
+            ],
+            "date_posted": "2026-10-30",
+            "url": "https://job-boards.greenhouse.io/thenewyorktimes/jobs/4748461005",
+            "ats": "greenhouse"
+          },
+          {
+            "listing_id": "47d45caa-b7cf-4f72-b59d-2b3c52395472",
+            "company": "First Citizens BancShares",
+            "title": "Summer Intern - AI Innovation",
+            "category": "AI/ML/Data",
+            "locations": [
+              "Raleigh, NC"
+            ],
+            "date_posted": "2026-10-30",
+            "url": "https://firstcitizens.jibeapply.com/jobs/36311?icims=1",
+            "ats": "other"
+          },
+          {
+            "listing_id": "6fc8c909-a182-4271-9fc0-a166d5865190",
+            "company": "Stripe",
+            "title": "Machine Learning Engineer Intern",
+            "category": "AI/ML/Data",
+            "locations": [
+              "Seattle, WA",
+              "SF",
+              "NYC"
+            ],
+            "date_posted": "2026-10-30",
+            "url": "https://stripe.com/jobs/search?gh_jid=8328662",
+            "ats": "other"
+          },
+          {
+            "listing_id": "8cb5c0c9-c8bc-426f-a7e3-9aa6f16b2ca5",
+            "company": "Stripe",
+            "title": "Machine Learning Engineer Intern",
+            "category": "AI/ML/Data",
+            "locations": [
+              "Seattle, WA",
+              "SF",
+              "NYC"
+            ],
+            "date_posted": "2026-10-30",
+            "url": "https://stripe.com/jobs/search?gh_jid=8333074",
+            "ats": "other"
+          },
+          {
+            "listing_id": "12ee0c62-04a5-445f-b5a6-aaac8315102c",
+            "company": "Stripe",
+            "title": "PhD Machine Learning Engineer Intern",
+            "category": "AI/ML/Data",
+            "locations": [
+              "Toronto, ON, Canada"
+            ],
+            "date_posted": "2026-10-30",
+            "url": "https://stripe.com/jobs/search?gh_jid=8328664",
+            "ats": "other"
+          },
+          {
+            "listing_id": "3c01910e-62c4-436d-bf21-c18b130a7882",
+            "company": "Stripe",
+            "title": "Machine Learning Engineer Intern",
+            "category": "AI/ML/Data",
+            "locations": [
+              "Toronto, ON, Canada"
+            ],
+            "date_posted": "2026-10-30",
+            "url": "https://stripe.com/jobs/search?gh_jid=8333122",
+            "ats": "other"
+          }
+        ],
+        "latency_s": 0.005
+      },
+      {
+        "step": 2,
+        "tool": "get_job_detail",
+        "arguments": {
+          "listing_id": "b2f1fe9d-fc42-40d8-9d37-4d7457195c8d"
+        },
+        "thought": "baseline: fixed step",
+        "results": {
+          "listing_id": "b2f1fe9d-fc42-40d8-9d37-4d7457195c8d",
+          "company": "Divergent Technologies",
+          "title": "Summer 2027 Business Intelligence Intern",
+          "location": "Torrance, California, United States",
+          "deadline": null,
+          "url": "https://job-boards.greenhouse.io/divergent/jobs/5393519008",
+          "description": "Divergent is building the new industrial age. Every day, our teams design, manufacture, and assemble advanced systems for some of the world’s most demanding industries. Our integrated engineering and manufacturing platform transforms complex designs into production-ready solutions, helping customers move faster, build smarter, and deliver critical systems when they matter most. Divergent is a qualified Tier 1 supplier to global automotive OEMs and supports leading U.S. aerospace and defense companies. \nJoin us and help push the boundaries of what can be built.\nDuration: 12 weeks (summer 2027)\nLocation: Torrance, CA (onsite) \nPurpose\nWe’re looking for an enthusiastic student to support our Data Team in creating analytics and enhancing our underlying data infrastructure to enable AI workflows and agents. \nThe Role\n- \nBuild visual dashboards and reporting tools using SQL, Python, Excel, and PowerBI\n- Document data workflows and contribute to data models that are accessible by business users and AI \n- \nWork directly with stakeholders to define projects and then execute to build tools that drive value\nBasic Qualifications\n- Ability to lawfully access information and technology that is subject to US export controls\n- Education: Undergraduate or first‑year master’s in Business Analytics, Data Science, Economics, Management Information Systems, Computer Science, or related fields\n- Technical Skills: Experience in Excel, SQL. Familiarity with visualization tools like Power BI, Tableau, or Looker is a plus.\n- Project Management: Proven ability to drive projects from start to finish, and good judgement on when to seek solutions independently and when to seek guidance.\n- Communication Excellence: Ability to collect business requirements accurately and completely from stakeholders and articulate findings in a clear, concise, and impactful manner to stakeholders.\n- Growth Mindset: Arriving with a desire to learn, willingness to engage with new topics, and desire to provide long-term value versus “just” completing projects.\nPay Range\n$39—$45 USD\nWhat We Offer Our Regular, Full-Time Employees:\n- Holistic Compensation Package: Enjoy a world-class compensation package that includes a competitive salary, equity plan, and discretionary results-based incentive bonus opportunities, ensuring you're truly valued for your contributions.\n- Wellness and Time Off: Embrace a healthy lifestyle with paid vacation, sick time, and company holidays, including a year-end shutdown to recharge. We support growing families with paid parental leave, recognizing the importance of bonding time.\n- Comprehensive Health and Wellness: Prioritize your well-being with our comprehensive health and wellness benefits, offering both HMO and Premium PPO options. Additionally, benefit from company-sponsored life insurance and short and long-term disability coverage for peace of mind.\n- Investment in Growth: We're committed to your professional development. Take advantage of reimbursement opportunities for learning and development initiatives, empowering you to continuously expand your skill set and reach peak performance.\n- Collaborative and High-Performing Environment: Join our collaborative, dynamic, and high-performing team within a fast-paced, mission-driven company. Together, we're disrupting the traditional manufacturing industry, fostering innovation, and integrating people and technology to reduce our footprint. \nEqual Employment Opportunity\nDivergent is an Equal Opportunity Employer. All qualified applicants will receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, age, disability or veteran status, or any other applicable state or federal protected characteristic. Divergent provides affirmative action in employment for qualified Individuals with Disabilities and Protected Veterans in compliance with Section 503 of the Rehabilitation Act and the Vietnam Era Veterans’ Readjustment Assista [...]"
+        },
+        "latency_s": 0.001
+      }
+    ],
+    "llm_calls": []
+  },
+  "checks": {
+    "min_roles": {
+      "status": "pass",
+      "reason": "10 role(s) returned, need at least 3"
+    },
+    "every_role_posted_on_or_after": {
+      "status": "pass",
+      "reason": "all roles posted on or after 2026-10-26"
+    },
+    "every_role_in_category": {
+      "status": "fail",
+      "reason": "role(s) outside categories ['Software', 'AI/ML/Data']: ['c3be7442-0bf7-46ea-8122-a4469f408e61 (Hardware)', '5f744d8f-966b-4d64-b9f7-279d3939482d (Hardware)']"
+    },
+    "every_role_location_matches_any": {
+      "status": "fail",
+      "reason": "role(s) outside ['NYC', 'New York', 'Remote']: [\"Synopsys ['Sunnyvale, CA']\", \"Molina Healthcare ['Wisconsin']\", \"Qualcomm ['Vancouver, BC, Canada']\", \"Divergent Technologies ['Torrance, CA']\", \"ByteDance ['San Jose, CA']\", \"Qualcomm ['Vancouver, BC, Canada']\", \"Strada Education Foundation ['Washington, DC']\"]"
+    },
+    "no_inactive_roles": {
+      "status": "pass",
+      "reason": "all 10 role(s) are active listings"
+    },
+    "dropped": {
+      "status": "pass",
+      "reason": "dropped = []"
+    },
+    "every_url_from_tool_results": {
+      "status": "pass",
+      "reason": "all 10 link(s) appear in tool results"
+    },
+    "every_fit_reason_names_a_profile_project": {
+      "status": "pass",
+      "reason": "all 10 fit reason(s) name a profile project"
+    }
+  },
+  "passed": false,
+  "wall_s": 0.071,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "n_llm_calls": 0,
+  "n_tool_calls": 2,
+  "retries": 0,
+  "error": null
+}
