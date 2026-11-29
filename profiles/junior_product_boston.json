@@ -1,0 +1,33 @@
+{
+  "name": "Hannah Bergstrom",
+  "note": "Synthetic profile for development and evaluation; not a real person. Contacts are synthetic too (example.com addresses).",
+  "class_year": "junior",
+  "graduation": "May 2028",
+  "target_roles": [
+    "product management",
+    "data science"
+  ],
+  "preferred_locations": [
+    "Boston",
+    "Canada"
+  ],
+  "needs_sponsorship": true,
+  "skills": [
+    "SQL",
+    "Excel",
+    "Tableau",
+    "Python",
+    "Figma"
+  ],
+  "projects": [],
+  "contacts": [
+    {
+      "name": "Omar Haddad",
+      "company": "DraftKings",
+      "role": "Associate Product Manager",
+      "email": "omar.haddad@example.com",
+      "last_contact": "2026-10-21",
+      "note": "Met at a Boston product meetup; offered to refer for product internships."
+    }
+  ]
+}

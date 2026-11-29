@@ -1,0 +1,33 @@
+{
+  "name": "Sofia Ramirez",
+  "note": "Synthetic profile for development and evaluation; not a real person. Contacts are synthetic too (example.com addresses).",
+  "class_year": "senior",
+  "graduation": "May 2027",
+  "target_roles": [
+    "machine learning",
+    "hardware engineering"
+  ],
+  "preferred_locations": [
+    "Seattle",
+    "California"
+  ],
+  "needs_sponsorship": false,
+  "skills": [
+    "Python",
+    "PyTorch",
+    "CUDA",
+    "Verilog",
+    "C"
+  ],
+  "projects": [
+    {
+      "name": "Edge Vision Accelerator",
+      "summary": "Verilog convolution accelerator on an FPGA that runs a small image classifier at 30 frames per second."
+    },
+    {
+      "name": "Speech Keyword Spotter",
+      "summary": "PyTorch keyword-spotting model quantized to 8 bits and deployed on a microcontroller."
+    }
+  ],
+  "contacts": []
+}
