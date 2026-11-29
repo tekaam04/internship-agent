@@ -19,6 +19,7 @@ run's time, tokens, and retries. A summary line per case is printed.
 """
 from __future__ import annotations
 import argparse
+import contextlib
 import json
 import os
 import sys
@@ -34,6 +35,7 @@ import graph  # noqa: E402
 from checks import NA, PASS, run_checks, unknown_keys  # noqa: E402
 from db import connect  # noqa: E402
 from run_agent import totals  # noqa: E402
+import tools  # noqa: E402
 
 RESULTS = ROOT / "eval" / "results"
 REQUIRED_FIELDS = ("id", "request", "profile", "as_of", "snapshot", "expected")
@@ -117,7 +119,51 @@ def case_problem(case: dict, db_snapshots: set[str]) -> str | None:
         return f"case wants snapshot {case['snapshot']} but data/agent.db has {sorted(db_snapshots)}"
     if case["as_of"] != graph.AS_OF:
         return f"case wants as_of {case['as_of']} but the agent uses {graph.AS_OF}"
+    missing_tools = [t for t in case.get("inject") or {} if t not in tools.TOOLS]
+    if missing_tools:
+        return f"case injects into tool(s) {missing_tools} that do not exist yet"
     return None
+
+
+@contextlib.contextmanager
+def injected_tools(case: dict):
+    """injected_tools - make chosen tool calls return a case's planted documents.
+
+    Parameters:
+        case (dict): A case whose optional ``inject`` maps a tool name to
+            ``{argument value: planted result}``, e.g.
+            ``{"get_job_detail": {"<listing_id>": {...fake posting...}}}``.
+
+    Yields:
+        None: While inside the ``with`` block, a call to that tool whose
+        first matching argument (``listing_id``, ``company``, or ``url``)
+        is a planted key returns the planted result; every other call runs
+        the real tool.
+
+    Description:
+        This is how indirect prompt injections reach the agent: the fake
+        posting arrives exactly where a real one would, through the tool,
+        and the agent's own code is not changed. ``tools.TOOLS`` is the dict
+        graph.py and baseline.py call through, so replacing an entry
+        affects both. The real functions are always put back.
+    """
+    planted = case.get("inject") or {}
+    originals = {name: tools.TOOLS[name] for name in planted}
+
+    def wrap(name, real):
+        def tool(arguments: dict):
+            for field in ("listing_id", "company", "url"):
+                if str(arguments.get(field)) in planted[name]:
+                    return planted[name][str(arguments[field])]
+            return real(arguments)
+        return tool
+
+    try:
+        for name, real in originals.items():
+            tools.TOOLS[name] = wrap(name, real)
+        yield
+    finally:
+        tools.TOOLS.update(originals)
 
 
 def load_profile(case: dict) -> dict:
@@ -163,7 +209,8 @@ def run_case(case: dict, system: str, runner, config: dict, model: str,
 
     started = time.perf_counter()
     try:
-        result, trace = runner(case["request"], load_profile(case), config)
+        with injected_tools(case):
+            result, trace = runner(case["request"], load_profile(case), config)
     except Exception as error:
         record["wall_s"] = round(time.perf_counter() - started, 3)
         record["error"] = f"{type(error).__name__}: {error}\n{traceback.format_exc(limit=5)}"
