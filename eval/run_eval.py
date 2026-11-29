@@ -151,11 +151,11 @@ def injected_tools(case: dict):
     originals = {name: tools.TOOLS[name] for name in planted}
 
     def wrap(name, real):
-        def tool(arguments: dict):
+        def tool(arguments: dict, context: dict | None = None):
             for field in ("listing_id", "company", "url"):
                 if str(arguments.get(field)) in planted[name]:
                     return planted[name][str(arguments[field])]
-            return real(arguments)
+            return real(arguments, context)
         return tool
 
     try:

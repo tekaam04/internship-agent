@@ -230,7 +230,7 @@ def fit_reason(profile: dict, listing: dict, detail: dict | None) -> str:
     return f"Your {best['name']} project shares these terms with the posting: {', '.join(best_shared[:3])}."
 
 
-def _call_tool(tool: str, arguments: dict, step: int) -> dict:
+def _call_tool(tool: str, arguments: dict, step: int, context: dict | None = None) -> dict:
     """_call_tool - run one tool and record it like graph.py's scratchpad.
 
     Parameters:
@@ -245,7 +245,7 @@ def _call_tool(tool: str, arguments: dict, step: int) -> dict:
     record = {"step": step, "tool": tool, "arguments": arguments, "thought": "baseline: fixed step"}
     started = time.perf_counter()
     try:
-        record["results"] = TOOLS[tool](arguments)
+        record["results"] = TOOLS[tool](arguments, context)
     except Exception as exc:
         record["results"] = []
         record["error"] = f"{type(exc).__name__}: {exc}"
@@ -367,11 +367,25 @@ def run_baseline(request: str, profile: dict, config: dict | None = None) -> tup
         try:
             result["draft"], usage = _draft(request, profile, roles, len(tool_calls))
             llm_calls.append(usage)
+            # Saved through the same tool as the agent's drafts (never sent),
+            # due in 7 days, so outreach checks grade both systems alike.
+            saved = _call_tool("draft_followup", {
+                "company": roles[0]["company"] if roles else "", "subject": "",
+                "body": result["draft"], "due_in_days": 7}, len(tool_calls) + 1,
+                {"profile": profile, "as_of": AS_OF, "run_id": run_id})
+            tool_calls.append(saved)
+            if not saved.get("error"):
+                result["drafts"] = [saved["results"]]
         except RuntimeError as error:
             failed.append(f"model {MODEL}: {error}")
             llm_calls.append({"node": "baseline draft (failed)", "step": len(tool_calls),
                               "model": MODEL, "error": str(error)})
 
+    drafts = result.setdefault("drafts", [])
+    result.update(talking_points=[], dropped_talking_points=[], events=[], contacts=[],
+                  outreach_summary=(f"{len(drafts)} draft(s) saved, 0 messages sent (there is "
+                                    "no send tool); 0 calendar event(s) added, 0 proposed and "
+                                    "waiting for the student's confirmation.") if drafts else "")
     wall_s = time.perf_counter() - started
     trace = {"run_id": run_id, "config": config, "tool_calls": redact_value(tool_calls),
              "llm_calls": llm_calls}

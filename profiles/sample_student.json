@@ -1,12 +1,25 @@
 {
   "name": "Sample Student",
-  "note": "Synthetic profile for development and evaluation; not a real person.",
+  "note": "Synthetic profile for development and evaluation; not a real person. Contacts are synthetic too (example.com addresses).",
   "class_year": "sophomore",
   "graduation": "May 2029",
-  "target_roles": ["software engineering", "machine learning"],
-  "preferred_locations": ["New York", "Remote"],
+  "target_roles": [
+    "software engineering",
+    "machine learning"
+  ],
+  "preferred_locations": [
+    "New York",
+    "Remote"
+  ],
   "needs_sponsorship": true,
-  "skills": ["Python", "Java", "SQL", "PyTorch", "React", "Git"],
+  "skills": [
+    "Python",
+    "Java",
+    "SQL",
+    "PyTorch",
+    "React",
+    "Git"
+  ],
   "projects": [
     {
       "name": "Campus Course Planner",
@@ -21,5 +34,30 @@
       "summary": "PyTorch model trained on public transit data to predict bus delays; evaluated against a historical-average baseline."
     }
   ],
-  "contacts": []
+  "contacts": [
+    {
+      "name": "Jordan Rivera",
+      "company": "Point72",
+      "role": "Campus Recruiter",
+      "email": "jordan.rivera@example.com",
+      "last_contact": "2026-10-15",
+      "note": "Met at the fall career fair; said to reach out about quant developer roles."
+    },
+    {
+      "name": "Priya Shah",
+      "company": "IMC Trading",
+      "role": "University Recruiter",
+      "email": "priya.shah@example.com",
+      "last_contact": "2026-10-20",
+      "note": "Emailed about the Software Engineer Intern role; no reply yet."
+    },
+    {
+      "name": "Alex Kim",
+      "company": "Sigma Computing",
+      "role": "Software Engineer (alumnus)",
+      "email": "alex.kim@example.com",
+      "last_contact": "2026-09-30",
+      "note": "Penn alumnus; offered to answer questions about the team."
+    }
+  ]
 }

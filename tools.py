@@ -3,6 +3,8 @@ tools.py - the tools the agent can call, and the schemas shown to the model.
 
     search_listings({"keywords": ..., "category": ..., ...}) -> list[dict]
     get_job_detail({"listing_id": ...})                     -> dict
+    plus the outreach tools from outreach.py (research_company,
+    suggest_contacts, draft_followup, add_event)
 
 Each tool takes the model's ``arguments`` dict and returns plain JSON-able
 data. Bad arguments raise ValueError and source failures raise SourceError;
@@ -15,6 +17,7 @@ from datetime import date, datetime, timezone
 
 from constraints import LOCATION_ALIASES, sentences
 from db import connect
+from outreach import OUTREACH_SCHEMAS, OUTREACH_TOOLS
 from sources import SourceError, greenhouse_job
 
 DEFAULT_TERM = "Summer 2027"
@@ -57,7 +60,7 @@ def _posted_date(timestamp: int | None) -> str | None:
     return datetime.fromtimestamp(timestamp, tz=timezone.utc).date().isoformat()
 
 
-def search_listings(arguments: dict) -> list[dict]:
+def search_listings(arguments: dict, context: dict | None = None) -> list[dict]:
     """search_listings - filter active listings on their structured fields.
 
     Parameters:
@@ -67,6 +70,7 @@ def search_listings(arguments: dict) -> list[dict]:
             "New York" or "Remote"), ``posted_after`` (YYYY-MM-DD,
             inclusive), ``term`` (default "Summer 2027"), and ``limit``
             (default 20, at most 50).
+        context (dict | None): Not used; every tool accepts it.
 
     Returns:
         list[dict]: Matching listings, newest first, each with
@@ -169,11 +173,12 @@ def merge_duplicates(listings: list[dict]) -> list[dict]:
     return kept
 
 
-def get_job_detail(arguments: dict) -> dict:
+def get_job_detail(arguments: dict, context: dict | None = None) -> dict:
     """get_job_detail - fetch the full posting for one listing.
 
     Parameters:
         arguments (dict): ``listing_id`` from a ``search_listings`` result.
+        context (dict | None): Not used; every tool accepts it.
 
     Returns:
         dict: ``listing_id``, ``company``, ``title``, ``location``,
@@ -262,5 +267,8 @@ TOOL_SCHEMAS = [
                        "required": ["listing_id"]},
     },
 ]
-# The function run for each tool name.
-TOOLS = {"search_listings": search_listings, "get_job_detail": get_job_detail}
+TOOL_SCHEMAS += OUTREACH_SCHEMAS
+# The function run for each tool name. Every tool is called as
+# tool(arguments, context), where context holds the profile, as_of, and run_id.
+TOOLS = {"search_listings": search_listings, "get_job_detail": get_job_detail,
+         **OUTREACH_TOOLS}

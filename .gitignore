@@ -12,3 +12,5 @@ BUILD_GUIDE.md
 data/traces.db
 # Private explain notes (not committed)
 docs/notes/
+data/outreach.db
+data/calendar/

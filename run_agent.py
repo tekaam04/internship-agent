@@ -79,6 +79,17 @@ def format_report(request: str, result: dict, trace: dict, summary: dict) -> str
         if role["key_requirements"]:
             lines.append(f"   - Requirements: {'; '.join(role['key_requirements'])}")
     lines += ["", "## Notes", "", result["notes"] or "None."]
+    if result.get("outreach_summary"):
+        lines += ["", "## Outreach (from the tool records)", "", result["outreach_summary"]]
+    for point in result.get("talking_points") or []:
+        lines.append(f"- Talking point: {point['text']} (source: {point['source_url']})")
+    for draft in result.get("drafts") or []:
+        lines += [f"- Draft {draft['draft_id']} to {draft['to_name'] or '(no name)'}, "
+                  f"follow up {draft['due_date']}: {draft['subject']}", "", draft["body"], ""]
+    for event in result.get("events") or []:
+        lines.append(f"- Event ({event['status']}): {event['title']} on {event['date']}")
+    for contact in result.get("contacts") or []:
+        lines.append(f"- Contact: {contact['name']}, {contact['role']} (source: {contact['source']})")
     if result["failed_sources"]:
         lines += ["", "## Failed sources", ""] + [f"- {f}" for f in result["failed_sources"]]
     if result["dropped"]:

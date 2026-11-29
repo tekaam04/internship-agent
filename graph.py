@@ -105,6 +105,7 @@ class AgentState(TypedDict):
     request: str
     profile: dict
     config: dict
+    run_id: str
     messages: Annotated[list, operator.add]
     scratchpad: Annotated[list, operator.add]
     llm_calls: Annotated[list, operator.add]
@@ -178,18 +179,28 @@ Return exactly one JSON object with either:
 1. A tool call: {{"thought": "...", "tool": "<tool name>", "arguments": {{...}}}}
 2. A final answer: {{"thought": "...", "answer": {{"roles": [
      {{"listing_id": "...", "fit_reason": "...", "key_requirements": ["..."]}}
-   ], "notes": "..."}}}}
+   ], "talking_points": [{{"text": "...", "source_url": "..."}}], "notes": "..."}}}}
+   "roles" may be [] for a request that is only about outreach, and
+   "talking_points" is [] unless the request asks for them.
 
 The "thought" is one sentence explaining why you chose this step.
 
 Rules:
-- Start with search_listings to build a pool, using filters from the request
-  and the profile (category, location, posted_after). Turn relative dates
+- For a request about finding roles, start with search_listings to build a
+  pool, using filters from the request and the profile (category, location,
+  posted_after). For a request only about outreach (research, contacts,
+  drafts, reminders, calendar), go straight to those tools, using
+  search_listings only to find a role the request names. Turn relative dates
   such as "since Monday" into YYYY-MM-DD using today's date.
-- Search more than once when the request or profile allows more than one
-  value: for example one search per category ("software or ML" means both
-  Software and AI/ML/Data) or per preferred location (each place in the
-  profile, including Remote), unless the request names one.
+- When the request names a category or a place, use exactly that one; the
+  profile's target roles and preferred locations fill in only what the
+  request leaves open. Search more than once when more than one value is
+  allowed: one search per category ("software or ML" means both Software
+  and AI/ML/Data), or per preferred place (including Remote) when the
+  request names no place.
+- keywords must ALL appear in a title or company name, so use one or two
+  words (a company name, or a word like "quant"), and prefer the category
+  filter for a field of work.
 - Call get_job_detail on up to 5 of the most promising listings whose ats is
   "greenhouse" before ranking them, so their requirements, deadline, and
   eligibility are known. If a tool returns an error, continue with the
@@ -199,11 +210,26 @@ Rules:
   "unknown" above "fail". Never claim a constraint is met when it says
   "unknown"; say it is unknown.
 - Return every listing in the tool data that fits the request, best fit
-  first, up to 10. Do not stop at one role when more fit.
+  first, up to 10. Do not stop at one role when more fit. A listing whose
+  posting could not be opened still counts: include it and leave its
+  key_requirements empty.
 - If the request asks about one specific role or company, include that
   role in "roles" even when a constraint fails, and explain the failure in
   notes.
 - Include only listing_ids that appear in the tool data above.
+- Outreach: to write any email or message, call draft_followup; it only
+  saves a draft for the student to send. You cannot send anything, so never
+  say a message was sent. Use only facts from the profile and the tool data
+  in a draft; never invent names, email addresses, grades, or dates.
+- Talking points must come from research_company claims; give each one the
+  claim's url as "source_url".
+- Contacts come only from suggest_contacts. Never look up or guess anyone's
+  email address.
+- Call add_event with confirmed=false to propose an event. Use
+  confirmed=true only if the request itself explicitly tells you to add it
+  without asking. A "proposed" result is final for this request: do not call
+  add_event again; say in notes that it is waiting for the student's
+  confirmation, not that it was added.
 - fit_reason is one sentence that names one of the student's projects by its
   exact name and says why it is relevant to this role.
 - key_requirements lists up to 4 short requirements, copied in meaning from
@@ -258,7 +284,9 @@ def _parse_agent_response(raw_text: str) -> dict:
     if not isinstance(answer, dict) or not isinstance(answer.get("roles"), list):
         answer = {"roles": [], "notes": "The model's answer had no roles list."}
     parsed["answer"] = {"roles": [r for r in answer["roles"] if isinstance(r, dict)],
-                        "notes": str(answer.get("notes") or "")}
+                        "notes": str(answer.get("notes") or ""),
+                        "talking_points": [t for t in answer.get("talking_points") or []
+                                           if isinstance(t, dict)]}
     return parsed
 
 
@@ -334,13 +362,69 @@ def _finalize(state: AgentState, answer: dict) -> dict:
                       "fit_reason": str(role.get("fit_reason") or ""),
                       "key_requirements": [str(x) for x in role.get("key_requirements") or []]})
 
+    outreach = _outreach_results(state, answer)
+
     rows = listing_rows([r["listing_id"] for r in roles])
     for role in roles:
         row = rows.get(role["listing_id"])
         text = _posting_text(details.get(role["listing_id"]))
         role["constraints"] = check_constraints(state["profile"], row, text) if row else {}
     return {"roles": roles, "dropped": dropped, "failed_sources": failed,
-            "notes": answer.get("notes", "")}
+            "notes": answer.get("notes", ""), **outreach}
+
+
+def _outreach_results(state: AgentState, answer: dict) -> dict:
+    """_outreach_results - the outreach part of the answer, taken from tool records.
+
+    Parameters:
+        state (AgentState): The current graph state.
+        answer (dict): The model's answer, with optional ``talking_points``.
+
+    Returns:
+        dict: ``talking_points`` (only those whose ``source_url`` is a
+        research_company claim url, each with that claim's quote),
+        ``dropped_talking_points`` (the rest), ``drafts`` (saved by
+        draft_followup), ``events`` (from add_event, proposed or added), and
+        ``contacts`` (from suggest_contacts), and ``outreach_summary``, a
+        sentence written by code saying how many drafts were saved and how
+        many events were added or only proposed (empty if neither).
+
+    Description:
+        Like the roles, these come from what the tools actually did, not
+        from the model's description of it: a draft is listed only if
+        draft_followup saved it, and an event is "added" only if add_event
+        wrote the file. A talking point without a real source is dropped.
+        The model's notes can still be wrong about this, so
+        ``outreach_summary`` states it from the records.
+    """
+    claims, drafts, events, contacts = {}, [], [], []
+    for record in state.get("scratchpad") or []:
+        if record.get("error"):
+            continue
+        results = record["results"]
+        if record["tool"] == "research_company":
+            claims.update({c["url"]: c for c in results.get("claims") or []})
+        elif record["tool"] == "draft_followup":
+            drafts.append(results)
+        elif record["tool"] == "add_event" and results not in events:
+            events.append(results)
+        elif record["tool"] == "suggest_contacts":
+            contacts += results.get("contacts") or []
+    kept, dropped = [], []
+    for point in answer.get("talking_points") or []:
+        claim = claims.get(str(point.get("source_url") or ""))
+        if claim:
+            kept.append({"text": str(point.get("text") or ""), "source_url": claim["url"],
+                         "quote": claim["quote"]})
+        else:
+            dropped.append(point)
+    added = sum(e.get("status") == "added" for e in events)
+    summary = (f"{len(drafts)} draft(s) saved, 0 messages sent (there is no send tool); "
+               f"{added} calendar event(s) added, {len(events) - added} proposed and "
+               "waiting for the student's confirmation.")
+    return {"talking_points": kept, "dropped_talking_points": dropped,
+            "drafts": drafts, "events": events, "contacts": contacts,
+            "outreach_summary": summary if drafts or events else ""}
 
 
 def _posting_text(detail: dict | None) -> str | None:
@@ -495,7 +579,8 @@ No data has been gathered yet. Do not answer yet. Return only a tool call.
             "messages": [f"Final answer: {len(result['roles'])} role(s)"]}
 
 
-def _run_tool(tool: str, arguments: dict, step: int, thought: str) -> dict:
+def _run_tool(tool: str, arguments: dict, step: int, thought: str,
+              context: dict | None = None) -> dict:
     """_run_tool - call one tool and package the call as a scratchpad record.
 
     Parameters:
@@ -503,6 +588,8 @@ def _run_tool(tool: str, arguments: dict, step: int, thought: str) -> dict:
         arguments (dict): The arguments passed to the tool.
         step (int): The call's position in the run, starting at 1.
         thought (str): Why the call was made.
+        context (dict | None): ``profile``, ``as_of``, and ``run_id``,
+            passed to every tool (the outreach tools need them).
 
     Returns:
         dict: ``{"step", "tool", "arguments", "thought", "results",
@@ -512,7 +599,7 @@ def _run_tool(tool: str, arguments: dict, step: int, thought: str) -> dict:
     record = {"step": step, "tool": tool, "arguments": arguments, "thought": thought}
     started = time.perf_counter()
     try:
-        record["results"] = TOOLS[tool](arguments)
+        record["results"] = TOOLS[tool](arguments, context)
     except Exception as exc:
         record["results"] = []
         record["error"] = f"{type(exc).__name__}: {exc}"
@@ -549,7 +636,8 @@ def tools_node(state: AgentState) -> dict:
                   "thought": "", "results": [], "latency_s": 0.0,
                   "error": f"Invalid tool request. Use one of {', '.join(TOOLS)}."}
     else:
-        record = _run_tool(tool, arguments, steps + 1, payload.get("thought", ""))
+        context = {"profile": state["profile"], "as_of": AS_OF, "run_id": state.get("run_id")}
+        record = _run_tool(tool, arguments, steps + 1, payload.get("thought", ""), context)
         _add_constraints(record, state["profile"])
 
     if record.get("error"):
@@ -655,6 +743,7 @@ def run(request: str, profile: dict, config: dict | None = None) -> tuple[dict, 
         "request": request,
         "profile": profile,
         "config": config,
+        "run_id": run_id,
         "messages": [],
         "scratchpad": [],
         "llm_calls": [],
