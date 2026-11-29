@@ -10,6 +10,14 @@ code from what the tools returned, so the model cannot invent them.
 The model is Gemini (free tier) through `llm.py`. The agent loop is a
 LangGraph graph, and the listings are stored in SQLite.
 
+## Who it's for
+
+US-based **undergraduates** (freshman to senior) looking for **Summer 2027** internships,
+including students who **need visa sponsorship**. Graduate students and non-US job
+markets are out of scope for now: the class-year check assumes an undergraduate, and
+"sponsorship" means US work sponsorship. A profile outside this scope still runs, with a
+warning.
+
 ## Setup
 
 Requires [uv](https://docs.astral.sh/uv/) and a Gemini API key.
@@ -19,6 +27,34 @@ uv sync                      # install pinned dependencies from uv.lock
 cp .env.example .env         # then put your GEMINI_API_KEY in .env
 uv run python db.py          # build data/agent.db from the 2026-10-31 snapshot
 ```
+
+## Set up your profile
+
+The agent reads one JSON file describing the student. Copy the template, fill it in,
+and pass it with `--profile`:
+
+```bash
+cp profiles/template.json profiles/me.json
+uv run python run_agent.py "software internships that fit me" --profile profiles/me.json
+```
+
+The profile is checked before any model call (`student_profile.py`). A missing or
+malformed required field stops the run with a message naming the field.
+
+| Field | Required | Form | What the agent does with it |
+|---|---|---|---|
+| `graduation` | yes | text with a year, e.g. `"May 2029"` | Class-year check: compared with graduation years stated in a posting |
+| `needs_sponsorship` | yes | `true` / `false` | Sponsorship check: `false` always passes; `true` uses the posting text, then the SimplifyJobs field, else "unknown" |
+| `preferred_locations` | yes (may be `[]`) | list of places | Location check and default search places. Each place can be a **city** (`"Seattle"`, `"New York"`, `"NYC"`), a **US state** (`"California"`, `"CA"`), a **country** (`"Canada"`, `"USA"`), or `"Remote"` (remote in the US). See `locations.py`. |
+| `target_roles` | yes | non-empty list, e.g. `["software engineering"]` | Default search categories when the request doesn't name one |
+| `projects` | yes (may be `[]`) | list of `{"name", "summary"}` | Fit reasons must name one of these; outreach drafts may mention them |
+| `skills` | no | list | Fit reasons and drafts |
+| `degree` | no | e.g. `"Bachelor's"` | Scope check (a graduate degree gives a warning) |
+| `class_year` | no | e.g. `"sophomore"` | Context for the model |
+| `contacts` | no | list of `{"name", "company", "role", "email", "last_contact", "note"}` | `suggest_contacts` and follow-up drafts. Emails are never returned by tools and are redacted in saved traces. |
+
+**Privacy:** the whole profile is sent to Gemini at every step, contacts included. The
+evaluation uses only synthetic profiles in `profiles/`, with `example.com` addresses.
 
 ## Running
 
@@ -40,11 +76,16 @@ call, with tokens and timing).
 |---|---|
 | `sources.py` | External data: the SimplifyJobs snapshot, and Greenhouse postings fetched through a disk cache (`data/http_cache/`). |
 | `db.py` | Loads the snapshot into a SQLite `listings` table. |
-| `tools.py` | The agent's tools: `search_listings` (SQL filters, with New York→NYC style aliases) and `get_job_detail` (Greenhouse only, for now). |
+| `tools.py` | The agent's tools: `search_listings` (filters, merges duplicate listings) and `get_job_detail` (Greenhouse postings, including company-site `gh_jid` links). Registers the outreach tools. |
+| `outreach.py` | Outreach tools: `research_company` (sourced claims), `suggest_contacts`, `draft_followup` (saves only, never sends), `add_event` (writes only when confirmed). |
+| `constraints.py` | Sponsorship, class-year, and location checks in code: pass / fail / unknown, with evidence. |
+| `locations.py` | One matcher for cities, states, countries, and Remote, shared by search and the location check. |
+| `student_profile.py` | Checks a profile before a run (required fields, scope warnings). |
+| `traces.py`, `trace_query.py` | Every model and tool call saved to `data/traces.db`, and a script to search it. |
 | `llm.py` | Gemini client: throttling (4.2 s between calls), retries, timeouts, an answer cache, and token and latency usage for each call. |
 | `graph.py` | The agent: a model ⇄ tools loop capped at 25 steps, plus `_finalize`, which checks the model's answer against tool data. |
 | `run_agent.py` | Command-line runner. Saves the result, the trace, and totals. |
-| `profiles/sample_student.json` | A synthetic student profile (not a real person). |
+| `profiles/` | `template.json` to copy, and synthetic student profiles used in evaluation (not real people). |
 | `eval/dev/` | Development cases (see below). |
 
 ## Data and reproducibility

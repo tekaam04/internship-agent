@@ -14,6 +14,7 @@ from datetime import datetime
 from pathlib import Path
 
 from graph import AS_OF, MAX_STEPS, MODEL, run
+from student_profile import ProfileError, load_profile
 
 RUNS = Path(__file__).parent / "runs"
 DEFAULT_PROFILE = Path(__file__).parent / "profiles" / "sample_student.json"
@@ -111,7 +112,12 @@ def main() -> None:
     parser.add_argument("--profile", type=Path, default=DEFAULT_PROFILE)
     args = parser.parse_args()
 
-    profile = json.loads(args.profile.read_text())
+    try:
+        profile, warnings = load_profile(args.profile)
+    except ProfileError as error:
+        raise SystemExit(f"Profile error: {error}")
+    for warning in warnings:
+        print(f"Profile warning: {warning}")
     started = time.perf_counter()
     result, trace = run(args.request, profile)
     summary = totals(trace, time.perf_counter() - started)

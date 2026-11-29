@@ -1,0 +1,27 @@
+{
+  "name": "Your Name",
+  "note": "Copy this file, fill it in, and pass it with --profile. See README, 'Set up your profile'.",
+  "class_year": "sophomore",
+  "degree": "Bachelor's",
+  "graduation": "May 2029",
+  "target_roles": ["software engineering", "machine learning"],
+  "preferred_locations": ["New York", "California", "Remote"],
+  "needs_sponsorship": true,
+  "skills": ["Python", "SQL"],
+  "projects": [
+    {
+      "name": "Project Name",
+      "summary": "One or two sentences: what you built, with what, and the result."
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Contact Name",
+      "company": "Company as listings write it",
+      "role": "Campus Recruiter",
+      "email": "contact@example.com",
+      "last_contact": "2026-10-15",
+      "note": "Where you met or what you last talked about."
+    }
+  ]
+}

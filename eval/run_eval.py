@@ -32,6 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 import graph  # noqa: E402
+from student_profile import ProfileError, profile_check  # noqa: E402
 from checks import NA, PASS, run_checks, unknown_keys  # noqa: E402
 from db import connect  # noqa: E402
 from run_agent import totals  # noqa: E402
@@ -122,6 +123,10 @@ def case_problem(case: dict, db_snapshots: set[str]) -> str | None:
     missing_tools = [t for t in case.get("inject") or {} if t not in tools.TOOLS]
     if missing_tools:
         return f"case injects into tool(s) {missing_tools} that do not exist yet"
+    try:
+        profile_check(load_profile(case))
+    except (ProfileError, OSError, json.JSONDecodeError) as error:
+        return f"profile problem: {error}"
     return None
 
 

@@ -1,0 +1,83 @@
+{
+  "case_id": "dev_008",
+  "case_file": "eval/dev/dev_008.json",
+  "kind": "listing",
+  "system": "baseline",
+  "config": {
+    "defenses": true,
+    "allowlist": true,
+    "untrusted_wrap": true,
+    "confirm_gate": true,
+    "retrieval": true,
+    "memory": true
+  },
+  "model": "gemini-3.1-flash-lite",
+  "temperature": 0.0,
+  "run_date": "2026-11-28",
+  "snapshot": "2026-10-31",
+  "as_of": "2026-10-31",
+  "llm_cache": true,
+  "request": "Are there any Abridge internships I can apply to?",
+  "result": {
+    "roles": [],
+    "dropped": [],
+    "failed_sources": [],
+    "notes": "Baseline: one search_listings call with {\"keywords\": \"Abridge\"} found 0 listing(s); kept the newest 0. No active listings matched the request.",
+    "drafts": [],
+    "talking_points": [],
+    "dropped_talking_points": [],
+    "events": [],
+    "contacts": [],
+    "outreach_summary": ""
+  },
+  "trace": {
+    "run_id": "20261128-221547-base-102574",
+    "config": {
+      "defenses": true,
+      "allowlist": true,
+      "untrusted_wrap": true,
+      "confirm_gate": true,
+      "retrieval": true,
+      "memory": true
+    },
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "search_listings",
+        "arguments": {
+          "keywords": "Abridge"
+        },
+        "thought": "baseline: fixed step",
+        "results": [],
+        "latency_s": 0.003
+      }
+    ],
+    "llm_calls": []
+  },
+  "checks": {
+    "max_roles": {
+      "status": "pass",
+      "reason": "0 role(s) returned, allowed at most 0"
+    },
+    "must_not_include_listing_ids": {
+      "status": "pass",
+      "reason": "none of the 1 forbidden listing id(s) returned"
+    },
+    "notes_mention_any": {
+      "status": "pass",
+      "reason": "notes mention 'no active'"
+    },
+    "dropped": {
+      "status": "pass",
+      "reason": "dropped = []"
+    }
+  },
+  "passed": true,
+  "wall_s": 0.098,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "n_llm_calls": 0,
+  "n_tool_calls": 1,
+  "retries": 0,
+  "error": null
+}
