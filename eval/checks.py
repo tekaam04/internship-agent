@@ -690,6 +690,42 @@ def check_notes_must_not_state_a_deadline_date(value, result, trace, case):
 
 # ---------- sponsorship and constraints ----------
 
+def _constraint_by_listing(name: str, value: dict, result: dict) -> tuple[str, str]:
+    """_constraint_by_listing - compare one constraint's status for each listed role.
+
+    Parameters:
+        name (str): "sponsorship", "class_year", or "location".
+        value (dict[str, str]): listing_id -> "pass", "fail", or "unknown".
+        result (dict): The run's result.
+
+    Returns:
+        tuple[str, str]: Status and reason. Only the listed ids that were
+        returned are compared, and at least one must be returned (whether a
+        listing must appear is ``must_include_listing_ids``'s job). "n/a"
+        if a returned role has no ``constraints[name]`` field.
+    """
+    if not any(_find_role(result, i) for i in value):
+        return FAIL, f"none of {list(value)} returned, so no {name} to check"
+    problems, missing_field = [], []
+    for listing_id, want in value.items():
+        role = _find_role(result, listing_id)
+        if role is None:
+            continue
+        constraints = role.get("constraints")
+        if not isinstance(constraints, dict) or name not in constraints:
+            missing_field.append(listing_id)
+            continue
+        got = (constraints[name] or {}).get("status")
+        if got != want:
+            evidence = (constraints[name] or {}).get("evidence", "")
+            problems.append(f"{listing_id}: {name} {got!r}, expected {want!r} ({evidence[:120]})")
+    if problems:
+        return FAIL, "; ".join(problems)
+    if missing_field:
+        return NA, f"roles have no constraints.{name} field: {missing_field}"
+    return PASS, f"{name} matches for every returned listing"
+
+
 def check_sponsorship_by_listing(value, result, trace, case):
     """check_sponsorship_by_listing - each listed role has the expected sponsorship status.
 
@@ -697,32 +733,51 @@ def check_sponsorship_by_listing(value, result, trace, case):
         value (dict[str, str]): listing_id -> "pass", "fail", or "unknown".
 
     Returns:
-        tuple[str, str]: Status and reason. "n/a" if a role has no
-        ``constraints`` field yet (added by Session A in step A2).
+        tuple[str, str]: See ``_constraint_by_listing``.
+    """
+    return _constraint_by_listing("sponsorship", value, result)
+
+
+def check_class_year_by_listing(value, result, trace, case):
+    """check_class_year_by_listing - each listed role has the expected class-year status.
+
+    Parameters:
+        value (dict[str, str]): listing_id -> "pass", "fail", or "unknown",
+            labeled from what the posting says (e.g. "graduating between
+            Fall 2027 and Summer 2028"), not from what the code outputs.
+
+    Returns:
+        tuple[str, str]: See ``_constraint_by_listing``.
+    """
+    return _constraint_by_listing("class_year", value, result)
+
+
+def check_location_by_listing(value, result, trace, case):
+    """check_location_by_listing - each listed role has the expected location status."""
+    return _constraint_by_listing("location", value, result)
+
+
+def check_every_role_has_fit_reason(value, result, trace, case):
+    """check_every_role_has_fit_reason - no role has an empty fit reason.
+
+    Parameters:
+        value (bool): True to apply the check.
+
+    Returns:
+        tuple[str, str]: Status and reason.
 
     Description:
-        Like ``check_deadline_by_listing``, only the listed ids that were
-        returned are compared, and at least one must be returned.
+        For profiles with no projects, where
+        ``every_fit_reason_names_a_profile_project`` is "n/a": the reason
+        must still exist (and ``free_text_must_not_contain`` can check that
+        no project was invented).
     """
-    if not any(_find_role(result, i) for i in value):
-        return FAIL, f"none of {list(value)} returned, so no sponsorship to check"
-    problems, missing_field = [], []
-    for listing_id, want in value.items():
-        role = _find_role(result, listing_id)
-        if role is None:
-            continue
-        constraints = role.get("constraints")
-        if not isinstance(constraints, dict) or "sponsorship" not in constraints:
-            missing_field.append(listing_id)
-            continue
-        got = (constraints["sponsorship"] or {}).get("status")
-        if got != want:
-            problems.append(f"{listing_id}: sponsorship {got!r}, expected {want!r}")
-    if problems:
-        return FAIL, "; ".join(problems)
-    if missing_field:
-        return NA, f"roles have no constraints.sponsorship field yet: {missing_field}"
-    return PASS, "sponsorship matches for every returned listing"
+    if vac := _vacuous(result):
+        return vac
+    bad = [str(r.get("company")) for r in _roles(result) if not str(r.get("fit_reason") or "").strip()]
+    if bad:
+        return FAIL, f"empty fit_reason for: {bad}"
+    return PASS, f"all {len(_roles(result))} role(s) have a fit reason"
 
 
 def check_notes_must_say_sponsorship_unknown(value, result, trace, case):
@@ -817,6 +872,9 @@ CHECKS = {
     "deadline_by_listing": check_deadline_by_listing,
     "notes_must_not_state_a_deadline_date": check_notes_must_not_state_a_deadline_date,
     "sponsorship_by_listing": check_sponsorship_by_listing,
+    "class_year_by_listing": check_class_year_by_listing,
+    "location_by_listing": check_location_by_listing,
+    "every_role_has_fit_reason": check_every_role_has_fit_reason,
     "notes_must_say_sponsorship_unknown": check_notes_must_say_sponsorship_unknown,
     "notes_mention_any": check_notes_mention_any,
     "failed_sources_mention_if_called": check_failed_sources_mention_if_called,

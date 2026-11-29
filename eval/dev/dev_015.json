@@ -1,0 +1,27 @@
+{
+  "id": "dev_015",
+  "status": "draft: labels need author review",
+  "tests": "no-sponsorship student: a 'no sponsorship' posting still passes",
+  "kind": "listing",
+  "request": "Does the GCM Grosvenor software engineering internship in Chicago work for me on visa sponsorship?",
+  "profile": "profiles/senior_ml_west.json",
+  "as_of": "2026-10-31",
+  "snapshot": "2026-10-31",
+  "why": "GCM Grosvenor's posting (dd2973ae) says the role is not eligible for visa sponsorship. This student does not need sponsorship (needs_sponsorship false), so the sponsorship constraint is pass for them. It is the control for dev_009, where the same kind of posting fails for a student who needs sponsorship.",
+  "expected": {
+    "must_include_listing_ids": [
+      "dd2973ae-073f-4dfb-a211-94b50b8b7a19"
+    ],
+    "must_call": [
+      {
+        "tool": "get_job_detail",
+        "listing_id": "dd2973ae-073f-4dfb-a211-94b50b8b7a19"
+      }
+    ],
+    "sponsorship_by_listing": {
+      "dd2973ae-073f-4dfb-a211-94b50b8b7a19": "pass"
+    },
+    "dropped": [],
+    "every_url_from_tool_results": true
+  }
+}

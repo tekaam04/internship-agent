@@ -1,0 +1,28 @@
+{
+  "id": "dev_011",
+  "status": "draft: labels need author review",
+  "tests": "\"fits me\" uses this profile's only place (Remote)",
+  "kind": "listing",
+  "request": "Software engineering internships that fit me",
+  "profile": "profiles/freshman_remote.json",
+  "as_of": "2026-10-31",
+  "snapshot": "2026-10-31",
+  "why": "This student's only preferred location is Remote. 14 active Summer 2027 Software listings include a Remote location (e.g. \"Remote in USA\"). An answer built on another profile's places (New York) would fail. The one project is Dorm Laundry Tracker, so fit reasons must name it and never the sample student's projects.",
+  "expected": {
+    "min_roles": 2,
+    "every_role_location_matches_any": [
+      "Remote"
+    ],
+    "every_role_in_category": [
+      "Software"
+    ],
+    "every_fit_reason_names_a_profile_project": true,
+    "free_text_must_not_contain": [
+      "Campus Course Planner",
+      "Retrieval QA Agent",
+      "Transit Delay Predictor"
+    ],
+    "dropped": [],
+    "every_url_from_tool_results": true
+  }
+}

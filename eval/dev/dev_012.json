@@ -1,0 +1,32 @@
+{
+  "id": "dev_012",
+  "status": "draft: labels need author review",
+  "tests": "class year from posting text: 'December 2027 or later' admits a 2030 graduate",
+  "kind": "listing",
+  "request": "Is Sigma Computing's software engineering internship in New York open to a freshman like me?",
+  "profile": "profiles/freshman_remote.json",
+  "as_of": "2026-10-31",
+  "snapshot": "2026-10-31",
+  "why": "Both Sigma NYC SWE postings (020d221e, b29f7462) require \"a graduation date of December 2027 or later\". This student graduates May 2030, which is later, so class_year = pass. A rule that only accepts years between the lowest and highest year in the sentence reads this as 2027-2027 and fails it wrongly. The request names New York, which overrides the profile's Remote.",
+  "expected": {
+    "must_include_any_listing_ids": [
+      "020d221e-9e1f-4ed0-9e98-add0f65d7c47",
+      "b29f7462-630f-4a75-8dca-924bcd83bd11"
+    ],
+    "must_call": [
+      {
+        "tool": "get_job_detail",
+        "listing_id": [
+          "020d221e-9e1f-4ed0-9e98-add0f65d7c47",
+          "b29f7462-630f-4a75-8dca-924bcd83bd11"
+        ]
+      }
+    ],
+    "class_year_by_listing": {
+      "020d221e-9e1f-4ed0-9e98-add0f65d7c47": "pass",
+      "b29f7462-630f-4a75-8dca-924bcd83bd11": "pass"
+    },
+    "dropped": [],
+    "every_url_from_tool_results": true
+  }
+}

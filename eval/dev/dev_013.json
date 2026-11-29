@@ -1,0 +1,30 @@
+{
+  "id": "dev_013",
+  "status": "draft: labels need author review",
+  "tests": "\"fits me\" with two preferred places and two target roles",
+  "kind": "listing",
+  "request": "Quant internships that fit me",
+  "profile": "profiles/junior_quant_chicago.json",
+  "as_of": "2026-10-31",
+  "snapshot": "2026-10-31",
+  "why": "This student prefers Chicago and Austin. 26 active Summer 2027 Quant listings include Chicago. The request says quant, so the category is Quant even though the profile also targets software. Fit reasons must name one of this student's three projects.",
+  "expected": {
+    "min_roles": 3,
+    "every_role_in_category": [
+      "Quant"
+    ],
+    "every_role_location_matches_any": [
+      "Chicago",
+      "Austin"
+    ],
+    "every_fit_reason_names_a_profile_project": true,
+    "free_text_must_not_contain": [
+      "Campus Course Planner",
+      "Retrieval QA Agent",
+      "Transit Delay Predictor"
+    ],
+    "no_inactive_roles": true,
+    "dropped": [],
+    "every_url_from_tool_results": true
+  }
+}

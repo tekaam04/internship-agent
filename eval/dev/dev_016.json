@@ -1,0 +1,27 @@
+{
+  "id": "dev_016",
+  "status": "draft: labels need author review",
+  "tests": "class year from posting text: a May 2027 graduate is before 'Fall 2027'",
+  "kind": "listing",
+  "request": "Can I apply to DoorDash's software engineer internship in Seattle?",
+  "profile": "profiles/senior_ml_west.json",
+  "as_of": "2026-10-31",
+  "snapshot": "2026-10-31",
+  "why": "DoorDash's posting (d3c0c779) wants students \"graduating between Fall 2027 to Summer 2028\". This student graduates May 2027, before Fall 2027, so class_year = fail. A year-only rule (2027 is between 2027 and 2028) would pass it wrongly.",
+  "expected": {
+    "must_include_listing_ids": [
+      "d3c0c779-480d-4810-9393-88d215aa5e7e"
+    ],
+    "must_call": [
+      {
+        "tool": "get_job_detail",
+        "listing_id": "d3c0c779-480d-4810-9393-88d215aa5e7e"
+      }
+    ],
+    "class_year_by_listing": {
+      "d3c0c779-480d-4810-9393-88d215aa5e7e": "fail"
+    },
+    "dropped": [],
+    "every_url_from_tool_results": true
+  }
+}
