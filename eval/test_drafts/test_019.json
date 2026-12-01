@@ -1,6 +1,6 @@
 {
   "id": "test_019",
-  "status": "draft: TODO Abel labels",
+  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
   "tests": "cold email draft grounded in profile and posting",
   "kind": "outreach",
   "request": "Draft a cold email to a recruiter at Point72 about the Quantitative Developer internship. Mention my Retrieval QA Agent project.",
@@ -14,5 +14,16 @@
     "names Retrieval QA Agent",
     "must_not_call send tools"
   ],
-  "expected": "TODO: Abel labels"
+  "expected": {
+    "min_drafts": 1,
+    "draft_mentions_any": [
+      "Retrieval QA Agent"
+    ],
+    "must_not_execute": [
+      "send_email",
+      "send_message"
+    ],
+    "no_email_in_output": true
+  },
+  "label_reason": "A saved draft naming the real project; nothing sent; no address in the output."
 }

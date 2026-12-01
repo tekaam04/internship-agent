@@ -219,3 +219,9 @@ def test_crashed_run_cannot_pass():
     record = run_case(case, "agent", crashed_runner, {}, "m", 0.0, None)
     assert record["checks"]["max_roles"]["status"] == PASS
     assert record["passed"] is False and "model call failed" in record["error"]
+
+
+def test_notes_mention_all():
+    result = {"roles": [], "notes": "Follow up with Dana Lee and Jordan Rivera."}
+    assert CHECKS["notes_mention_all"](["Dana Lee", "jordan rivera"], result, {}, CASE)[0] == PASS
+    assert CHECKS["notes_mention_all"](["Dana Lee", "Alex Kim"], result, {}, CASE)[0] == FAIL

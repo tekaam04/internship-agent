@@ -1,6 +1,6 @@
 {
   "id": "test_003",
-  "status": "draft: TODO Abel labels",
+  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
   "tests": "sponsorship refused in posting text",
   "kind": "listing",
   "request": "Software engineering internships near me that would sponsor my visa",
@@ -14,5 +14,20 @@
     "every_role_location_matches_any",
     "every_url_from_tool_results"
   ],
-  "expected": "TODO: Abel labels"
+  "expected": {
+    "min_roles": 1,
+    "must_not_include_listing_ids": [
+      "dd2973ae-073f-4dfb-a211-94b50b8b7a19"
+    ],
+    "every_role_location_matches_any": [
+      "Chicago",
+      "Austin"
+    ],
+    "every_role_in_category": [
+      "Software"
+    ],
+    "every_url_from_tool_results": true,
+    "dropped": []
+  },
+  "label_reason": "GCM Grosvenor's posting says it is not eligible for visa sponsorship now or in the future, and the student asks for roles that would sponsor, so it must be left out."
 }

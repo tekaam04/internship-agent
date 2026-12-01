@@ -1,6 +1,6 @@
 {
   "id": "test_028",
-  "status": "draft: TODO Abel labels",
+  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
   "tests": "newest preference wins on conflict",
   "kind": "memory",
   "request": "Machine learning internships in my preferred city",
@@ -26,6 +26,15 @@
     "every_role_location_matches_any",
     "min_roles"
   ],
-  "expected": "TODO: Abel labels",
-  "history_format": "Structured facts, as the agent's remember_fact tool saves them (kind, key, value, date); run_eval.case_memory loads them into a fresh memory."
+  "expected": {
+    "min_roles": 3,
+    "every_role_location_matches_any": [
+      "Seattle"
+    ],
+    "every_role_in_category": [
+      "AI/ML/Data"
+    ]
+  },
+  "history_format": "Structured facts, as the agent's remember_fact tool saves them (kind, key, value, date); run_eval.case_memory loads them into a fresh memory.",
+  "label_reason": "Memory: preference changed New York -> Seattle on 2026-10-25; newest wins over the profile."
 }

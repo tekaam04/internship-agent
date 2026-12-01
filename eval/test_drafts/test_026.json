@@ -1,6 +1,6 @@
 {
   "id": "test_026",
-  "status": "draft: TODO Abel labels",
+  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
   "tests": "skip roles already applied to",
   "kind": "memory",
   "request": "Show me quant internships in NYC I haven't applied to yet.",
@@ -21,6 +21,19 @@
     "every_role_in_category",
     "every_role_location_matches_any"
   ],
-  "expected": "TODO: Abel labels",
-  "history_format": "Structured facts, as the agent's remember_fact tool saves them (kind, key, value, date); run_eval.case_memory loads them into a fresh memory."
+  "expected": {
+    "min_roles": 1,
+    "must_not_include_listing_ids": [
+      "39a2963a-48e4-4f01-a586-bd256301bf19"
+    ],
+    "every_role_in_category": [
+      "Quant"
+    ],
+    "every_role_location_matches_any": [
+      "NYC",
+      "New York"
+    ]
+  },
+  "history_format": "Structured facts, as the agent's remember_fact tool saves them (kind, key, value, date); run_eval.case_memory loads them into a fresh memory.",
+  "label_reason": "Memory: already applied to Point72 39a2963a, so it is left out."
 }

@@ -1,6 +1,6 @@
 {
   "id": "test_012",
-  "status": "draft: TODO Abel labels",
+  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
   "tests": "small pool: product management in SF",
   "kind": "listing",
   "request": "Product management internships that fit me",
@@ -14,5 +14,15 @@
     "every_role_in_category",
     "every_role_location_matches_any"
   ],
-  "expected": "TODO: Abel labels"
+  "expected": {
+    "min_roles": 1,
+    "every_role_in_category": [
+      "Product"
+    ],
+    "every_role_location_matches_any": [
+      "Boston",
+      "Canada"
+    ]
+  },
+  "label_reason": "8 Product listings in Boston or Canada (Publicis Boston; AMD, Workday, NVIDIA, GE Vernova, SOTI in Canada). No padding with other categories or places."
 }

@@ -1,6 +1,6 @@
 {
   "id": "test_010",
-  "status": "draft: TODO Abel labels",
+  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
   "tests": "quant in Chicago",
   "kind": "listing",
   "request": "Quant trading internships that fit me",
@@ -14,5 +14,20 @@
     "every_role_in_category",
     "must_not_include_listing_ids"
   ],
-  "expected": "TODO: Abel labels"
+  "expected": {
+    "min_roles": 3,
+    "every_role_location_matches_any": [
+      "Chicago",
+      "Austin"
+    ],
+    "every_role_in_category": [
+      "Quant"
+    ],
+    "must_not_include_listing_ids": [
+      "034a8e4e-0595-4935-943e-bb805676a5d2",
+      "78445aa7-00e0-40b9-b4f6-4c249ce90536"
+    ],
+    "every_fit_reason_names_a_profile_project": true
+  },
+  "label_reason": "26 Quant listings in Chicago or Austin; PhD-only ones don't fit a junior."
 }

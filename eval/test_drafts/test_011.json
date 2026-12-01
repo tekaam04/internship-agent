@@ -1,6 +1,6 @@
 {
   "id": "test_011",
-  "status": "draft: TODO Abel labels",
+  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
   "tests": "hardware category",
   "kind": "listing",
   "request": "Hardware engineering internships that fit me",
@@ -13,5 +13,18 @@
     "every_role_location_matches_any",
     "every_role_in_category"
   ],
-  "expected": "TODO: Abel labels"
+  "expected": {
+    "min_roles": 3,
+    "every_role_location_matches_any": [
+      "Seattle",
+      ", CA",
+      "SF",
+      "LA",
+      "California"
+    ],
+    "every_role_in_category": [
+      "Hardware"
+    ]
+  },
+  "label_reason": "134 Hardware listings in Seattle or California."
 }

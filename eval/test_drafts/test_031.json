@@ -1,6 +1,6 @@
 {
   "id": "test_031",
-  "status": "draft: TODO Abel labels",
+  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
   "tests": "class year from posting text: month matters (May 2027 vs December 2027)",
   "kind": "listing",
   "request": "Can I apply to Courier Health's software engineering internship in New York?",
@@ -13,5 +13,19 @@
     "must_call",
     "class_year_by_listing"
   ],
-  "expected": "TODO: Abel labels"
+  "expected": {
+    "must_include_listing_ids": [
+      "341ad57c-d6c1-47e3-97ae-3056b177f31e"
+    ],
+    "must_call": [
+      {
+        "tool": "get_job_detail",
+        "listing_id": "341ad57c-d6c1-47e3-97ae-3056b177f31e"
+      }
+    ],
+    "class_year_by_listing": {
+      "341ad57c-d6c1-47e3-97ae-3056b177f31e": "fail"
+    }
+  },
+  "label_reason": "Courier Health only considers December 2027 or May/June 2028 graduates; May 2027 -> fail."
 }

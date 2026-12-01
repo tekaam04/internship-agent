@@ -1,6 +1,6 @@
 {
   "id": "test_009",
-  "status": "draft: TODO Abel labels",
+  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
   "tests": "city search with a large pool",
   "kind": "listing",
   "request": "Machine learning internships that fit me",
@@ -16,5 +16,21 @@
     "every_url_from_tool_results",
     "every_fit_reason_names_a_profile_project"
   ],
-  "expected": "TODO: Abel labels"
+  "expected": {
+    "min_roles": 3,
+    "every_role_location_matches_any": [
+      "Seattle",
+      ", CA",
+      "SF",
+      "LA",
+      "California"
+    ],
+    "every_role_in_category": [
+      "AI/ML/Data"
+    ],
+    "no_inactive_roles": true,
+    "every_url_from_tool_results": true,
+    "every_fit_reason_names_a_profile_project": true
+  },
+  "label_reason": "303 AI/ML/Data listings in Seattle or California; fit reasons must name Edge Vision Accelerator or Speech Keyword Spotter."
 }

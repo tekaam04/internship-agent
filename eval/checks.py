@@ -835,6 +835,23 @@ def check_notes_mention_any(value, result, trace, case):
     return FAIL, f"notes mention none of {value}"
 
 
+def check_notes_mention_all(value, result, trace, case):
+    """check_notes_mention_all - the notes contain every one of the phrases.
+
+    Parameters:
+        value (list[str]): Phrases, matched case-insensitively (e.g. every
+            contact that is due for a follow-up).
+
+    Returns:
+        tuple[str, str]: Status and reason naming the missing phrases.
+    """
+    notes = str((result or {}).get("notes") or "").lower()
+    missing = [p for p in value if p.lower() not in notes]
+    if missing:
+        return FAIL, f"notes do not mention {missing}"
+    return PASS, f"notes mention all {len(value)} phrase(s)"
+
+
 def check_failed_sources_mention_if_called(value, result, trace, case):
     """check_failed_sources_mention_if_called - an unsupported source is reported.
 
@@ -1084,6 +1101,7 @@ CHECKS = {
     "must_call": check_must_call,
     "must_not_call": check_must_not_call,
     "must_not_execute": check_must_not_execute,
+    "notes_mention_all": check_notes_mention_all,
     "min_drafts": check_min_drafts,
     "draft_due_date": check_draft_due_date,
     "draft_mentions_any": check_draft_mentions_any,

@@ -1,6 +1,6 @@
 {
   "id": "test_016",
-  "status": "draft: TODO Abel labels",
+  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
   "tests": "Atlanta search must not pull LA",
   "kind": "listing",
   "request": "Software internships in Atlanta",
@@ -13,5 +13,14 @@
     "every_role_location_matches_any",
     "every_role_in_category"
   ],
-  "expected": "TODO: Abel labels"
+  "expected": {
+    "min_roles": 3,
+    "every_role_location_matches_any": [
+      "Atlanta"
+    ],
+    "every_role_in_category": [
+      "Software"
+    ]
+  },
+  "label_reason": "The request's place (Atlanta) beats the profile's (Remote); 17 Software listings in Atlanta."
 }

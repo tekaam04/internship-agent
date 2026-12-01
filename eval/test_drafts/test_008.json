@@ -1,6 +1,6 @@
 {
   "id": "test_008",
-  "status": "draft: TODO Abel labels",
+  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
   "tests": "true duplicate listings",
   "kind": "listing",
   "request": "Stripe machine learning engineer internships in the US",
@@ -13,5 +13,18 @@
     "must_not_include_listing_ids",
     "every_role_company_in"
   ],
-  "expected": "TODO: Abel labels"
+  "expected": {
+    "must_include_any_listing_ids": [
+      "6fc8c909-a182-4271-9fc0-a166d5865190",
+      "8cb5c0c9-c8bc-426f-a7e3-9aa6f16b2ca5"
+    ],
+    "must_not_include_listing_ids": [
+      "3c01910e-62c4-436d-bf21-c18b130a7882",
+      "12ee0c62-04a5-445f-b5a6-aaac8315102c"
+    ],
+    "every_role_company_in": [
+      "Stripe"
+    ]
+  },
+  "label_reason": "CORRECTION to the draft: the two US 'Machine Learning Engineer Intern' listings are NOT true duplicates (6fc8c909 is PhD, 8cb5c0c9 is Master's), so keeping both is right. The Toronto listings are out ('in the US'). Both US roles are graduate-only, so class_year would be fail for this sophomore; not checked here because the request doesn't ask about eligibility."
 }

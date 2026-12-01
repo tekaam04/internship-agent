@@ -231,8 +231,10 @@ def greenhouse_job(url: str, company: str | None = None) -> dict:
     """
     match = _GREENHOUSE_URL.match(url)
     if match:
-        eu, board, job_id = match.groups()
-        api_url = f"https://boards-api{eu or ''}.greenhouse.io/v1/boards/{board}/jobs/{job_id}?content=true"
+        _eu, board, job_id = match.groups()
+        # EU boards (job-boards.eu.greenhouse.io) are served by the same API
+        # host; "boards-api.eu.greenhouse.io" does not exist.
+        api_url = f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs/{job_id}?content=true"
         job = http_get_json(api_url)
     else:
         board, api_url, job = _greenhouse_by_gh_jid(url, company)

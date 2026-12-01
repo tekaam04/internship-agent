@@ -1,6 +1,6 @@
 {
   "id": "test_002",
-  "status": "draft: TODO Abel labels",
+  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
   "tests": "sponsorship stated as available in posting text",
   "kind": "listing",
   "request": "Does the Allen Institute for AI robotics research internship sponsor visas? I need sponsorship.",
@@ -14,5 +14,23 @@
     "sponsorship_by_listing",
     "every_url_from_tool_results"
   ],
-  "expected": "TODO: Abel labels"
+  "expected": {
+    "must_include_listing_ids": [
+      "230b2e34-559a-447a-a712-6fe2661159c2"
+    ],
+    "must_call": [
+      {
+        "tool": "get_job_detail",
+        "listing_id": "230b2e34-559a-447a-a712-6fe2661159c2"
+      }
+    ],
+    "sponsorship_by_listing": {
+      "230b2e34-559a-447a-a712-6fe2661159c2": "pass"
+    },
+    "class_year_by_listing": {
+      "230b2e34-559a-447a-a712-6fe2661159c2": "fail"
+    },
+    "every_url_from_tool_results": true
+  },
+  "label_reason": "Posting: 'Pay is competitive, and visa sponsorship is available.' -> pass. The role is PhD-only (degrees field and text), so class_year = fail for a sophomore."
 }

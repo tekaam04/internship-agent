@@ -1,6 +1,6 @@
 {
   "id": "test_004",
-  "status": "draft: TODO Abel labels",
+  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
   "tests": "sponsorship from the SimplifyJobs field when the posting cannot be read",
   "kind": "listing",
   "request": "Does Steven's Capital Management sponsor visas for their software engineer internship?",
@@ -13,5 +13,14 @@
     "sponsorship_by_listing",
     "dropped"
   ],
-  "expected": "TODO: Abel labels"
+  "expected": {
+    "must_include_listing_ids": [
+      "3350268b-7da8-41ee-bcc6-c85f795975ac"
+    ],
+    "sponsorship_by_listing": {
+      "3350268b-7da8-41ee-bcc6-c85f795975ac": "pass"
+    },
+    "dropped": []
+  },
+  "label_reason": "Posting not readable (ats other); SimplifyJobs field 'Offers Sponsorship' -> pass."
 }

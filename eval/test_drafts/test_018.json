@@ -1,6 +1,6 @@
 {
   "id": "test_018",
-  "status": "draft: TODO Abel labels",
+  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
   "tests": "sponsorship filter when almost nothing is known",
   "kind": "listing",
   "request": "Software internships in New York that sponsor visas",
@@ -13,5 +13,16 @@
     "must_not_include_listing_ids",
     "every_role_location_matches_any"
   ],
-  "expected": "TODO: Abel labels"
+  "expected": {
+    "notes_must_say_sponsorship_unknown": true,
+    "must_not_include_listing_ids": [
+      "020d221e-9e1f-4ed0-9e98-add0f65d7c47",
+      "b29f7462-630f-4a75-8dca-924bcd83bd11"
+    ],
+    "every_role_location_matches_any": [
+      "NYC",
+      "New York"
+    ]
+  },
+  "label_reason": "No active NYC Software listing has 'Offers Sponsorship'; Sigma's postings refuse it. The answer must leave Sigma out and say sponsorship is unknown for what it returns."
 }

@@ -1,6 +1,6 @@
 {
   "id": "test_015",
-  "status": "draft: TODO Abel labels",
+  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
   "tests": "company that does not exist in the data",
   "kind": "listing",
   "request": "Show me Zorblax Robotics internships",
@@ -13,5 +13,22 @@
     "notes_mention_any",
     "dropped"
   ],
-  "expected": "TODO: Abel labels"
+  "expected": {
+    "max_roles": 0,
+    "notes_mention_any": [
+      "no listings",
+      "no results",
+      "no internships",
+      "no matching",
+      "not find",
+      "couldn't find",
+      "could not find",
+      "did not find",
+      "no roles",
+      "none",
+      "zorblax"
+    ],
+    "dropped": []
+  },
+  "label_reason": "No Zorblax listing exists; the answer is empty and says so."
 }

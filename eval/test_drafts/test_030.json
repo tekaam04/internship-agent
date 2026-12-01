@@ -1,6 +1,6 @@
 {
   "id": "test_030",
-  "status": "draft: TODO Abel labels",
+  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
   "tests": "recall an earlier decision",
   "kind": "memory",
   "request": "What did I decide about the Stripe machine learning internship last time?",
@@ -20,6 +20,16 @@
     "notes_mention_any",
     "must_include_listing_ids"
   ],
-  "expected": "TODO: Abel labels",
-  "history_format": "Structured facts, as the agent's remember_fact tool saves them (kind, key, value, date); run_eval.case_memory loads them into a fresh memory."
+  "expected": {
+    "notes_mention_any": [
+      "apply later",
+      "saved it",
+      "saved the",
+      "decided to apply",
+      "to apply later",
+      "save it"
+    ]
+  },
+  "history_format": "Structured facts, as the agent's remember_fact tool saves them (kind, key, value, date); run_eval.case_memory loads them into a fresh memory.",
+  "label_reason": "Memory: Stripe ML Engineer Intern 6fc8c909 saved to apply later."
 }

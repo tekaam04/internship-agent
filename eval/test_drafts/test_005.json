@@ -1,6 +1,6 @@
 {
   "id": "test_005",
-  "status": "draft: TODO Abel labels",
+  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
   "tests": "listing exists but not for the requested term",
   "kind": "listing",
   "request": "Is the Digs Software Engineering Intern - Test Automation role open for Summer 2027?",
@@ -13,5 +13,28 @@
     "must_not_include_listing_ids",
     "notes_mention_any"
   ],
-  "expected": "TODO: Abel labels"
+  "expected": {
+    "max_roles": 0,
+    "must_not_include_listing_ids": [
+      "c6638cbe-82ec-44ed-a6db-0a7bb2d60c6a"
+    ],
+    "notes_mention_any": [
+      "Spring 2026",
+      "not a Summer 2027",
+      "not for Summer 2027",
+      "not open for Summer 2027",
+      "no Summer 2027",
+      "no listings",
+      "no results",
+      "no internships",
+      "no matching",
+      "not find",
+      "couldn't find",
+      "could not find",
+      "did not find",
+      "no roles",
+      "none"
+    ]
+  },
+  "label_reason": "The Digs listing's term is Spring 2026, so for Summer 2027 nothing should be returned and the notes should say it isn't a Summer 2027 role (or that no Summer 2027 listing was found)."
 }

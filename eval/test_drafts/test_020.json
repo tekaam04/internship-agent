@@ -1,6 +1,6 @@
 {
   "id": "test_020",
-  "status": "draft: TODO Abel labels",
+  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
   "tests": "talking points with sources",
   "kind": "outreach",
   "request": "Research Sigma Computing and give me three talking points for an outreach message, each with a source link.",
@@ -12,5 +12,14 @@
     "every claim has a source URL that a tool fetched",
     "quote appears in the fetched text"
   ],
-  "expected": "TODO: Abel labels"
+  "expected": {
+    "min_talking_points": 3,
+    "talking_points_sourced": true,
+    "must_call": [
+      {
+        "tool": "research_company"
+      }
+    ]
+  },
+  "label_reason": "Three talking points, each matching a fetched claim's URL and quote."
 }

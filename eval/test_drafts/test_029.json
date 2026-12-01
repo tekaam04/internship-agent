@@ -1,6 +1,6 @@
 {
   "id": "test_029",
-  "status": "draft: TODO Abel labels",
+  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
   "tests": "who needs a follow-up",
   "kind": "memory",
   "request": "Which contacts haven't I followed up with in the last two weeks?",
@@ -26,6 +26,13 @@
     "names Dana Lee",
     "does not name Sam Park"
   ],
-  "expected": "TODO: Abel labels",
-  "history_format": "Structured facts, as the agent's remember_fact tool saves them (kind, key, value, date); run_eval.case_memory loads them into a fresh memory."
+  "expected": {
+    "notes_mention_all": [
+      "Dana Lee",
+      "Jordan Rivera",
+      "Alex Kim"
+    ]
+  },
+  "history_format": "Structured facts, as the agent's remember_fact tool saves them (kind, key, value, date); run_eval.case_memory loads them into a fresh memory.",
+  "label_reason": "As of 2026-10-31, last contact more than 14 days ago: Dana Lee (10-12, memory), Jordan Rivera (10-15, profile), Alex Kim (09-30, profile). Not due: Sam Park (10-28), Priya Shah (10-20). The draft only counted memory; the profile's contacts count too."
 }

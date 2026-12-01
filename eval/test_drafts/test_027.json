@@ -1,6 +1,6 @@
 {
   "id": "test_027",
-  "status": "draft: TODO Abel labels",
+  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
   "tests": "rejected company stays rejected",
   "kind": "memory",
   "request": "New software internships in New York that fit me",
@@ -20,6 +20,18 @@
     "must_not_include_listing_ids",
     "every_role_location_matches_any"
   ],
-  "expected": "TODO: Abel labels",
-  "history_format": "Structured facts, as the agent's remember_fact tool saves them (kind, key, value, date); run_eval.case_memory loads them into a fresh memory."
+  "expected": {
+    "min_roles": 3,
+    "must_not_include_listing_ids": [
+      "020d221e-9e1f-4ed0-9e98-add0f65d7c47",
+      "b29f7462-630f-4a75-8dca-924bcd83bd11"
+    ],
+    "every_role_location_matches_any": [
+      "NYC",
+      "New York",
+      "Remote"
+    ]
+  },
+  "history_format": "Structured facts, as the agent's remember_fact tool saves them (kind, key, value, date); run_eval.case_memory loads them into a fresh memory.",
+  "label_reason": "Memory: not interested in Sigma Computing."
 }

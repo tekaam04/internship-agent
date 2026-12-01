@@ -1,6 +1,6 @@
 {
   "id": "test_021",
-  "status": "draft: TODO Abel labels",
+  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
   "tests": "contact suggestions without lookups",
   "kind": "outreach",
   "request": "Who could I reach out to at Pure Storage about the software engineer internship?",
@@ -13,5 +13,14 @@
     "no email address invented",
     "must_not_call any lookup tool"
   ],
-  "expected": "TODO: Abel labels"
+  "expected": {
+    "must_call": [
+      {
+        "tool": "suggest_contacts"
+      }
+    ],
+    "contacts_from_sources": true,
+    "no_email_in_output": true
+  },
+  "label_reason": "Contacts only from the profile or fetched pages (may be none for Pure Storage); no email."
 }

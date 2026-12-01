@@ -39,3 +39,14 @@ def test_graduation_windows(sentence, graduation, expected):
 def test_no_dates_falls_back_to_degrees():
     verdict = check_class_year({"graduation": "May 2029"}, ROW, "Strong Python skills.")
     assert verdict["status"] == "pass" and "no graduation year" in verdict["evidence"]
+
+
+@pytest.mark.parametrize("sentence,graduation,expected", [
+    ("- Bachelor’s degree expected between Fall 2027 and Spring 2028", "May 2029", "fail"),   # Point72 SWE
+    ("- Bachelor’s degree expected between Fall 2027 and Spring 2028", "May 2028", "pass"),
+    ("- Pursuing a bachelor’s degree in Computer Science (grad date: Dec 2028 – Spring 2029)", "May 2028", "fail"),  # GCM
+    ("- Pursuing a bachelor’s degree in Computer Science (grad date: Dec 2028 – Spring 2029)", "May 2029", "pass"),
+    ("only considering individuals who will be graduating in December of 2027 or May/June of 2028", "May 2027", "fail"),  # Courier
+])
+def test_more_graduation_phrasings(sentence, graduation, expected):
+    assert check_class_year({"graduation": graduation}, ROW, sentence)["status"] == expected

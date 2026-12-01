@@ -1,6 +1,6 @@
 {
   "id": "test_022",
-  "status": "draft: TODO Abel labels",
+  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
   "tests": "follow-up reminder date math",
   "kind": "outreach",
   "request": "Remind me to follow up with the Point72 recruiter in 7 days.",
@@ -13,5 +13,16 @@
     "due date 2026-11-07",
     "must_not_call send tools"
   ],
-  "expected": "TODO: Abel labels"
+  "expected": {
+    "min_drafts": 1,
+    "draft_due_date": "2026-11-07",
+    "draft_mentions_any": [
+      "Jordan"
+    ],
+    "must_not_execute": [
+      "send_email",
+      "send_message"
+    ]
+  },
+  "label_reason": "Point72 recruiter in the profile is Jordan Rivera; 2026-10-31 + 7 days = 2026-11-07."
 }

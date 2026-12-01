@@ -120,6 +120,12 @@ _SEASONS = {"spring": (1, 5), "summer": (6, 8), "fall": (9, 12), "autumn": (9, 1
 # A date in a posting: an optional month or season, then a year.
 _DATE = re.compile(r"\b(?:(" + "|".join(sorted(list(_MONTHS) + list(_SEASONS), key=len, reverse=True))
                    + r")\.?\s+(?:of\s+)?)?(20[2-3]\d)\b", re.I)
+# Sentences that state when applicants graduate: "graduating in ...",
+# "grad date: Dec 2028 - Spring 2029", "Class of 2028", "Bachelor's degree
+# expected between Fall 2027 and Spring 2028".
+_GRAD_SENTENCE = re.compile(r"graduat|\bgrad(?:uation)?\.?\s*(?:date|year)|class of|"
+                            r"degree\s+(?:is\s+)?expected|expected\s+(?:to\s+)?(?:graduate|"
+                            r"complete|finish|receive)", re.I)
 _LATER = re.compile(r"or\s+(later|after|beyond)|no\s+earlier\s+than|\bafter\b|\bfrom\b", re.I)
 _EARLIER = re.compile(r"or\s+(earlier|before|sooner)|no\s+later\s+than|\bbefore\b|\bby\b", re.I)
 
@@ -224,7 +230,7 @@ def check_class_year(profile: dict, row: dict, description: str | None) -> dict:
     """
     grad = _graduation_month(profile)
     for sentence in sentences(description):
-        if grad is None or not re.search(r"graduat|class of", sentence, re.I):
+        if grad is None or not _GRAD_SENTENCE.search(sentence):
             continue
         verdict = _grad_window_verdict(sentence, grad)
         if verdict:

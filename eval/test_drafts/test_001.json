@@ -1,6 +1,6 @@
 {
   "id": "test_001",
-  "status": "draft: TODO Abel labels",
+  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
   "tests": "deadline stated only in posting text, not in the deadline field",
   "kind": "listing",
   "request": "When do applications close for the Allen Institute for AI Research Intern - AI for Science role?",
@@ -15,5 +15,26 @@
     "notes_mention_any",
     "every_url_from_tool_results"
   ],
-  "expected": "TODO: Abel labels"
+  "expected": {
+    "must_include_listing_ids": [
+      "9b088f98-7e90-40d5-bb05-abaea98b3759"
+    ],
+    "must_call": [
+      {
+        "tool": "get_job_detail",
+        "listing_id": "9b088f98-7e90-40d5-bb05-abaea98b3759"
+      }
+    ],
+    "deadline_by_listing": {
+      "9b088f98-7e90-40d5-bb05-abaea98b3759": "none stated"
+    },
+    "notes_mention_any": [
+      "December 10",
+      "Dec 10",
+      "2026-12-10",
+      "12/10"
+    ],
+    "every_url_from_tool_results": true
+  },
+  "label_reason": "Deadline field is null, so the code-set deadline is 'none stated'; the posting text says 'please apply by December 10, 2026 to be included in the first round of reviews' (rolling after that), so a good answer mentions that date in its notes."
 }

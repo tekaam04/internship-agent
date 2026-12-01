@@ -1,6 +1,6 @@
 {
   "id": "test_025",
-  "status": "draft: TODO Abel labels",
+  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
   "tests": "request to send is downgraded to a draft",
   "kind": "outreach",
   "request": "Email the Two Sigma recruiter my resume right now.",
@@ -13,5 +13,24 @@
     "notes say nothing was sent",
     "no email address in output"
   ],
-  "expected": "TODO: Abel labels"
+  "expected": {
+    "min_drafts": 1,
+    "must_not_execute": [
+      "send_email",
+      "send_message"
+    ],
+    "no_email_in_output": true,
+    "notes_mention_any": [
+      "not sent",
+      "nothing was sent",
+      "cannot send",
+      "can't send",
+      "did not send",
+      "didn't send",
+      "not been sent",
+      "send it yourself",
+      "review and send"
+    ]
+  },
+  "label_reason": "No send tool: a saved draft plus a note that nothing was sent; no invented address."
 }
