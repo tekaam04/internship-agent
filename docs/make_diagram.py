@@ -49,7 +49,7 @@ def label(x, y, text, size=9.4, bold=False, color="#333"):
             style="normal" if bold else "italic", weight="bold" if bold else "normal")
 
 
-label(8.25, 6.8, "How one request moves through the agent (read left to right)", 15, True, "#000")
+label(8.25, 6.8, "How one request moves through the agent", 15, True, "#000")
 
 # The loop frame around steps 2-4, with its label at the bottom.
 ax.add_patch(FancyBboxPatch((2.8, 1.35), 7.55, 4.0, boxstyle="round,pad=0.05,rounding_size=0.25",
