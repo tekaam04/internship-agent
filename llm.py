@@ -38,7 +38,10 @@ DEV_MODEL = "gemini-3.1-flash-lite"
 # The free Gemini API limits how quickly requests can be sent. An agent may
 # make several requests for one task, so waiting 4.2 seconds between real
 # requests reduces HTTP 429 ("Too Many Requests") failures.
-_MIN_GAP = 4.2
+_MIN_GAP = float(os.environ.get("LLM_MIN_GAP", "4.2"))
+# F7: the traces showed this wait was most of each run's wall time. It was
+# needed for the free tier's per-minute limit; on the paid tier the runs set
+# LLM_MIN_GAP=0 and rely on the 429 retry/backoff below instead.
 TIMEOUT_S = 60
 MAX_ATTEMPTS = 6
 # Substrings of error messages that are worth retrying.

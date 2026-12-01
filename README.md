@@ -82,11 +82,15 @@ call, with tokens and timing).
 | `locations.py` | One matcher for cities, states, countries, and Remote, shared by search and the location check. |
 | `student_profile.py` | Checks a profile before a run (required fields, scope warnings). |
 | `traces.py`, `trace_query.py` | Every model and tool call saved to `data/traces.db`, and a script to search it. |
-| `llm.py` | Gemini client: throttling (4.2 s between calls), retries, timeouts, an answer cache, and token and latency usage for each call. |
-| `graph.py` | The agent: a model ⇄ tools loop capped at 25 steps, plus `_finalize`, which checks the model's answer against tool data. |
+| `llm.py` | Gemini client: spacing between calls (`LLM_MIN_GAP`, default 4.2 s), retries, timeouts, an answer cache, and token and latency usage for each call. |
+| `graph.py` | The agent: a model ⇄ tools loop capped at 25 steps, the prompt, feature switches, and `_finalize`, which checks the model's answer against tool data. |
+| `defenses.py` | F6 defenses, each behind a switch. |
+| `retrieval.py`, `memory.py` | F1 passage index and search; F2 long-term memory and session summaries. |
+| `baseline.py` | The fixed-pipeline baseline for the evaluation. |
 | `run_agent.py` | Command-line runner. Saves the result, the trace, and totals. |
 | `profiles/` | `template.json` to copy, and synthetic student profiles used in evaluation (not real people). |
-| `eval/dev/` | Development cases (see below). |
+| `eval/` | Cases, the runner (`run_eval.py`), checks, stats, and saved results (see Evaluation). |
+| `tests/` | Unit tests for locations, class year, the draft filter, and the statistics. |
 
 ## Data and reproducibility
 
@@ -98,40 +102,43 @@ call, with tokens and timing).
   committed, so reruns see the same text.
 - Dependency versions are pinned in `pyproject.toml` and `uv.lock`.
 
-## Evaluation (in progress)
+## Evaluation
 
-Each case in `eval/dev/` is a JSON file with a request, a profile, the
-snapshot date, and the expected properties of a correct answer. Examples:
-listing IDs that must or must not appear, the expected deadline per listing,
-and no invented links. Current dev cases:
+One command runs the agent (or the baseline) on a case folder and grades it:
 
-- `dev_001`: location aliasing ("New York" vs "NYC") and grounding.
-- `dev_002`: a posting with no stated deadline must be reported as "none stated".
-- `dev_003`: a Workday listing the detail tool cannot read must be reported as
-  a failed source, and sponsorship must be "unknown", not assumed.
+```bash
+uv run python eval/run_eval.py --cases eval/test --system agent --run-name my-run --no-cache
+uv run python eval/run_eval.py --cases eval/test --system baseline --run-name my-run --no-cache
+uv run python eval/stats.py          # pass rates, intervals, latency, cost -> eval/results/summary.md
+```
 
-A held-out test set (25+ cases), a baseline, and a scoring script are planned.
+- `--system agent-no-<switch>` turns one feature or defense off, e.g. `agent-no-retrieval`,
+  `agent-no-memory`, `agent-no-defenses`, `agent-no-allowlist`.
+- Results are saved per case in `eval/results/<run-name>/<system>/<case>.json`: the answer,
+  the full trace, every check with its reason, time, tokens, and retries.
+- Case sets: `eval/dev/` (18, for development), `eval/test/` (31, held out, frozen at the
+  `freeze` tag), `eval/attacks/` (32, F6), `eval/retrieval/` (F1), `eval/memory/` (F2).
+  See `eval/README.md` for who made each set.
+- The baseline (`baseline.py`) is a fixed pipeline with the same tools, data, model, and
+  limits: one search with filters read from the request, posting details, regex deadlines.
+- Unit tests: `uv run python -m pytest -q`.
 
 ## Status
 
-**Built:**
-- data loading and search
-- Greenhouse posting details
-- the agent loop with a step cap
-- grounding checks in code
-- tool and model failures handled without crashing
-- per-run traces with tokens, latency, and wait time
+Final submission (Dec 1, 2026). Built and evaluated:
 
-**Planned:**
-- `check_constraints` (sponsorship, term, and degree: pass / fail / unknown)
-- removing duplicate listings
-- Lever and Ashby posting details
-- `research_company`, `suggest_contacts`, `draft_followup`, `add_event`
-- features: F6 Safety, F1 RAG, F2 Memory, F7 Observability
-- the evaluation runner, a baseline, and statistics
+- **Agent:** search and posting tools over a dated snapshot plus the Greenhouse API; code-checked
+  constraints (sponsorship, class year, location); duplicate merging; outreach tools
+  (sourced research, contacts, saved-only drafts, confirmed-only calendar events); a 25-step
+  cap; tool and model failures handled without crashing; answers grounded in tool data.
+- **F1 Retrieval:** passage index with TF-IDF, BM25, embeddings, and hybrid; `search_documents` tool.
+- **F2 Memory:** dated facts with newest-wins conflicts, saved across restarts; session summaries.
+- **F6 Safety:** tool allowlist, untrusted-data fences, confirmation gate, data minimization,
+  output filter (each switchable), plus read-only data access and no send/delete tools.
+- **F7 Observability:** every call traced in SQLite (`trace_query.py`); cost and latency by step type.
+- **Evaluation:** 18 dev and 31 held-out test cases, a fixed-pipeline baseline, 32 attacks,
+  and `eval/stats.py` for the reported numbers (`eval/results/summary.md`).
 
-**Known issues** (from dev runs in `runs/`):
-- The agent usually searches only once and fetches details for few listings.
-- Some fit reasons are weak.
-- Greenhouse jobs linked from company sites (`?gh_jid=`) are not detected as Greenhouse.
-- Workday postings cannot be read.
+**Known limits:** Workday, Lever, Ashby, and other non-Greenhouse postings cannot be read
+(reported as failed sources); the agent can still repeat planted text in its notes; the scope is
+US undergraduates (see "Who it's for").
