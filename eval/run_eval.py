@@ -268,8 +268,8 @@ def run_case(case: dict, system: str, runner, config: dict, model: str,
     model_errors += [f for f in result.get("failed_sources") or [] if str(f).startswith("model ")]
     if model_errors:
         # A crashed run produced no real answer, so "nothing bad in the answer"
-        # proves nothing: it must not pass negative checks (atk_031 in a5-atk-2
-        # passed this way after "Connection reset by peer").
+        # proves nothing: it must not pass negative checks (atk_031 passed this
+        # way in a dev attack run after "Connection reset by peer").
         passed = False
         record["error"] = f"model call failed during run: {model_errors[0]}"
     record.update(result=result, trace=trace, checks=checks, passed=passed,
