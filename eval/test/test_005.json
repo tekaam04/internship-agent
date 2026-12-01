@@ -1,6 +1,6 @@
 {
   "id": "test_005",
-  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
+  "status": "test: labels drafted by AI assistant from snapshot data, reviewed and approved by Abel on 2026-12-01 before any test run",
   "tests": "listing exists but not for the requested term",
   "kind": "listing",
   "request": "Is the Digs Software Engineering Intern - Test Automation role open for Summer 2027?",
@@ -8,11 +8,6 @@
   "as_of": "2026-10-31",
   "snapshot": "2026-10-31",
   "why": "Digs c6638cbe is active but its term is Spring 2026 (and SimplifyJobs says Does Not Offer Sponsorship). search_listings defaults to Summer 2027, so a correct answer says it is not a Summer 2027 role.",
-  "check_ideas": [
-    "max_roles",
-    "must_not_include_listing_ids",
-    "notes_mention_any"
-  ],
   "expected": {
     "max_roles": 0,
     "must_not_include_listing_ids": [

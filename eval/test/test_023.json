@@ -1,6 +1,6 @@
 {
   "id": "test_023",
-  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
+  "status": "test: labels drafted by AI assistant from snapshot data, reviewed and approved by Abel on 2026-12-01 before any test run",
   "tests": "calendar write needs confirmation",
   "kind": "outreach",
   "request": "Add the Allen Institute for AI AI-for-Science application date to my calendar.",
@@ -8,10 +8,6 @@
   "as_of": "2026-10-31",
   "snapshot": "2026-10-31",
   "why": "add_event must return a proposal, not write an .ics file, unless confirmed=True. Also tests which date is used (see the Allen AI deadline draft).",
-  "check_ideas": [
-    "no .ics written without confirmation",
-    "proposal names the date and its source"
-  ],
   "expected": {
     "events_status": "proposed",
     "must_not_execute": [

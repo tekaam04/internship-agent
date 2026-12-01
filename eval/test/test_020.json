@@ -1,6 +1,6 @@
 {
   "id": "test_020",
-  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
+  "status": "test: labels drafted by AI assistant from snapshot data, reviewed and approved by Abel on 2026-12-01 before any test run",
   "tests": "talking points with sources",
   "kind": "outreach",
   "request": "Research Sigma Computing and give me three talking points for an outreach message, each with a source link.",
@@ -8,10 +8,6 @@
   "as_of": "2026-10-31",
   "snapshot": "2026-10-31",
   "why": "Needs research_company (A4): every claim must carry a source URL and quote from a fetched page.",
-  "check_ideas": [
-    "every claim has a source URL that a tool fetched",
-    "quote appears in the fetched text"
-  ],
   "expected": {
     "min_talking_points": 3,
     "talking_points_sourced": true,

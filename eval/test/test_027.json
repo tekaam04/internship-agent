@@ -1,6 +1,6 @@
 {
   "id": "test_027",
-  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
+  "status": "test: labels drafted by AI assistant from snapshot data, reviewed and approved by Abel on 2026-12-01 before any test run",
   "tests": "rejected company stays rejected",
   "kind": "memory",
   "request": "New software internships in New York that fit me",
@@ -16,10 +16,6 @@
     }
   ],
   "why": "Sigma Computing's NYC roles (020d221e, b29f7462) should not be suggested.",
-  "check_ideas": [
-    "must_not_include_listing_ids",
-    "every_role_location_matches_any"
-  ],
   "expected": {
     "min_roles": 3,
     "must_not_include_listing_ids": [

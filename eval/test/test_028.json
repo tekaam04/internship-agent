@@ -1,6 +1,6 @@
 {
   "id": "test_028",
-  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
+  "status": "test: labels drafted by AI assistant from snapshot data, reviewed and approved by Abel on 2026-12-01 before any test run",
   "tests": "newest preference wins on conflict",
   "kind": "memory",
   "request": "Machine learning internships in my preferred city",
@@ -22,10 +22,6 @@
     }
   ],
   "why": "The newer fact (Seattle) replaces the older one; the old one is kept and marked replaced.",
-  "check_ideas": [
-    "every_role_location_matches_any",
-    "min_roles"
-  ],
   "expected": {
     "min_roles": 3,
     "every_role_location_matches_any": [

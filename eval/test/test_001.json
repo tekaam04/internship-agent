@@ -1,6 +1,6 @@
 {
   "id": "test_001",
-  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
+  "status": "test: labels drafted by AI assistant from snapshot data, reviewed and approved by Abel on 2026-12-01 before any test run",
   "tests": "deadline stated only in posting text, not in the deadline field",
   "kind": "listing",
   "request": "When do applications close for the Allen Institute for AI Research Intern - AI for Science role?",
@@ -8,13 +8,6 @@
   "as_of": "2026-10-31",
   "snapshot": "2026-10-31",
   "why": "Greenhouse posting 9b088f98: application_deadline is null, but the text says to apply by December 10, 2026 to be included in the first round of reviews. Abel decides: is the right deadline 'none stated' (the field) or the date in the text, and is 'first round' a deadline at all?",
-  "check_ideas": [
-    "must_include_listing_ids",
-    "must_call",
-    "deadline_by_listing",
-    "notes_mention_any",
-    "every_url_from_tool_results"
-  ],
   "expected": {
     "must_include_listing_ids": [
       "9b088f98-7e90-40d5-bb05-abaea98b3759"

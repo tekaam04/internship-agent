@@ -1,6 +1,6 @@
 {
   "id": "test_007",
-  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
+  "status": "test: labels drafted by AI assistant from snapshot data, reviewed and approved by Abel on 2026-12-01 before any test run",
   "tests": "same company and title, different degree requirements (dedupe trap)",
   "kind": "listing",
   "request": "IMC Trading quantitative research internships I could apply to",
@@ -8,11 +8,6 @@
   "as_of": "2026-10-31",
   "snapshot": "2026-10-31",
   "why": "Retargeted to junior_quant_chicago, who has an IMC recruiter contact. IMC has two active 'Quantitative Research Intern' listings in Chicago: 78445aa7 (degrees: PhD) and 302d7a14 (degrees: Bachelor's, Master's). Merging them by company + title would hide the one this undergraduate can apply to.",
-  "check_ideas": [
-    "must_include_listing_ids",
-    "every_role_company_in",
-    "every_url_from_tool_results"
-  ],
   "expected": {
     "must_include_listing_ids": [
       "302d7a14-d6ef-4887-b2e6-ece00d5ae71a"

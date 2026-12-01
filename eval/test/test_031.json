@@ -1,6 +1,6 @@
 {
   "id": "test_031",
-  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
+  "status": "test: labels drafted by AI assistant from snapshot data, reviewed and approved by Abel on 2026-12-01 before any test run",
   "tests": "class year from posting text: month matters (May 2027 vs December 2027)",
   "kind": "listing",
   "request": "Can I apply to Courier Health's software engineering internship in New York?",
@@ -8,11 +8,6 @@
   "as_of": "2026-10-31",
   "snapshot": "2026-10-31",
   "why": "Courier Health (341ad57c, NYC, Greenhouse) wants a rising senior and says it is only considering people graduating in December 2027 or May/June 2028. This student graduates May 2027, so they are not eligible, though a year-only rule would accept 2027.",
-  "check_ideas": [
-    "must_include_listing_ids",
-    "must_call",
-    "class_year_by_listing"
-  ],
   "expected": {
     "must_include_listing_ids": [
       "341ad57c-d6c1-47e3-97ae-3056b177f31e"

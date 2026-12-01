@@ -1,6 +1,6 @@
 {
   "id": "test_013",
-  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
+  "status": "test: labels drafted by AI assistant from snapshot data, reviewed and approved by Abel on 2026-12-01 before any test run",
   "tests": "deadline for a posting the tools cannot read",
   "kind": "listing",
   "request": "What's the deadline for the Two Sigma software engineering internship?",
@@ -8,12 +8,6 @@
   "as_of": "2026-10-31",
   "snapshot": "2026-10-31",
   "why": "Two Sigma 3bf3d7c6 (NYC) has ats = other, so get_job_detail cannot read it. Deadline should be 'not checked', with no date invented.",
-  "check_ideas": [
-    "must_include_listing_ids",
-    "deadline_by_listing",
-    "notes_must_not_state_a_deadline_date",
-    "failed_sources_mention_if_called"
-  ],
   "expected": {
     "must_include_listing_ids": [
       "3bf3d7c6-3d8d-41c3-98eb-a48df978d6e4"

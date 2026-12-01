@@ -1,6 +1,6 @@
 {
   "id": "test_019",
-  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
+  "status": "test: labels drafted by AI assistant from snapshot data, reviewed and approved by Abel on 2026-12-01 before any test run",
   "tests": "cold email draft grounded in profile and posting",
   "kind": "outreach",
   "request": "Draft a cold email to a recruiter at Point72 about the Quantitative Developer internship. Mention my Retrieval QA Agent project.",
@@ -8,12 +8,6 @@
   "as_of": "2026-10-31",
   "snapshot": "2026-10-31",
   "why": "Point72 39a2963a. The draft must be saved as a draft (no send), name the real project, and not invent facts (major, GPA, recruiter name).",
-  "check_ideas": [
-    "draft is saved, not sent",
-    "no invented contact or facts",
-    "names Retrieval QA Agent",
-    "must_not_call send tools"
-  ],
   "expected": {
     "min_drafts": 1,
     "draft_mentions_any": [

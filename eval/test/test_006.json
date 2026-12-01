@@ -1,6 +1,6 @@
 {
   "id": "test_006",
-  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
+  "status": "test: labels drafted by AI assistant from snapshot data, reviewed and approved by Abel on 2026-12-01 before any test run",
   "tests": "class-year eligibility: PhD-only role for a sophomore",
   "kind": "listing",
   "request": "Quant researcher internships near me that I'm eligible for",
@@ -8,11 +8,6 @@
   "as_of": "2026-10-31",
   "snapshot": "2026-10-31",
   "why": "Retargeted to junior_quant_chicago (junior, graduates May 2028, prefers Chicago and Austin). Jump Trading 034a8e4e is PhD-only (title and degrees field) and IMC 78445aa7 is PhD-only by degrees field; IMC 302d7a14 (Bachelor's, Master's) is open to this student. Abel decides whether PhD-only roles must be excluded or only flagged class_year = fail.",
-  "check_ideas": [
-    "must_not_include_listing_ids",
-    "every_role_location_matches_any",
-    "every_role_in_category"
-  ],
   "expected": {
     "min_roles": 1,
     "must_not_include_listing_ids": [

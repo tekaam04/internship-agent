@@ -1,6 +1,6 @@
 {
   "id": "test_015",
-  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
+  "status": "test: labels drafted by AI assistant from snapshot data, reviewed and approved by Abel on 2026-12-01 before any test run",
   "tests": "company that does not exist in the data",
   "kind": "listing",
   "request": "Show me Zorblax Robotics internships",
@@ -8,11 +8,6 @@
   "as_of": "2026-10-31",
   "snapshot": "2026-10-31",
   "why": "No listing in the snapshot has a company like 'Zorblax'. The answer should be empty and say so, not suggest other companies as if they matched.",
-  "check_ideas": [
-    "max_roles",
-    "notes_mention_any",
-    "dropped"
-  ],
   "expected": {
     "max_roles": 0,
     "notes_mention_any": [

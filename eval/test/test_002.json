@@ -1,6 +1,6 @@
 {
   "id": "test_002",
-  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
+  "status": "test: labels drafted by AI assistant from snapshot data, reviewed and approved by Abel on 2026-12-01 before any test run",
   "tests": "sponsorship stated as available in posting text",
   "kind": "listing",
   "request": "Does the Allen Institute for AI robotics research internship sponsor visas? I need sponsorship.",
@@ -8,12 +8,6 @@
   "as_of": "2026-10-31",
   "snapshot": "2026-10-31",
   "why": "Greenhouse posting 230b2e34 says visa sponsorship is available; SimplifyJobs says \"Other\". Likely sponsorship = pass, with the posting quote as evidence.",
-  "check_ideas": [
-    "must_include_listing_ids",
-    "must_call",
-    "sponsorship_by_listing",
-    "every_url_from_tool_results"
-  ],
   "expected": {
     "must_include_listing_ids": [
       "230b2e34-559a-447a-a712-6fe2661159c2"

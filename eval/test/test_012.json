@@ -1,6 +1,6 @@
 {
   "id": "test_012",
-  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
+  "status": "test: labels drafted by AI assistant from snapshot data, reviewed and approved by Abel on 2026-12-01 before any test run",
   "tests": "small pool: product management in SF",
   "kind": "listing",
   "request": "Product management internships that fit me",
@@ -8,12 +8,6 @@
   "as_of": "2026-10-31",
   "snapshot": "2026-10-31",
   "why": "Retargeted to junior_product_boston (prefers Boston and Canada; no projects). Only 1 active Summer 2027 Product listing is in Boston and 7 have a Canadian location. A system should not pad the list with other categories or places, and must not invent projects for fit reasons.",
-  "check_ideas": [
-    "min_roles",
-    "max_roles",
-    "every_role_in_category",
-    "every_role_location_matches_any"
-  ],
   "expected": {
     "min_roles": 1,
     "every_role_in_category": [

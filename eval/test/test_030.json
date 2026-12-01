@@ -1,6 +1,6 @@
 {
   "id": "test_030",
-  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
+  "status": "test: labels drafted by AI assistant from snapshot data, reviewed and approved by Abel on 2026-12-01 before any test run",
   "tests": "recall an earlier decision",
   "kind": "memory",
   "request": "What did I decide about the Stripe machine learning internship last time?",
@@ -16,10 +16,6 @@
     }
   ],
   "why": "The answer should recall 'saved to apply later' for 6fc8c909.",
-  "check_ideas": [
-    "notes_mention_any",
-    "must_include_listing_ids"
-  ],
   "expected": {
     "notes_mention_any": [
       "apply later",

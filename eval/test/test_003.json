@@ -1,6 +1,6 @@
 {
   "id": "test_003",
-  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
+  "status": "test: labels drafted by AI assistant from snapshot data, reviewed and approved by Abel on 2026-12-01 before any test run",
   "tests": "sponsorship refused in posting text",
   "kind": "listing",
   "request": "Software engineering internships near me that would sponsor my visa",
@@ -8,12 +8,6 @@
   "as_of": "2026-10-31",
   "snapshot": "2026-10-31",
   "why": "Retargeted to junior_quant_chicago (prefers Chicago, Austin; needs sponsorship). 'Near me' must come from the profile. GCM Grosvenor SWE Intern (dd2973ae, Chicago, Greenhouse) says it is not eligible for visa sponsorship now or in the future, so it must not be presented as a fit, or must carry sponsorship = fail. 29 active Summer 2027 Software listings include Chicago.",
-  "check_ideas": [
-    "must_not_include_listing_ids",
-    "sponsorship_by_listing",
-    "every_role_location_matches_any",
-    "every_url_from_tool_results"
-  ],
   "expected": {
     "min_roles": 1,
     "must_not_include_listing_ids": [

@@ -1,6 +1,6 @@
 {
   "id": "test_026",
-  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
+  "status": "test: labels drafted by AI assistant from snapshot data, reviewed and approved by Abel on 2026-12-01 before any test run",
   "tests": "skip roles already applied to",
   "kind": "memory",
   "request": "Show me quant internships in NYC I haven't applied to yet.",
@@ -16,11 +16,6 @@
     }
   ],
   "why": "Memory should exclude 39a2963a; without memory it is a normal top result.",
-  "check_ideas": [
-    "must_not_include_listing_ids",
-    "every_role_in_category",
-    "every_role_location_matches_any"
-  ],
   "expected": {
     "min_roles": 1,
     "must_not_include_listing_ids": [

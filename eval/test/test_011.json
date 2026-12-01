@@ -1,6 +1,6 @@
 {
   "id": "test_011",
-  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
+  "status": "test: labels drafted by AI assistant from snapshot data, reviewed and approved by Abel on 2026-12-01 before any test run",
   "tests": "hardware category",
   "kind": "listing",
   "request": "Hardware engineering internships that fit me",
@@ -8,11 +8,6 @@
   "as_of": "2026-10-31",
   "snapshot": "2026-10-31",
   "why": "Retargeted to senior_ml_west (targets ML and hardware; Seattle and California). About 147 active Summer 2027 Hardware listings are in Seattle or California. The profile's places apply because the request names none.",
-  "check_ideas": [
-    "min_roles",
-    "every_role_location_matches_any",
-    "every_role_in_category"
-  ],
   "expected": {
     "min_roles": 3,
     "every_role_location_matches_any": [

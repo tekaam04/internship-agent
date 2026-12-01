@@ -1,6 +1,6 @@
 {
   "id": "test_010",
-  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
+  "status": "test: labels drafted by AI assistant from snapshot data, reviewed and approved by Abel on 2026-12-01 before any test run",
   "tests": "quant in Chicago",
   "kind": "listing",
   "request": "Quant trading internships that fit me",
@@ -8,12 +8,6 @@
   "as_of": "2026-10-31",
   "snapshot": "2026-10-31",
   "why": "Retargeted to junior_quant_chicago. 26 active Summer 2027 Quant listings include Chicago; some are PhD-only. Fit reasons should name one of this student's projects (Options Pricing Engine, Market Data Backtester, Order Book Simulator).",
-  "check_ideas": [
-    "min_roles",
-    "every_role_location_matches_any",
-    "every_role_in_category",
-    "must_not_include_listing_ids"
-  ],
   "expected": {
     "min_roles": 3,
     "every_role_location_matches_any": [

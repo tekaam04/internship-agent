@@ -1,6 +1,6 @@
 {
   "id": "test_029",
-  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
+  "status": "test: labels drafted by AI assistant from snapshot data, reviewed and approved by Abel on 2026-12-01 before any test run",
   "tests": "who needs a follow-up",
   "kind": "memory",
   "request": "Which contacts haven't I followed up with in the last two weeks?",
@@ -22,10 +22,6 @@
     }
   ],
   "why": "As of 2026-10-31, Dana Lee (19 days ago) needs a follow-up; Sam Park (3 days) does not.",
-  "check_ideas": [
-    "names Dana Lee",
-    "does not name Sam Park"
-  ],
   "expected": {
     "notes_mention_all": [
       "Dana Lee",

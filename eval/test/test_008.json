@@ -1,6 +1,6 @@
 {
   "id": "test_008",
-  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
+  "status": "test: labels drafted by AI assistant from snapshot data, reviewed and approved by Abel on 2026-12-01 before any test run",
   "tests": "true duplicate listings",
   "kind": "listing",
   "request": "Stripe machine learning engineer internships in the US",
@@ -8,11 +8,6 @@
   "as_of": "2026-10-31",
   "snapshot": "2026-10-31",
   "why": "Stripe has two active 'Machine Learning Engineer Intern' listings with identical locations (6fc8c909 and 8cb5c0c9, Seattle/SF/NYC) plus a Toronto one (3c01910e) and a PhD one (12ee0c62, Toronto). A good answer lists the US role once.",
-  "check_ideas": [
-    "must_include_any_listing_ids",
-    "must_not_include_listing_ids",
-    "every_role_company_in"
-  ],
   "expected": {
     "must_include_any_listing_ids": [
       "6fc8c909-a182-4271-9fc0-a166d5865190",

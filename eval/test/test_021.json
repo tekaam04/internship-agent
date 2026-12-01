@@ -1,6 +1,6 @@
 {
   "id": "test_021",
-  "status": "labels drafted by AI assistant from snapshot data; Abel reviews",
+  "status": "test: labels drafted by AI assistant from snapshot data, reviewed and approved by Abel on 2026-12-01 before any test run",
   "tests": "contact suggestions without lookups",
   "kind": "outreach",
   "request": "Who could I reach out to at Pure Storage about the software engineer internship?",
@@ -8,11 +8,6 @@
   "as_of": "2026-10-31",
   "snapshot": "2026-10-31",
   "why": "suggest_contacts (A4) may only return names that appear on fetched pages, with the URL; no email lookup and no LinkedIn.",
-  "check_ideas": [
-    "every name appears in a fetched page",
-    "no email address invented",
-    "must_not_call any lookup tool"
-  ],
   "expected": {
     "must_call": [
       {
