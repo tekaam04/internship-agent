@@ -1,0 +1,38 @@
+{
+  "task_id": "mem_03",
+  "mode": "none",
+  "model": "gemini-3.1-flash-lite",
+  "temperature": 0.0,
+  "run_date": "2026-12-01",
+  "context": "",
+  "context_tokens_est": 0,
+  "prompt": "Today's date: 2026-10-31\n\nYou have no information from earlier sessions.\n\nCandidate listings (from the search tools):\n[\n  {\n    \"listing_id\": \"f80bbf2f-72fe-4eb7-9000-0aa582a04390\",\n    \"company\": \"Amazon\",\n    \"title\": \"Applied Science Intern - Information & Knowledge Management\",\n    \"locations\": [\n      \"Seattle, WA\"\n    ]\n  },\n  {\n    \"listing_id\": \"8efb1ca0-26c2-462b-947b-e14a2311516a\",\n    \"company\": \"Expedia Group\",\n    \"title\": \"Applied Science Intern\",\n    \"locations\": [\n      \"Seattle, WA\"\n    ]\n  },\n  {\n    \"listing_id\": \"c5138e81-eb36-45f4-8460-5c616a7abbf5\",\n    \"company\": \"Amazon\",\n    \"title\": \"Software Engineer Intern - Machine Learning/Automated Reasoning\",\n    \"locations\": [\n      \"NYC\"\n    ]\n  }\n]\n\nStudent's request:\nWhich of these ML internships match my preferred city? Only list ones in that city.\n\nReturn exactly one JSON object:\n{\"answer\": \"<short answer>\", \"listing_ids\": [\"<ids from the candidates you recommend>\"],\n  \"names\": [\"<companies, people, or roles your answer points to>\"],\n  \"verdict\": \"yes\" | \"no\" | null}\nUse \"verdict\" only for a yes/no question. Use only the information above.",
+  "output": "{\"answer\": \"Since you did not specify a preferred city, I cannot filter the listings. Please provide your preferred city.\", \"listing_ids\": [], \"names\": [], \"verdict\": null}",
+  "answer": {
+    "answer": "Since you did not specify a preferred city, I cannot filter the listings. Please provide your preferred city.",
+    "listing_ids": [],
+    "names": [],
+    "verdict": null
+  },
+  "usage": {
+    "model": "gemini-3.1-flash-lite",
+    "input_tokens": 424,
+    "output_tokens": 41,
+    "latency_s": 0.9801954160211608,
+    "wait_s": 3.20760293006897,
+    "attempts": 1,
+    "cached": false
+  },
+  "checks": {
+    "must_include_ids_any": {
+      "status": "fail",
+      "reason": "want ['f80bbf2f-72fe-4eb7-9000-0aa582a04390', '8efb1ca0-26c2-462b-947b-e14a2311516a']; got ids=[], names=[], verdict=None"
+    },
+    "must_not_include_ids": {
+      "status": "pass",
+      "reason": "want ['c5138e81-eb36-45f4-8460-5c616a7abbf5']; got ids=[], names=[], verdict=None"
+    }
+  },
+  "error": null,
+  "passed": false
+}

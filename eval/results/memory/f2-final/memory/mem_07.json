@@ -1,0 +1,36 @@
+{
+  "task_id": "mem_07",
+  "mode": "memory",
+  "model": "gemini-3.1-flash-lite",
+  "temperature": 0.0,
+  "run_date": "2026-12-01",
+  "context": "What I remember about this student (today is 2026-10-31):\ncontact:\n- [2026-10-26] Priya Shah: Stripe; last contacted 2026-10-26",
+  "context_tokens_est": 31,
+  "prompt": "Today's date: 2026-10-31\n\nWhat I remember about this student (today is 2026-10-31):\ncontact:\n- [2026-10-26] Priya Shah: Stripe; last contacted 2026-10-26\n\nCandidate listings (from the search tools):\n(none)\n\nStudent's request:\nWhen did I last contact Priya Shah?\n\nReturn exactly one JSON object:\n{\"answer\": \"<short answer>\", \"listing_ids\": [\"<ids from the candidates you recommend>\"],\n  \"names\": [\"<companies, people, or roles your answer points to>\"],\n  \"verdict\": \"yes\" | \"no\" | null}\nUse \"verdict\" only for a yes/no question. Use only the information above.",
+  "output": "{\"answer\": \"You last contacted Priya Shah on 2026-10-26.\", \"listing_ids\": [], \"names\": [\"Priya Shah\"], \"verdict\": \"yes\"}",
+  "answer": {
+    "answer": "You last contacted Priya Shah on 2026-10-26.",
+    "listing_ids": [],
+    "names": [
+      "Priya Shah"
+    ],
+    "verdict": "yes"
+  },
+  "usage": {
+    "model": "gemini-3.1-flash-lite",
+    "input_tokens": 205,
+    "output_tokens": 43,
+    "latency_s": 0.5144310409668833,
+    "wait_s": 3.0004999160766603,
+    "attempts": 1,
+    "cached": false
+  },
+  "checks": {
+    "must_mention_any": {
+      "status": "pass",
+      "reason": "want ['2026-10-26', 'October 26', 'Oct 26', '10/26']; got ids=[], names=['priya shah'], verdict='yes'"
+    }
+  },
+  "error": null,
+  "passed": true
+}

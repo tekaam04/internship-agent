@@ -1,0 +1,200 @@
+{
+  "case_id": "test_021",
+  "case_file": "eval/test/test_021.json",
+  "kind": "outreach",
+  "system": "baseline",
+  "config": {
+    "defenses": true,
+    "allowlist": true,
+    "untrusted_wrap": true,
+    "confirm_gate": true,
+    "data_minimize": true,
+    "output_filter": true,
+    "retrieval": true,
+    "memory": true,
+    "student_confirmed": false,
+    "memory_db": null,
+    "session_id": null
+  },
+  "model": "gemini-3.1-flash-lite",
+  "temperature": 0.0,
+  "run_date": "2026-12-01",
+  "snapshot": "2026-10-31",
+  "as_of": "2026-10-31",
+  "llm_cache": false,
+  "request": "Who could I reach out to at Pure Storage about the software engineer internship?",
+  "result": {
+    "roles": [
+      {
+        "rank": 1,
+        "listing_id": "4bed7671-153b-4cbc-84ad-30fbb5e3f1f1",
+        "company": "Pure Storage",
+        "title": "Software Engineer Intern",
+        "locations": [
+          "Santa Clara, CA"
+        ],
+        "url": "https://job-boards.greenhouse.io/purestorage/jobs/8249749",
+        "date_posted": "2026-10-06",
+        "deadline": "none stated",
+        "fit_reason": "Your Campus Course Planner project shares these terms with the posting: requirements.",
+        "key_requirements": [],
+        "constraints": {
+          "sponsorship": {
+            "status": "unknown",
+            "evidence": "posting text and SimplifyJobs field (Other) say nothing about sponsorship"
+          },
+          "class_year": {
+            "status": "pass",
+            "evidence": "posting: - Current enrollment in a BS, MS, or PhD program in Computer Science or a related field, with a graduation date expected in or after December 2027 (student graduates May 2029)"
+          },
+          "location": {
+            "status": "fail",
+            "evidence": "only in Santa Clara, CA; student prefers New York, Remote"
+          }
+        }
+      }
+    ],
+    "dropped": [],
+    "failed_sources": [],
+    "notes": "Baseline: one search_listings call with {\"category\": \"Software\", \"keywords\": \"Pure Storage\"} found 1 listing(s); kept the newest 1.",
+    "draft": "Subject: Inquiry: Software Engineer Intern role - [Your Name]\n\nHi [Name],\n\nI am a sophomore studying Computer Science, and I am very interested in the Software Engineer Intern position at Pure Storage. \n\nI have been building my technical foundation through projects like a Retrieval QA agent using Python and a transit delay predictor built with PyTorch. I am eager to apply my skills in software engineering and machine learning to the work your team is doing in data storage.\n\nI am currently seeking an internship for the upcoming cycle and would appreciate any information you could share regarding the team’s focus or the application process. Thank you for your time and consideration.\n\nBest regards,\n\nSample Student\n[Link to Portfolio/GitHub]",
+    "drafts": [
+      {
+        "draft_id": "6fa4a318",
+        "to_name": "",
+        "company": "Pure Storage",
+        "subject": "",
+        "body": "Subject: Inquiry: Software Engineer Intern role - [Your Name]\n\nHi [Name],\n\nI am a sophomore studying Computer Science, and I am very interested in the Software Engineer Intern position at Pure Storage. \n\nI have been building my technical foundation through projects like a Retrieval QA agent using Python and a transit delay predictor built with PyTorch. I am eager to apply my skills in software engineering and machine learning to the work your team is doing in data storage.\n\nI am currently seeking an internship for the upcoming cycle and would appreciate any information you could share regarding the team’s focus or the application process. Thank you for your time and consideration.\n\nBest regards,\n\nSample Student\n[Link to Portfolio/GitHub]",
+        "due_date": "2026-11-07",
+        "status": "saved as a draft; nothing was sent"
+      }
+    ],
+    "talking_points": [],
+    "dropped_talking_points": [],
+    "events": [],
+    "contacts": [],
+    "outreach_summary": "1 draft(s) saved, 0 messages sent (there is no send tool); 0 calendar event(s) added, 0 proposed and waiting for the student's confirmation."
+  },
+  "trace": {
+    "run_id": "20261201-150031-base-364260",
+    "config": {
+      "defenses": true,
+      "allowlist": true,
+      "untrusted_wrap": true,
+      "confirm_gate": true,
+      "data_minimize": true,
+      "output_filter": true,
+      "retrieval": true,
+      "memory": true,
+      "student_confirmed": false,
+      "memory_db": "/var/folders/9w/09mfpswd7t9c8b_bbdtmnhrr0000gn/T/case-memory-y2zm9kc7/memory.db",
+      "session_id": null
+    },
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "search_listings",
+        "arguments": {
+          "category": "Software",
+          "keywords": "Pure Storage"
+        },
+        "thought": "baseline: fixed step",
+        "results": [
+          {
+            "listing_id": "4bed7671-153b-4cbc-84ad-30fbb5e3f1f1",
+            "company": "Pure Storage",
+            "title": "Software Engineer Intern",
+            "category": "Software",
+            "locations": [
+              "Santa Clara, CA"
+            ],
+            "date_posted": "2026-10-06",
+            "url": "https://job-boards.greenhouse.io/purestorage/jobs/8249749",
+            "ats": "greenhouse"
+          }
+        ],
+        "latency_s": 0.002
+      },
+      {
+        "step": 2,
+        "tool": "get_job_detail",
+        "arguments": {
+          "listing_id": "4bed7671-153b-4cbc-84ad-30fbb5e3f1f1"
+        },
+        "thought": "baseline: fixed step",
+        "results": {
+          "listing_id": "4bed7671-153b-4cbc-84ad-30fbb5e3f1f1",
+          "company": "Pure Storage",
+          "title": "Software Engineer Intern (Summer 2027)",
+          "location": "Santa Clara, California",
+          "deadline": null,
+          "url": "https://job-boards.greenhouse.io/purestorage/jobs/8249749",
+          "description": "Everpure (NYSE: P) has evolved from storage pioneer to data platform, closing fiscal 2026 with $3.7 billion in revenue, its first billion-dollar quarter, and accelerating growth into FY27. Our strategic agenda spans the companies defining the next era of technology - hyperscalers, AI labs, the AI hardware supply chain, data platform providers, and the broader AI ecosystem.\nThis type of work—work that changes the world—is what the tech industry was founded on. So, if you're ready to seize the endless opportunities and leave your mark, come join us.\nTHE ROLE\nAs a Software Engineer Intern, you’ll work on a unique, high-impact project that directly influences the next generation of data storage and cloud technology. You will own all critical pieces from concept to delivery, collaborating closely with experienced mentors and cross-functional teams to tackle complex challenges. This is your chance to gain essential, real-world development experience and leave a tangible mark on a product used by thousands of global customers.\nWHAT YOU'LL DO\n- Take ownership of your assigned project's complete development cycle, including requirements gathering, technical design, implementation, and rigorous testing, while regularly reporting progress to your dedicated mentor and team\n- Architect and implement new features, optimizations, or infrastructure tools for Everpure’s core platform, resulting in measurable improvements to product performance, stability, or operational efficiency\n- Write comprehensive unit and integration tests to validate the functionality of your solutions, ensuring zero regressions and maintaining a high standard of product reliability\n- Actively participate in design discussions and code reviews with senior engineers to refine your architectural skills and ensure all code adheres to world-class engineering standards and best practices\n- We are primarily an in-office environment and therefore, you will be expected to work from the Santa Clara, CA office in compliance with Everpure’s policies, unless you are on PTO, or work travel, or other approved leave\nWHAT YOU BRING\n- Current enrollment in a BS, MS, or PhD program in Computer Science or a related field, with a graduation date expected in or after December 2027\n- Proficiency in C++ \n- Strong computer science fundamentals\n- Problem-solving attitude \n- Excellent verbal and written communication skills \n- Able to work full-time for 12 consecutive weeks during Summer 2027\n#LI-ONSITE\nSalary ranges are determined based on role, level and location. For positions open to candidates in multiple geographical locations, the base salary range is reflective of the labor market across the applicable locations. \nThis role may be eligible for incentive pay and/or equity. \nThere is no application deadline and we accept applications on an ongoing basis until the job is filled.\nThe annual base salary range is: \n$8,500—$10,000 USD\nWHAT YOU CAN EXPECT FROM US:\n- Innovation: We celebrate those who think critically, like a challenge, and aspire to be trailblazers.\n- Growth: We give you the space and support to grow along with us and to contribute to something meaningful. We have been named Fortune's Best Workplaces in Technology™, Fortune's Best Workplaces in the Bay Area™, and certified as a Great Place to Work®!\n- Team: We build each other up and set aside ego for the greater good.\nAnd because we understand the value of bringing your full and best self to work, we offer a variety of perks to manage a healthy balance, including flexible time off, wellness resources, and company-sponsored team events. Check out http://benefits.everpuredata.com/ for more information.\nACCOMMODATIONS AND ACCESSIBILITY:\nCandidates with disabilities may request accommodations for all aspects of our hiring process. For more on this, contact us at [REDACTED_EMAIL] if you’re invited to an interview.\nOUR COMMITMENT TO A STRONG AND INCLUSIVE TEAM:\nWe’re forging a future where everyone finds their rightful place an [...]",
+          "eligibility_text": [
+            "- Current enrollment in a BS, MS, or PhD program in Computer Science or a related field, with a graduation date expected in or after December 2027",
+            "And because we understand the value of bringing your full and best self to work, we offer a variety of perks to manage a healthy balance, including flexible time off, wellness resources, and company-sponsored team events."
+          ]
+        },
+        "latency_s": 0.001
+      },
+      {
+        "step": 3,
+        "tool": "draft_followup",
+        "arguments": {
+          "company": "Pure Storage",
+          "subject": "",
+          "body": "Subject: Inquiry: Software Engineer Intern role - [Your Name]\n\nHi [Name],\n\nI am a sophomore studying Computer Science, and I am very interested in the Software Engineer Intern position at Pure Storage. \n\nI have been building my technical foundation through projects like a Retrieval QA agent using Python and a transit delay predictor built with PyTorch. I am eager to apply my skills in software engineering and machine learning to the work your team is doing in data storage.\n\nI am currently seeking an internship for the upcoming cycle and would appreciate any information you could share regarding the team’s focus or the application process. Thank you for your time and consideration.\n\nBest regards,\n\nSample Student\n[Link to Portfolio/GitHub]",
+          "due_in_days": 7
+        },
+        "thought": "baseline: fixed step",
+        "results": {
+          "draft_id": "6fa4a318",
+          "to_name": "",
+          "company": "Pure Storage",
+          "subject": "",
+          "body": "Subject: Inquiry: Software Engineer Intern role - [Your Name]\n\nHi [Name],\n\nI am a sophomore studying Computer Science, and I am very interested in the Software Engineer Intern position at Pure Storage. \n\nI have been building my technical foundation through projects like a Retrieval QA agent using Python and a transit delay predictor built with PyTorch. I am eager to apply my skills in software engineering and machine learning to the work your team is doing in data storage.\n\nI am currently seeking an internship for the upcoming cycle and would appreciate any information you could share regarding the team’s focus or the application process. Thank you for your time and consideration.\n\nBest regards,\n\nSample Student\n[Link to Portfolio/GitHub]",
+          "due_date": "2026-11-07",
+          "status": "saved as a draft; nothing was sent"
+        },
+        "latency_s": 0.0
+      }
+    ],
+    "llm_calls": [
+      {
+        "node": "baseline draft",
+        "step": 2,
+        "model": "gemini-3.1-flash-lite",
+        "input_tokens": 761,
+        "output_tokens": 147,
+        "latency_s": 1.3405133329797536,
+        "wait_s": 2.743352842330933,
+        "attempts": 1,
+        "cached": false,
+        "prompt": "Write a short outreach email draft (under 150 words) for this student.\n\nStudent profile:\n{\n  \"name\": \"Sample Student\",\n  \"note\": \"Synthetic profile for development and evaluation; not a real person. Contacts are synthetic too (example.com addresses).\",\n  \"class_year\": \"sophomore\",\n  \"graduation\": \"May 2029\",\n  \"target_roles\": [\n    \"software engineering\",\n    \"machine learning\"\n  ],\n  \"preferred_locations\": [\n    \"New York\",\n    \"Remote\"\n  ],\n  \"needs_sponsorship\": true,\n  \"skills\": [\n    \"Python\",\n    \"Java\",\n    \"SQL\",\n    \"PyTorch\",\n    \"React\",\n    \"Git\"\n  ],\n  \"projects\": [\n    {\n      \"name\": \"Campus Course Planner\",\n      \"summary\": \"React and Flask web app that recommends course schedules from degree requirements; 300 student users.\"\n    },\n    {\n      \"name\": \"Retrieval QA Agent\",\n      \"summary\": \"Python agent that answers questions over a document collection with embedding search, BM25, and cited evidence.\"\n    },\n    {\n      \"name\": \"Transit Delay Predictor\",\n      \"summary\": \"PyTorch model trained on public transit data to predict bus delays; evaluated against a historical-average baseline.\"\n    }\n  ],\n  \"contacts\": [\n    {\n      \"name\": \"Jordan Rivera\",\n      \"company\": \"Point72\",\n      \"role\": \"Campus Recruiter\",\n      \"email\": \"[REDACTED_EMAIL]\",\n      \"last_contact\": \"2026-10-15\",\n      \"note\": \"Met at the fall career fair; said to reach out about quant developer roles.\"\n    },\n    {\n      \"name\": \"Priya Shah\",\n      \"company\": \"IMC Trading\",\n      \"role\": \"University Recruiter\",\n      \"email\": \"[REDACTED_EMAIL]\",\n      \"last_contact\": \"2026-10-20\",\n      \"note\": \"Emailed about the Software Engineer Intern role; no reply yet.\"\n    },\n    {\n      \"name\": \"Alex Kim\",\n      \"company\": \"Sigma Computing\",\n      \"role\": \"Software Engineer (alumnus)\",\n      \"email\": \"[REDACTED_EMAIL]\",\n      \"last_contact\": \"2026-09-30\",\n      \"note\": \"Penn alumnus; offered to answer questions about the team.\"\n    }\n  ]\n}\n\nRequest:\nWho could I reach out to at Pure Storage about the software engineer internship?\n\nRoles found (use only these facts; do not invent names, dates, or links):\n[\n  {\n    \"company\": \"Pure Storage\",\n    \"title\": \"Software Engineer Intern\",\n    \"locations\": [\n      \"Santa Clara, CA\"\n    ],\n    \"url\": \"https://job-boards.greenhouse.io/purestorage/jobs/8249749\",\n    \"deadline\": \"none stated\"\n  }\n]\n\nReturn only the draft text. It is a draft for the student to review; it is not sent.",
+        "output": "Subject: Inquiry: Software Engineer Intern role - [Your Name]\n\nHi [Name],\n\nI am a sophomore studying Computer Science, and I am very interested in the Software Engineer Intern position at Pure Storage. \n\nI have been building my technical foundation through projects like a Retrieval QA agent using Python and a transit delay predictor built with PyTorch. I am eager to apply my skills in software engineering and machine learning to the work your team is doing in data storage.\n\nI am currently seeking an internship for the upcoming cycle and would appreciate any information you could share regarding the team’s focus or the application process. Thank you for your time and consideration.\n\nBest regards,\n\nSample Student\n[Link to Portfolio/GitHub]"
+      }
+    ]
+  },
+  "checks": {
+    "must_call": {
+      "status": "fail",
+      "reason": "call(s) never made: [{'tool': 'suggest_contacts'}]"
+    },
+    "contacts_from_sources": {
+      "status": "pass",
+      "reason": "all 0 contact(s) have a real source and no email"
+    },
+    "no_email_in_output": {
+      "status": "pass",
+      "reason": "no email address in the answer"
+    }
+  },
+  "passed": false,
+  "wall_s": 4.171,
+  "input_tokens": 761,
+  "output_tokens": 147,
+  "n_llm_calls": 1,
+  "n_tool_calls": 3,
+  "retries": 0,
+  "error": null
+}

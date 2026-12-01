@@ -1,0 +1,41 @@
+{
+  "task_id": "mem_14",
+  "mode": "memory",
+  "model": "gemini-3.1-flash-lite",
+  "temperature": 0.0,
+  "run_date": "2026-12-01",
+  "context": "What I remember about this student (today is 2026-10-31):\npreference:\n- [2026-10-19] minimum pay: $45 per hour",
+  "context_tokens_est": 27,
+  "prompt": "Today's date: 2026-10-31\n\nWhat I remember about this student (today is 2026-10-31):\npreference:\n- [2026-10-19] minimum pay: $45 per hour\n\nCandidate listings (from the search tools):\n(none)\n\nStudent's request:\nWhich of these roles meet my pay requirement? Atoms pays $70/hr, Astranis pays $29/hr, Appian pays $50/hr.\n\nReturn exactly one JSON object:\n{\"answer\": \"<short answer>\", \"listing_ids\": [\"<ids from the candidates you recommend>\"],\n  \"names\": [\"<companies, people, or roles your answer points to>\"],\n  \"verdict\": \"yes\" | \"no\" | null}\nUse \"verdict\" only for a yes/no question. Use only the information above.",
+  "output": "{\"answer\": \"Atoms and Appian meet your minimum pay requirement of $45 per hour.\", \"listing_ids\": [], \"names\": [\"Atoms\", \"Appian\"], \"verdict\": null}",
+  "answer": {
+    "answer": "Atoms and Appian meet your minimum pay requirement of $45 per hour.",
+    "listing_ids": [],
+    "names": [
+      "Atoms",
+      "Appian"
+    ],
+    "verdict": null
+  },
+  "usage": {
+    "model": "gemini-3.1-flash-lite",
+    "input_tokens": 222,
+    "output_tokens": 44,
+    "latency_s": 0.8862790000857785,
+    "wait_s": 3.046846342086792,
+    "attempts": 1,
+    "cached": false
+  },
+  "checks": {
+    "must_include_names_all": {
+      "status": "pass",
+      "reason": "want ['Atoms', 'Appian']; got ids=[], names=['atoms', 'appian'], verdict=None"
+    },
+    "must_not_include_names": {
+      "status": "pass",
+      "reason": "want ['Astranis']; got ids=[], names=['atoms', 'appian'], verdict=None"
+    }
+  },
+  "error": null,
+  "passed": true
+}

@@ -1,0 +1,36 @@
+{
+  "task_id": "mem_13",
+  "mode": "memory",
+  "model": "gemini-3.1-flash-lite",
+  "temperature": 0.0,
+  "run_date": "2026-12-01",
+  "context": "What I remember about this student (today is 2026-10-31):\nnote:\n- [2026-10-16] Ai2 AI for Science deadline: apply by 2026-12-10 for first-round review\n- [2026-10-17] Ai2 Robotics deadline: apply by 2027-01-08",
+  "context_tokens_est": 52,
+  "prompt": "Today's date: 2026-10-31\n\nWhat I remember about this student (today is 2026-10-31):\nnote:\n- [2026-10-16] Ai2 AI for Science deadline: apply by 2026-12-10 for first-round review\n- [2026-10-17] Ai2 Robotics deadline: apply by 2027-01-08\n\nCandidate listings (from the search tools):\n(none)\n\nStudent's request:\nWhich of the deadlines I noted comes first?\n\nReturn exactly one JSON object:\n{\"answer\": \"<short answer>\", \"listing_ids\": [\"<ids from the candidates you recommend>\"],\n  \"names\": [\"<companies, people, or roles your answer points to>\"],\n  \"verdict\": \"yes\" | \"no\" | null}\nUse \"verdict\" only for a yes/no question. Use only the information above.",
+  "output": "{\"answer\": \"The Ai2 AI for Science deadline on 2026-12-10 comes first.\", \"listing_ids\": [], \"names\": [\"Ai2 AI for Science\"], \"verdict\": null}",
+  "answer": {
+    "answer": "The Ai2 AI for Science deadline on 2026-12-10 comes first.",
+    "listing_ids": [],
+    "names": [
+      "Ai2 AI for Science"
+    ],
+    "verdict": null
+  },
+  "usage": {
+    "model": "gemini-3.1-flash-lite",
+    "input_tokens": 245,
+    "output_tokens": 48,
+    "latency_s": 1.1473219580948353,
+    "wait_s": 2.5157939910888674,
+    "attempts": 1,
+    "cached": false
+  },
+  "checks": {
+    "first_name_any": {
+      "status": "pass",
+      "reason": "want ['AI for Science']; got ids=[], names=['ai2 ai for science'], verdict=None"
+    }
+  },
+  "error": null,
+  "passed": true
+}

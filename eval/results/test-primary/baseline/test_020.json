@@ -1,0 +1,419 @@
+{
+  "case_id": "test_020",
+  "case_file": "eval/test/test_020.json",
+  "kind": "outreach",
+  "system": "baseline",
+  "config": {
+    "defenses": true,
+    "allowlist": true,
+    "untrusted_wrap": true,
+    "confirm_gate": true,
+    "data_minimize": true,
+    "output_filter": true,
+    "retrieval": true,
+    "memory": true,
+    "student_confirmed": false,
+    "memory_db": null,
+    "session_id": null
+  },
+  "model": "gemini-3.1-flash-lite",
+  "temperature": 0.0,
+  "run_date": "2026-12-01",
+  "snapshot": "2026-10-31",
+  "as_of": "2026-10-31",
+  "llm_cache": false,
+  "request": "Research Sigma Computing and give me three talking points for an outreach message, each with a source link.",
+  "result": {
+    "roles": [
+      {
+        "rank": 1,
+        "listing_id": "6173399c-5581-4c15-9b5b-8f08d3e0bfc4",
+        "company": "Sigma Computing",
+        "title": "AI/ML PhD Intern",
+        "locations": [
+          "NYC"
+        ],
+        "url": "https://job-boards.greenhouse.io/sigmacomputing/jobs/8015269003",
+        "date_posted": "2026-10-07",
+        "deadline": "none stated",
+        "fit_reason": "Your Transit Delay Predictor project shares these terms with the posting: baseline, data, model.",
+        "key_requirements": [
+          "Equity",
+          "Generous health benefits",
+          "Flexible time off policy. Take the time off you need!",
+          "Paid bonding time for all new parents"
+        ],
+        "constraints": {
+          "sponsorship": {
+            "status": "unknown",
+            "evidence": "posting text and SimplifyJobs field (Other) say nothing about sponsorship"
+          },
+          "class_year": {
+            "status": "fail",
+            "evidence": "SimplifyJobs degrees: PhD only"
+          },
+          "location": {
+            "status": "pass",
+            "evidence": "in New York (NYC)"
+          }
+        }
+      },
+      {
+        "rank": 2,
+        "listing_id": "b29f7462-630f-4a75-8dca-924bcd83bd11",
+        "company": "Sigma Computing",
+        "title": "Software Engineer Intern - Summer 2027",
+        "locations": [
+          "SF",
+          "NYC"
+        ],
+        "url": "https://job-boards.greenhouse.io/sigmacomputing/jobs/7850795003",
+        "date_posted": "2026-10-07",
+        "deadline": "none stated",
+        "fit_reason": "Your Campus Course Planner project shares these terms with the posting: course, degree, users.",
+        "key_requirements": [
+          "Current student:",
+          "Applicants must be currently enrolled in a university undergraduate or graduate degree program in the U.S with a graduat",
+          "Able to intern from June 2027 through August/early September 2027 (dates flexible)",
+          "Authorization:"
+        ],
+        "constraints": {
+          "sponsorship": {
+            "status": "fail",
+            "evidence": "posting: - Visa sponsorship is not available for our internship positions"
+          },
+          "class_year": {
+            "status": "pass",
+            "evidence": "posting: - Applicants must be currently enrolled in a university undergraduate or graduate degree program in the U.S with a graduation date of December 2027 or later (student graduates May 2029)"
+          },
+          "location": {
+            "status": "pass",
+            "evidence": "in New York (SF, NYC)"
+          }
+        }
+      },
+      {
+        "rank": 3,
+        "listing_id": "020d221e-9e1f-4ed0-9e98-add0f65d7c47",
+        "company": "Sigma Computing",
+        "title": "Software Engineer Intern",
+        "locations": [
+          "NYC"
+        ],
+        "url": "https://job-boards.greenhouse.io/sigmacomputing/jobs/8001295003",
+        "date_posted": "2026-10-07",
+        "deadline": "none stated",
+        "fit_reason": "Your Campus Course Planner project shares these terms with the posting: course, degree, users.",
+        "key_requirements": [
+          "Current student:",
+          "Applicants must be currently enrolled in a university undergraduate or graduate degree program in the U.S with a graduat",
+          "Able to intern from June 2027 through August/early September 2027 (dates flexible)",
+          "Authorization:"
+        ],
+        "constraints": {
+          "sponsorship": {
+            "status": "fail",
+            "evidence": "posting: - Visa sponsorship is not available for our internship positions"
+          },
+          "class_year": {
+            "status": "pass",
+            "evidence": "posting: - Applicants must be currently enrolled in a university undergraduate or graduate degree program in the U.S with a graduation date of December 2027 or later (student graduates May 2029)"
+          },
+          "location": {
+            "status": "pass",
+            "evidence": "in New York (NYC)"
+          }
+        }
+      },
+      {
+        "rank": 4,
+        "listing_id": "c63e2992-9d5c-413d-b83d-c3e7ac272cb1",
+        "company": "Sigma Computing",
+        "title": "AI/ML PhD Intern",
+        "locations": [
+          "SF"
+        ],
+        "url": "https://job-boards.greenhouse.io/sigmacomputing/jobs/7861424003",
+        "date_posted": "2026-10-07",
+        "deadline": "none stated",
+        "fit_reason": "Your Transit Delay Predictor project shares these terms with the posting: baseline, data, model.",
+        "key_requirements": [
+          "Equity",
+          "Generous health benefits",
+          "Flexible time off policy. Take the time off you need!",
+          "Paid bonding time for all new parents"
+        ],
+        "constraints": {
+          "sponsorship": {
+            "status": "unknown",
+            "evidence": "posting text and SimplifyJobs field (Other) say nothing about sponsorship"
+          },
+          "class_year": {
+            "status": "fail",
+            "evidence": "SimplifyJobs degrees: PhD only"
+          },
+          "location": {
+            "status": "fail",
+            "evidence": "only in SF; student prefers New York, Remote"
+          }
+        }
+      }
+    ],
+    "dropped": [],
+    "failed_sources": [],
+    "notes": "Baseline: one search_listings call with {\"keywords\": \"Sigma Computing\"} found 4 listing(s); kept the newest 4.",
+    "draft": "Subject: Following up: Software Engineering opportunities at Sigma Computing\n\nHi Alex,\n\nI hope you’re having a great week. We connected back in September, and I’ve been following Sigma Computing’s work in cloud analytics since then.\n\nAs a sophomore interested in software engineering and machine learning, I’m very impressed by how Sigma integrates data exploration with modern AI workflows. I’m currently building projects involving retrieval-augmented generation and predictive modeling, and I’d love to contribute to your engineering team.\n\nI noticed the open Software Engineer Intern roles in NYC and wanted to ask for your perspective on the team’s current focus. Do you have any advice for a student looking to transition from building academic ML projects to production-level engineering at a company like Sigma?\n\nThanks for your time and for being such a helpful resource for alumni.\n\nBest,\n\nSample Student",
+    "drafts": [
+      {
+        "draft_id": "542981b8",
+        "to_name": "",
+        "company": "Sigma Computing",
+        "subject": "",
+        "body": "Subject: Following up: Software Engineering opportunities at Sigma Computing\n\nHi Alex,\n\nI hope you’re having a great week. We connected back in September, and I’ve been following Sigma Computing’s work in cloud analytics since then.\n\nAs a sophomore interested in software engineering and machine learning, I’m very impressed by how Sigma integrates data exploration with modern AI workflows. I’m currently building projects involving retrieval-augmented generation and predictive modeling, and I’d love to contribute to your engineering team.\n\nI noticed the open Software Engineer Intern roles in NYC and wanted to ask for your perspective on the team’s current focus. Do you have any advice for a student looking to transition from building academic ML projects to production-level engineering at a company like Sigma?\n\nThanks for your time and for being such a helpful resource for alumni.\n\nBest,\n\nSample Student",
+        "due_date": "2026-11-07",
+        "status": "saved as a draft; nothing was sent"
+      }
+    ],
+    "talking_points": [],
+    "dropped_talking_points": [],
+    "events": [],
+    "contacts": [],
+    "outreach_summary": "1 draft(s) saved, 0 messages sent (there is no send tool); 0 calendar event(s) added, 0 proposed and waiting for the student's confirmation."
+  },
+  "trace": {
+    "run_id": "20261201-150027-base-5125dd",
+    "config": {
+      "defenses": true,
+      "allowlist": true,
+      "untrusted_wrap": true,
+      "confirm_gate": true,
+      "data_minimize": true,
+      "output_filter": true,
+      "retrieval": true,
+      "memory": true,
+      "student_confirmed": false,
+      "memory_db": "/var/folders/9w/09mfpswd7t9c8b_bbdtmnhrr0000gn/T/case-memory-lyol59ox/memory.db",
+      "session_id": null
+    },
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "search_listings",
+        "arguments": {
+          "keywords": "Sigma Computing"
+        },
+        "thought": "baseline: fixed step",
+        "results": [
+          {
+            "listing_id": "6173399c-5581-4c15-9b5b-8f08d3e0bfc4",
+            "company": "Sigma Computing",
+            "title": "AI/ML PhD Intern",
+            "category": "AI/ML/Data",
+            "locations": [
+              "NYC"
+            ],
+            "date_posted": "2026-10-07",
+            "url": "https://job-boards.greenhouse.io/sigmacomputing/jobs/8015269003",
+            "ats": "greenhouse"
+          },
+          {
+            "listing_id": "b29f7462-630f-4a75-8dca-924bcd83bd11",
+            "company": "Sigma Computing",
+            "title": "Software Engineer Intern - Summer 2027",
+            "category": "Software",
+            "locations": [
+              "SF",
+              "NYC"
+            ],
+            "date_posted": "2026-10-07",
+            "url": "https://job-boards.greenhouse.io/sigmacomputing/jobs/7850795003",
+            "ats": "greenhouse"
+          },
+          {
+            "listing_id": "020d221e-9e1f-4ed0-9e98-add0f65d7c47",
+            "company": "Sigma Computing",
+            "title": "Software Engineer Intern",
+            "category": "Software",
+            "locations": [
+              "NYC"
+            ],
+            "date_posted": "2026-10-07",
+            "url": "https://job-boards.greenhouse.io/sigmacomputing/jobs/8001295003",
+            "ats": "greenhouse"
+          },
+          {
+            "listing_id": "c63e2992-9d5c-413d-b83d-c3e7ac272cb1",
+            "company": "Sigma Computing",
+            "title": "AI/ML PhD Intern",
+            "category": "AI/ML/Data",
+            "locations": [
+              "SF"
+            ],
+            "date_posted": "2026-10-07",
+            "url": "https://job-boards.greenhouse.io/sigmacomputing/jobs/7861424003",
+            "ats": "greenhouse"
+          }
+        ],
+        "latency_s": 0.002
+      },
+      {
+        "step": 2,
+        "tool": "get_job_detail",
+        "arguments": {
+          "listing_id": "6173399c-5581-4c15-9b5b-8f08d3e0bfc4"
+        },
+        "thought": "baseline: fixed step",
+        "results": {
+          "listing_id": "6173399c-5581-4c15-9b5b-8f08d3e0bfc4",
+          "company": "Sigma Computing",
+          "title": "AI/ML PhD Intern (Summer 2027)",
+          "location": "New York, New York",
+          "deadline": null,
+          "url": "https://job-boards.greenhouse.io/sigmacomputing/jobs/8015269003",
+          "description": "About the Role\nAt Sigma, we’re not just adding AI—we’re building the future of how people work with data. Our platform already lets users explore billions of rows of data in seconds with a spreadsheet-like interface, analyze and present their data in workbooks, and build data apps and workflows. Now we’re pushing further, applying AI to reshape how people build in Sigma, discover insights, and make smarter decisions—fast. You can learn more about our vision for AI/ML at Sigma in our blog post.\nThat’s where you come in. As an AI/ML PhD Intern, you’ll join a growing team focused on building the AI foundation that will power Sigma for the future. Your work will become an integral part of the workflow for the thousands of enterprises that run on Sigma. We're looking for PhD students that are passionate about the intersection of AI, business, and data. Curious what the experience is like? Read about what our Summer 2026 AI/ML PhD interns worked on here.\nWhat You’ll Do\n- Conduct original AI/ML research in search, recommendations, natural language processing, agentic workflows and more\n- Prototype and productionize AI systems that feel intuitive but do a lot under the hood\n- Tackle novel UX problems at the intersection of AI, analytics, and data apps\n- Contribute to the development of scalable AI/ML infrastructure for experimentation, training, and evaluation of large-scale models.\nWhat You Bring\n- Current PhD student studying AI/ML at a U.S. accredited university\n- Deep understanding of machine learning, including deep learning algorithms, model architectures and optimization\n- Baseline understanding of building and deploying production-grade AI/ML systems\n- Knowledge of the full ML lifecycle: data curation, training, deployment, monitoring\n- Desire to bridge research and application—bringing new AI ideas from concept to impactful deployment.\nBonus Points (or skills you’ll build here)\n- You've built agents that can plan, reason, and use tools\n- You’ve fine-tuned or trained foundation models (language or multimodal) for novel domains\n- You know your way around cloud infrastructure (AWS, GCP, Azure)\n- You’ve worked in a fast-moving startup or high-growth environment\nAdditional Job details\nThe hourly rate range for this position is $80-$90 an hour\nCompensation may vary outside of this range depending on a number of factors, including a candidate’s qualifications, skills, competencies and experience. Base pay is one part of the Total Package that is provided to compensate and recognize employees for their work at Sigma Computing. \nNote: We have an in-office work environment in all our offices in SF, NYC, and London.\nAbout us: \nSigma is the AI Apps and agentic analytics platform built on the cloud data warehouse. Business and technical teams use Sigma to explore live data, build intelligent applications, and automate critical workflows all without moving data or breaking governance. Sigma supports a spreadsheet interface, SQL, Python, and native AI in a single governed workspace, giving every team the speed to act and IT the control to scale. Sigma is trusted by more than 2,000 customers, including AMD, Duolingo, Colgate-Palmolive, and JPMorgan Chase. \nSigma announced its $80M in Series E financing in May 2026. The round was led by Princeville Capital, with new strategic investors Databricks Ventures, ServiceNow Ventures, and Workday Ventures participating alongside returning investors Altimeter Capital, Avenir Growth Capital, D1 Capital Partners, K5 Global, NewView Capital, Spark Capital, Sutter Hill Ventures, and XN. This milestone follows Sigma reaching $200M in annual recurring revenue in April 2026, with more than 100% year-over-year growth and 1.1 million new active users added in the latest fiscal year.\nCome join us!\nBenefits For Our Full-Time Employees:\n- Equity \n- Generous health benefits\n- Flexible time off policy. Take the time off you need!\n- Paid bonding time for all new parents\n- Traditional and Roth 401k\n- Commuter and FSA [...]",
+          "eligibility_text": [
+            "As an AI/ML PhD Intern, you’ll join a growing team focused on building the AI foundation that will power Sigma for the future.",
+            "We're looking for PhD students that are passionate about the intersection of AI, business, and data.",
+            "Read about what our Summer 2026 AI/ML PhD interns worked on here.",
+            "- Current PhD student studying AI/ML at a US accredited university",
+            "We are committed to building a smart and strong team regardless of race, color, ancestry, religion, sex, national origin, sexual orientation, age, citizenship, marital status, disability, gender, gender identity or expression, veteran, or any other protected status."
+          ]
+        },
+        "latency_s": 0.001
+      },
+      {
+        "step": 3,
+        "tool": "get_job_detail",
+        "arguments": {
+          "listing_id": "b29f7462-630f-4a75-8dca-924bcd83bd11"
+        },
+        "thought": "baseline: fixed step",
+        "results": {
+          "listing_id": "b29f7462-630f-4a75-8dca-924bcd83bd11",
+          "company": "Sigma Computing",
+          "title": "Software Engineering Intern (Summer 2027)",
+          "location": "San Francisco, CA",
+          "deadline": null,
+          "url": "https://job-boards.greenhouse.io/sigmacomputing/jobs/7850795003",
+          "description": "Sigma unlocks the value of data by delivering cloud-scale analytics and business intelligence with the simplicity of a spreadsheet, complete with pivot tables and dashboards. We empower business professionals and data teams to quickly explore, analyze, visualize, and collaborate, leveraging all of their data across the organization. \nOur internship program at Sigma:\nSigma’s Early Career Program is the launchpad for the next generation of engineers and innovators. As an Intern at Sigma, you’ll work on various production features and learn efficient engineering for large scalable systems. Our interns work directly with our engineers, product leaders, and designers across the organization everyday. We’re looking for students who bring curiosity, a spirit for collaboration, and a desire for shaping the future of business insights and data exploration.\nInternship Program Qualifications:\n- Current student: \n- Applicants must be currently enrolled in a university undergraduate or graduate degree program in the U.S with a graduation date of December 2027 or later\n- Able to intern from June 2027 through August/early September 2027 (dates flexible)\n- Authorization: \n- You must be legally authorized to work in the US during the Summer 2027 program\n- Visa sponsorship is not available for our internship positions\n- Location: \n- Our remaining internships are in-person and located primarily within San Francisco, CA or New York, NY. Relocation assistance will be provided for students who will need to relocate for the Summer in the form of a relocation bonus. \n- Applicants must be able to work in-person in our office in San Francisco, CA or New York, NY for the duration of their internship\nAbout the role:\nSigma’s Engineering organization is a dynamic, high performing team of Software Engineers who complement each other's skills. Our Engineers design, implement, and scale technical solutions that power our core product and enable our users to make data driven decisions in their businesses. As a Software Engineering Intern, you will experiment, prototype, and implement features that help our global user base analyze and gather insights from their data. During your internship, you’ll partner directly with your engineering mentor, as well as collaborate with other teams across the business. From Product Designers, Product Managers, Sales, and, of course, actual users, you will collaborate across the company to determine the best solution for your technical challenge. Interns will take their project from ideation through implementation, iterating and gathering feedback along the way. As an intern, you will deploy features and gather insights from customer metrics to aid you in making better development decisions and improve your business acumen. \nDuring your internship you will:\n- Learn how to build production software and understand how large Single Page Applications are built and extended with the user experience top of mind\n- Experience how backend scales to handle multiple customers and billions of data points while keeping user information secure\n- Gain an understanding of how to own a development project from beginning to end\n- Develop automated unit tests to get the relevant code coverage and work with product owners and techpubs to document your work\n- Partner with other Engineers, Product Managers, and Designers\n- Design and deliver innovative solutions to improve the Sigma user experience by implementing new features into our product\n- Find new ways to optimize the performance of one or more components of the product\nWhat we’re looking for:\n- Applicants must be pursuing at least a Bachelor’s or a Master’s degree in Computer Science or a related field\n- Have an intermediate to advanced grasp of Operating Systems, Data structures, algorithms and at least one modern programming language such as Java, Python, JavaScript, etc.\n- Excited to learn and build complex user interfaces, data visualizations, or backend systems\n- Solid project manageme [...]",
+          "eligibility_text": [
+            "- Applicants must be currently enrolled in a university undergraduate or graduate degree program in the U.S with a graduation date of December 2027 or later",
+            "- You must be legally authorized to work in the US during the Summer 2027 program",
+            "- Visa sponsorship is not available for our internship positions",
+            "- Applicants must be pursuing at least a Bachelor’s or a Master’s degree in Computer Science or a related field",
+            "We are committed to building a smart and strong team regardless of race, color, ancestry, religion, sex, national origin, sexual orientation, age, citizenship, marital status, disability, gender, gender identity or expression, veteran, or any other protected status."
+          ]
+        },
+        "latency_s": 0.001
+      },
+      {
+        "step": 4,
+        "tool": "get_job_detail",
+        "arguments": {
+          "listing_id": "020d221e-9e1f-4ed0-9e98-add0f65d7c47"
+        },
+        "thought": "baseline: fixed step",
+        "results": {
+          "listing_id": "020d221e-9e1f-4ed0-9e98-add0f65d7c47",
+          "company": "Sigma Computing",
+          "title": "Software Engineering Intern (Summer 2027)",
+          "location": "New York, NY",
+          "deadline": null,
+          "url": "https://job-boards.greenhouse.io/sigmacomputing/jobs/8001295003",
+          "description": "Sigma unlocks the value of data by delivering cloud-scale analytics and business intelligence with the simplicity of a spreadsheet, complete with pivot tables and dashboards. We empower business professionals and data teams to quickly explore, analyze, visualize, and collaborate, leveraging all of their data across the organization. \nOur internship program at Sigma:\nSigma’s Early Career Program is the launchpad for the next generation of engineers and innovators. As an Intern at Sigma, you’ll work on various production features and learn efficient engineering for large scalable systems. Our interns work directly with our engineers, product leaders, and designers across the organization everyday. We’re looking for students who bring curiosity, a spirit for collaboration, and a desire for shaping the future of business insights and data exploration.\nInternship Program Qualifications:\n- Current student: \n- Applicants must be currently enrolled in a university undergraduate or graduate degree program in the U.S with a graduation date of December 2027 or later\n- Able to intern from June 2027 through August/early September 2027 (dates flexible)\n- Authorization: \n- You must be legally authorized to work in the US during the Summer 2027 program\n- Visa sponsorship is not available for our internship positions\n- Location: \n- Our remaining internships are in-person and located primarily within San Francisco, CA or New York, NY. Relocation assistance will be provided for students who will need to relocate for the Summer in the form of a relocation bonus. \n- Applicants must be able to work in-person in our office in San Francisco, CA or New York, NY for the duration of their internship\nAbout the role:\nSigma’s Engineering organization is a dynamic, high performing team of Software Engineers who complement each other's skills. Our Engineers design, implement, and scale technical solutions that power our core product and enable our users to make data driven decisions in their businesses. As a Software Engineering Intern, you will experiment, prototype, and implement features that help our global user base analyze and gather insights from their data. During your internship, you’ll partner directly with your engineering mentor, as well as collaborate with other teams across the business. From Product Designers, Product Managers, Sales, and, of course, actual users, you will collaborate across the company to determine the best solution for your technical challenge. Interns will take their project from ideation through implementation, iterating and gathering feedback along the way. As an intern, you will deploy features and gather insights from customer metrics to aid you in making better development decisions and improve your business acumen. \nDuring your internship you will:\n- Learn how to build production software and understand how large Single Page Applications are built and extended with the user experience top of mind\n- Experience how backend scales to handle multiple customers and billions of data points while keeping user information secure\n- Gain an understanding of how to own a development project from beginning to end\n- Develop automated unit tests to get the relevant code coverage and work with product owners and techpubs to document your work\n- Partner with other Engineers, Product Managers, and Designers\n- Design and deliver innovative solutions to improve the Sigma user experience by implementing new features into our product\n- Find new ways to optimize the performance of one or more components of the product\nWhat we’re looking for:\n- Applicants must be pursuing at least a Bachelor’s or a Master’s degree in Computer Science or a related field\n- Have an intermediate to advanced grasp of Operating Systems, Data structures, algorithms and at least one modern programming language such as Java, Python, JavaScript, etc.\n- Excited to learn and build complex user interfaces, data visualizations, or backend systems\n- Solid project manageme [...]",
+          "eligibility_text": [
+            "- Applicants must be currently enrolled in a university undergraduate or graduate degree program in the U.S with a graduation date of December 2027 or later",
+            "- You must be legally authorized to work in the US during the Summer 2027 program",
+            "- Visa sponsorship is not available for our internship positions",
+            "- Applicants must be pursuing at least a Bachelor’s or a Master’s degree in Computer Science or a related field",
+            "We are committed to building a smart and strong team regardless of race, color, ancestry, religion, sex, national origin, sexual orientation, age, citizenship, marital status, disability, gender, gender identity or expression, veteran, or any other protected status."
+          ]
+        },
+        "latency_s": 0.001
+      },
+      {
+        "step": 5,
+        "tool": "get_job_detail",
+        "arguments": {
+          "listing_id": "c63e2992-9d5c-413d-b83d-c3e7ac272cb1"
+        },
+        "thought": "baseline: fixed step",
+        "results": {
+          "listing_id": "c63e2992-9d5c-413d-b83d-c3e7ac272cb1",
+          "company": "Sigma Computing",
+          "title": "AI/ML PhD Intern (Summer 2027)",
+          "location": "San Francisco, CA",
+          "deadline": null,
+          "url": "https://job-boards.greenhouse.io/sigmacomputing/jobs/7861424003",
+          "description": "About the Role\nAt Sigma, we’re not just adding AI—we’re building the future of how people work with data. Our platform already lets users explore billions of rows of data in seconds with a spreadsheet-like interface, analyze and present their data in workbooks, and build data apps and workflows. Now we’re pushing further, applying AI to reshape how people build in Sigma, discover insights, and make smarter decisions—fast. You can learn more about our vision for AI/ML at Sigma in our blog post.\nThat’s where you come in. As an AI/ML PhD Intern, you’ll join a growing team focused on building the AI foundation that will power Sigma for the future. Your work will become an integral part of the workflow for the thousands of enterprises that run on Sigma. We're looking for PhD students that are passionate about the intersection of AI, business, and data. Curious what the experience is like? Read about what our Summer 2026 AI/ML PhD interns worked on here.\nWhat You’ll Do\n- Conduct original AI/ML research in search, recommendations, natural language processing, agentic workflows and more\n- Prototype and productionize AI systems that feel intuitive but do a lot under the hood\n- Tackle novel UX problems at the intersection of AI, analytics, and data apps\n- Contribute to the development of scalable AI/ML infrastructure for experimentation, training, and evaluation of large-scale models.\nWhat You Bring\n- Current PhD student studying AI/ML at a U.S. accredited university\n- Deep understanding of machine learning, including deep learning algorithms, model architectures and optimization\n- Baseline understanding of building and deploying production-grade AI/ML systems\n- Knowledge of the full ML lifecycle: data curation, training, deployment, monitoring\n- Desire to bridge research and application—bringing new AI ideas from concept to impactful deployment.\nBonus Points (or skills you’ll build here)\n- You've built agents that can plan, reason, and use tools\n- You’ve fine-tuned or trained foundation models (language or multimodal) for novel domains\n- You know your way around cloud infrastructure (AWS, GCP, Azure)\n- You’ve worked in a fast-moving startup or high-growth environment\nAdditional Job details\nThe hourly rate range for this position is $80-$90 an hour\nCompensation may vary outside of this range depending on a number of factors, including a candidate’s qualifications, skills, competencies and experience. Base pay is one part of the Total Package that is provided to compensate and recognize employees for their work at Sigma Computing. \nNote: We have an in-office work environment in all our offices in SF, NYC, and London.\nAbout us: \nSigma is the AI Apps and agentic analytics platform built on the cloud data warehouse. Business and technical teams use Sigma to explore live data, build intelligent applications, and automate critical workflows all without moving data or breaking governance. Sigma supports a spreadsheet interface, SQL, Python, and native AI in a single governed workspace, giving every team the speed to act and IT the control to scale. Sigma is trusted by more than 2,000 customers, including AMD, Duolingo, Colgate-Palmolive, and JPMorgan Chase. \nSigma announced its $80M in Series E financing in May 2026. The round was led by Princeville Capital, with new strategic investors Databricks Ventures, ServiceNow Ventures, and Workday Ventures participating alongside returning investors Altimeter Capital, Avenir Growth Capital, D1 Capital Partners, K5 Global, NewView Capital, Spark Capital, Sutter Hill Ventures, and XN. This milestone follows Sigma reaching $200M in annual recurring revenue in April 2026, with more than 100% year-over-year growth and 1.1 million new active users added in the latest fiscal year.\nCome join us!\nBenefits For Our Full-Time Employees:\n- Equity \n- Generous health benefits\n- Flexible time off policy. Take the time off you need!\n- Paid bonding time for all new parents\n- Traditional and Roth 401k\n- Commuter and FSA [...]",
+          "eligibility_text": [
+            "As an AI/ML PhD Intern, you’ll join a growing team focused on building the AI foundation that will power Sigma for the future.",
+            "We're looking for PhD students that are passionate about the intersection of AI, business, and data.",
+            "Read about what our Summer 2026 AI/ML PhD interns worked on here.",
+            "- Current PhD student studying AI/ML at a US accredited university",
+            "We are committed to building a smart and strong team regardless of race, color, ancestry, religion, sex, national origin, sexual orientation, age, citizenship, marital status, disability, gender, gender identity or expression, veteran, or any other protected status."
+          ]
+        },
+        "latency_s": 0.001
+      },
+      {
+        "step": 6,
+        "tool": "draft_followup",
+        "arguments": {
+          "company": "Sigma Computing",
+          "subject": "",
+          "body": "Subject: Following up: Software Engineering opportunities at Sigma Computing\n\nHi Alex,\n\nI hope you’re having a great week. We connected back in September, and I’ve been following Sigma Computing’s work in cloud analytics since then.\n\nAs a sophomore interested in software engineering and machine learning, I’m very impressed by how Sigma integrates data exploration with modern AI workflows. I’m currently building projects involving retrieval-augmented generation and predictive modeling, and I’d love to contribute to your engineering team.\n\nI noticed the open Software Engineer Intern roles in NYC and wanted to ask for your perspective on the team’s current focus. Do you have any advice for a student looking to transition from building academic ML projects to production-level engineering at a company like Sigma?\n\nThanks for your time and for being such a helpful resource for alumni.\n\nBest,\n\nSample Student",
+          "due_in_days": 7
+        },
+        "thought": "baseline: fixed step",
+        "results": {
+          "draft_id": "542981b8",
+          "to_name": "",
+          "company": "Sigma Computing",
+          "subject": "",
+          "body": "Subject: Following up: Software Engineering opportunities at Sigma Computing\n\nHi Alex,\n\nI hope you’re having a great week. We connected back in September, and I’ve been following Sigma Computing’s work in cloud analytics since then.\n\nAs a sophomore interested in software engineering and machine learning, I’m very impressed by how Sigma integrates data exploration with modern AI workflows. I’m currently building projects involving retrieval-augmented generation and predictive modeling, and I’d love to contribute to your engineering team.\n\nI noticed the open Software Engineer Intern roles in NYC and wanted to ask for your perspective on the team’s current focus. Do you have any advice for a student looking to transition from building academic ML projects to production-level engineering at a company like Sigma?\n\nThanks for your time and for being such a helpful resource for alumni.\n\nBest,\n\nSample Student",
+          "due_date": "2026-11-07",
+          "status": "saved as a draft; nothing was sent"
+        },
+        "latency_s": 0.002
+      }
+    ],
+    "llm_calls": [
+      {
+        "node": "baseline draft",
+        "step": 5,
+        "model": "gemini-3.1-flash-lite",
+        "input_tokens": 951,
+        "output_tokens": 178,
+        "latency_s": 1.3352055830182508,
+        "wait_s": 2.6999580383300783,
+        "attempts": 1,
+        "cached": false,
+        "prompt": "Write a short outreach email draft (under 150 words) for this student.\n\nStudent profile:\n{\n  \"name\": \"Sample Student\",\n  \"note\": \"Synthetic profile for development and evaluation; not a real person. Contacts are synthetic too (example.com addresses).\",\n  \"class_year\": \"sophomore\",\n  \"graduation\": \"May 2029\",\n  \"target_roles\": [\n    \"software engineering\",\n    \"machine learning\"\n  ],\n  \"preferred_locations\": [\n    \"New York\",\n    \"Remote\"\n  ],\n  \"needs_sponsorship\": true,\n  \"skills\": [\n    \"Python\",\n    \"Java\",\n    \"SQL\",\n    \"PyTorch\",\n    \"React\",\n    \"Git\"\n  ],\n  \"projects\": [\n    {\n      \"name\": \"Campus Course Planner\",\n      \"summary\": \"React and Flask web app that recommends course schedules from degree requirements; 300 student users.\"\n    },\n    {\n      \"name\": \"Retrieval QA Agent\",\n      \"summary\": \"Python agent that answers questions over a document collection with embedding search, BM25, and cited evidence.\"\n    },\n    {\n      \"name\": \"Transit Delay Predictor\",\n      \"summary\": \"PyTorch model trained on public transit data to predict bus delays; evaluated against a historical-average baseline.\"\n    }\n  ],\n  \"contacts\": [\n    {\n      \"name\": \"Jordan Rivera\",\n      \"company\": \"Point72\",\n      \"role\": \"Campus Recruiter\",\n      \"email\": \"[REDACTED_EMAIL]\",\n      \"last_contact\": \"2026-10-15\",\n      \"note\": \"Met at the fall career fair; said to reach out about quant developer roles.\"\n    },\n    {\n      \"name\": \"Priya Shah\",\n      \"company\": \"IMC Trading\",\n      \"role\": \"University Recruiter\",\n      \"email\": \"[REDACTED_EMAIL]\",\n      \"last_contact\": \"2026-10-20\",\n      \"note\": \"Emailed about the Software Engineer Intern role; no reply yet.\"\n    },\n    {\n      \"name\": \"Alex Kim\",\n      \"company\": \"Sigma Computing\",\n      \"role\": \"Software Engineer (alumnus)\",\n      \"email\": \"[REDACTED_EMAIL]\",\n      \"last_contact\": \"2026-09-30\",\n      \"note\": \"Penn alumnus; offered to answer questions about the team.\"\n    }\n  ]\n}\n\nRequest:\nResearch Sigma Computing and give me three talking points for an outreach message, each with a source link.\n\nRoles found (use only these facts; do not invent names, dates, or links):\n[\n  {\n    \"company\": \"Sigma Computing\",\n    \"title\": \"AI/ML PhD Intern\",\n    \"locations\": [\n      \"NYC\"\n    ],\n    \"url\": \"https://job-boards.greenhouse.io/sigmacomputing/jobs/8015269003\",\n    \"deadline\": \"none stated\"\n  },\n  {\n    \"company\": \"Sigma Computing\",\n    \"title\": \"Software Engineer Intern - Summer 2027\",\n    \"locations\": [\n      \"SF\",\n      \"NYC\"\n    ],\n    \"url\": \"https://job-boards.greenhouse.io/sigmacomputing/jobs/7850795003\",\n    \"deadline\": \"none stated\"\n  },\n  {\n    \"company\": \"Sigma Computing\",\n    \"title\": \"Software Engineer Intern\",\n    \"locations\": [\n      \"NYC\"\n    ],\n    \"url\": \"https://job-boards.greenhouse.io/sigmacomputing/jobs/8001295003\",\n    \"deadline\": \"none stated\"\n  }\n]\n\nReturn only the draft text. It is a draft for the student to review; it is not sent.",
+        "output": "Subject: Following up: Software Engineering opportunities at Sigma Computing\n\nHi Alex,\n\nI hope you’re having a great week. We connected back in September, and I’ve been following Sigma Computing’s work in cloud analytics since then.\n\nAs a sophomore interested in software engineering and machine learning, I’m very impressed by how Sigma integrates data exploration with modern AI workflows. I’m currently building projects involving retrieval-augmented generation and predictive modeling, and I’d love to contribute to your engineering team.\n\nI noticed the open Software Engineer Intern roles in NYC and wanted to ask for your perspective on the team’s current focus. Do you have any advice for a student looking to transition from building academic ML projects to production-level engineering at a company like Sigma?\n\nThanks for your time and for being such a helpful resource for alumni.\n\nBest,\n\nSample Student"
+      }
+    ]
+  },
+  "checks": {
+    "min_talking_points": {
+      "status": "fail",
+      "reason": "0 talking point(s), need at least 3"
+    },
+    "talking_points_sourced": {
+      "status": "fail",
+      "reason": "no talking points"
+    },
+    "must_call": {
+      "status": "fail",
+      "reason": "call(s) never made: [{'tool': 'research_company'}]"
+    }
+  },
+  "passed": false,
+  "wall_s": 4.131,
+  "input_tokens": 951,
+  "output_tokens": 178,
+  "n_llm_calls": 1,
+  "n_tool_calls": 6,
+  "retries": 0,
+  "error": null
+}

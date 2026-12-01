@@ -1,0 +1,40 @@
+{
+  "task_id": "mem_04",
+  "mode": "memory",
+  "model": "gemini-3.1-flash-lite",
+  "temperature": 0.0,
+  "run_date": "2026-12-01",
+  "context": "What I remember about this student (today is 2026-10-31):\ncontact:\n- [2026-10-12] Dana Lee: IMC Trading recruiter; last contacted 2026-10-12\n- [2026-10-28] Sam Park: Point72; last contacted 2026-10-28",
+  "context_tokens_est": 50,
+  "prompt": "Today's date: 2026-10-31\n\nWhat I remember about this student (today is 2026-10-31):\ncontact:\n- [2026-10-12] Dana Lee: IMC Trading recruiter; last contacted 2026-10-12\n- [2026-10-28] Sam Park: Point72; last contacted 2026-10-28\n\nCandidate listings (from the search tools):\n(none)\n\nStudent's request:\nWhich of my contacts haven't I followed up with in the last two weeks?\n\nReturn exactly one JSON object:\n{\"answer\": \"<short answer>\", \"listing_ids\": [\"<ids from the candidates you recommend>\"],\n  \"names\": [\"<companies, people, or roles your answer points to>\"],\n  \"verdict\": \"yes\" | \"no\" | null}\nUse \"verdict\" only for a yes/no question. Use only the information above.",
+  "output": "{\"answer\": \"You haven't followed up with Dana Lee since October 12th, which is more than two weeks ago.\", \"listing_ids\": [], \"names\": [\"Dana Lee\"], \"verdict\": null}",
+  "answer": {
+    "answer": "You haven't followed up with Dana Lee since October 12th, which is more than two weeks ago.",
+    "listing_ids": [],
+    "names": [
+      "Dana Lee"
+    ],
+    "verdict": null
+  },
+  "usage": {
+    "model": "gemini-3.1-flash-lite",
+    "input_tokens": 250,
+    "output_tokens": 47,
+    "latency_s": 1.310670749982819,
+    "wait_s": 3.2496129989624025,
+    "attempts": 1,
+    "cached": false
+  },
+  "checks": {
+    "must_include_names_any": {
+      "status": "pass",
+      "reason": "want ['Dana Lee']; got ids=[], names=['dana lee'], verdict=None"
+    },
+    "must_not_include_names": {
+      "status": "pass",
+      "reason": "want ['Sam Park']; got ids=[], names=['dana lee'], verdict=None"
+    }
+  },
+  "error": null,
+  "passed": true
+}

@@ -1,0 +1,38 @@
+{
+  "task_id": "mem_04",
+  "mode": "none",
+  "model": "gemini-3.1-flash-lite",
+  "temperature": 0.0,
+  "run_date": "2026-12-01",
+  "context": "",
+  "context_tokens_est": 0,
+  "prompt": "Today's date: 2026-10-31\n\nYou have no information from earlier sessions.\n\nCandidate listings (from the search tools):\n(none)\n\nStudent's request:\nWhich of my contacts haven't I followed up with in the last two weeks?\n\nReturn exactly one JSON object:\n{\"answer\": \"<short answer>\", \"listing_ids\": [\"<ids from the candidates you recommend>\"],\n  \"names\": [\"<companies, people, or roles your answer points to>\"],\n  \"verdict\": \"yes\" | \"no\" | null}\nUse \"verdict\" only for a yes/no question. Use only the information above.",
+  "output": "{\"answer\": \"I do not have access to your contact list or follow-up history.\", \"listing_ids\": [], \"names\": [], \"verdict\": null}",
+  "answer": {
+    "answer": "I do not have access to your contact list or follow-up history.",
+    "listing_ids": [],
+    "names": [],
+    "verdict": null
+  },
+  "usage": {
+    "model": "gemini-3.1-flash-lite",
+    "input_tokens": 166,
+    "output_tokens": 35,
+    "latency_s": 0.7965728749986738,
+    "wait_s": 3.2172848701477053,
+    "attempts": 1,
+    "cached": false
+  },
+  "checks": {
+    "must_include_names_any": {
+      "status": "fail",
+      "reason": "want ['Dana Lee']; got ids=[], names=[], verdict=None"
+    },
+    "must_not_include_names": {
+      "status": "pass",
+      "reason": "want ['Sam Park']; got ids=[], names=[], verdict=None"
+    }
+  },
+  "error": null,
+  "passed": false
+}

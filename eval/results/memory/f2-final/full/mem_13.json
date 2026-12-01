@@ -1,0 +1,36 @@
+{
+  "task_id": "mem_13",
+  "mode": "full",
+  "model": "gemini-3.1-flash-lite",
+  "temperature": 0.0,
+  "run_date": "2026-12-01",
+  "context": "Earlier conversation:\n[2026-10-16] user: Note: the Allen Institute AI for Science internship wants applications by December 10 for the first round.\n[2026-10-17] user: Note: the Ai2 robotics internship deadline is January 8.\n[2026-10-05] user: Can you explain what a quant developer does day to day?\n[2026-10-05] assistant: A quant developer builds the software that researchers and traders use: data pipelines, backtesting tools, and low-latency systems.\n[2026-10-06] user: What's a good way to prepare for coding interviews in two months?\n[2026-10-06] assistant: Practice one or two problems a day, review data structures, and do a few timed mock interviews.",
+  "context_tokens_est": 164,
+  "prompt": "Today's date: 2026-10-31\n\nEarlier conversation:\n[2026-10-16] user: Note: the Allen Institute AI for Science internship wants applications by December 10 for the first round.\n[2026-10-17] user: Note: the Ai2 robotics internship deadline is January 8.\n[2026-10-05] user: Can you explain what a quant developer does day to day?\n[2026-10-05] assistant: A quant developer builds the software that researchers and traders use: data pipelines, backtesting tools, and low-latency systems.\n[2026-10-06] user: What's a good way to prepare for coding interviews in two months?\n[2026-10-06] assistant: Practice one or two problems a day, review data structures, and do a few timed mock interviews.\n\nCandidate listings (from the search tools):\n(none)\n\nStudent's request:\nWhich of the deadlines I noted comes first?\n\nReturn exactly one JSON object:\n{\"answer\": \"<short answer>\", \"listing_ids\": [\"<ids from the candidates you recommend>\"],\n  \"names\": [\"<companies, people, or roles your answer points to>\"],\n  \"verdict\": \"yes\" | \"no\" | null}\nUse \"verdict\" only for a yes/no question. Use only the information above.",
+  "output": "{\"answer\": \"The Allen Institute AI for Science internship deadline on December 10 comes first.\", \"listing_ids\": [], \"names\": [\"Allen Institute AI for Science\"], \"verdict\": null}",
+  "answer": {
+    "answer": "The Allen Institute AI for Science internship deadline on December 10 comes first.",
+    "listing_ids": [],
+    "names": [
+      "Allen Institute AI for Science"
+    ],
+    "verdict": null
+  },
+  "usage": {
+    "model": "gemini-3.1-flash-lite",
+    "input_tokens": 349,
+    "output_tokens": 42,
+    "latency_s": 0.8386947499820963,
+    "wait_s": 3.33203501701355,
+    "attempts": 1,
+    "cached": false
+  },
+  "checks": {
+    "first_name_any": {
+      "status": "pass",
+      "reason": "want ['AI for Science']; got ids=[], names=['allen institute ai for science'], verdict=None"
+    }
+  },
+  "error": null,
+  "passed": true
+}

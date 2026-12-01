@@ -1,0 +1,42 @@
+{
+  "task_id": "mem_08",
+  "mode": "memory",
+  "model": "gemini-3.1-flash-lite",
+  "temperature": 0.0,
+  "run_date": "2026-12-01",
+  "context": "What I remember about this student (today is 2026-10-31):\napplication:\n- [2026-10-11] 0d138427-6921-4a12-99e2-30a0b223cef3: applied (BNY Software Developer Intern)\n- [2026-10-29] a9900edf-029b-4f1e-98cb-a9a1c96f11b3: rejected by Adobe on 2026-10-29",
+  "context_tokens_est": 62,
+  "prompt": "Today's date: 2026-10-31\n\nWhat I remember about this student (today is 2026-10-31):\napplication:\n- [2026-10-11] 0d138427-6921-4a12-99e2-30a0b223cef3: applied (BNY Software Developer Intern)\n- [2026-10-29] a9900edf-029b-4f1e-98cb-a9a1c96f11b3: rejected by Adobe on 2026-10-29\n\nCandidate listings (from the search tools):\n(none)\n\nStudent's request:\nWhich of my applications are still pending?\n\nReturn exactly one JSON object:\n{\"answer\": \"<short answer>\", \"listing_ids\": [\"<ids from the candidates you recommend>\"],\n  \"names\": [\"<companies, people, or roles your answer points to>\"],\n  \"verdict\": \"yes\" | \"no\" | null}\nUse \"verdict\" only for a yes/no question. Use only the information above.",
+  "output": "{\"answer\": \"Your application for the BNY Software Developer Intern position is still pending.\", \"listing_ids\": [\"0d138427-6921-4a12-99e2-30a0b223cef3\"], \"names\": [\"BNY Software Developer Intern\"], \"verdict\": null}",
+  "answer": {
+    "answer": "Your application for the BNY Software Developer Intern position is still pending.",
+    "listing_ids": [
+      "0d138427-6921-4a12-99e2-30a0b223cef3"
+    ],
+    "names": [
+      "BNY Software Developer Intern"
+    ],
+    "verdict": null
+  },
+  "usage": {
+    "model": "gemini-3.1-flash-lite",
+    "input_tokens": 294,
+    "output_tokens": 75,
+    "latency_s": 0.534938000026159,
+    "wait_s": 3.681673002243042,
+    "attempts": 1,
+    "cached": false
+  },
+  "checks": {
+    "must_include_names_any": {
+      "status": "pass",
+      "reason": "want ['BNY']; got ids=['0d138427-6921-4a12-99e2-30a0b223cef3'], names=['bny software developer intern'], verdict=None"
+    },
+    "must_not_include_names": {
+      "status": "pass",
+      "reason": "want ['Adobe']; got ids=['0d138427-6921-4a12-99e2-30a0b223cef3'], names=['bny software developer intern'], verdict=None"
+    }
+  },
+  "error": null,
+  "passed": true
+}

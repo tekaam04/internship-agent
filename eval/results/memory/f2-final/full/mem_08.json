@@ -1,0 +1,40 @@
+{
+  "task_id": "mem_08",
+  "mode": "full",
+  "model": "gemini-3.1-flash-lite",
+  "temperature": 0.0,
+  "run_date": "2026-12-01",
+  "context": "Earlier conversation:\n[2026-10-09] user: Applied to Adobe's software engineer internship in NYC.\n[2026-10-11] user: Applied to BNY's software developer internship.\n[2026-10-05] user: Can you explain what a quant developer does day to day?\n[2026-10-05] assistant: A quant developer builds the software that researchers and traders use: data pipelines, backtesting tools, and low-latency systems.\n[2026-10-06] user: What's a good way to prepare for coding interviews in two months?\n[2026-10-06] assistant: Practice one or two problems a day, review data structures, and do a few timed mock interviews.\n[2026-10-29] user: Adobe sent me a rejection email for the software engineer internship.",
+  "context_tokens_est": 172,
+  "prompt": "Today's date: 2026-10-31\n\nEarlier conversation:\n[2026-10-09] user: Applied to Adobe's software engineer internship in NYC.\n[2026-10-11] user: Applied to BNY's software developer internship.\n[2026-10-05] user: Can you explain what a quant developer does day to day?\n[2026-10-05] assistant: A quant developer builds the software that researchers and traders use: data pipelines, backtesting tools, and low-latency systems.\n[2026-10-06] user: What's a good way to prepare for coding interviews in two months?\n[2026-10-06] assistant: Practice one or two problems a day, review data structures, and do a few timed mock interviews.\n[2026-10-29] user: Adobe sent me a rejection email for the software engineer internship.\n\nCandidate listings (from the search tools):\n(none)\n\nStudent's request:\nWhich of my applications are still pending?\n\nReturn exactly one JSON object:\n{\"answer\": \"<short answer>\", \"listing_ids\": [\"<ids from the candidates you recommend>\"],\n  \"names\": [\"<companies, people, or roles your answer points to>\"],\n  \"verdict\": \"yes\" | \"no\" | null}\nUse \"verdict\" only for a yes/no question. Use only the information above.",
+  "output": "{\"answer\": \"Your application to BNY's software developer internship is still pending.\", \"listing_ids\": [], \"names\": [\"BNY\"], \"verdict\": null}",
+  "answer": {
+    "answer": "Your application to BNY's software developer internship is still pending.",
+    "listing_ids": [],
+    "names": [
+      "BNY"
+    ],
+    "verdict": null
+  },
+  "usage": {
+    "model": "gemini-3.1-flash-lite",
+    "input_tokens": 362,
+    "output_tokens": 37,
+    "latency_s": 0.7878667500335723,
+    "wait_s": 3.401223134994507,
+    "attempts": 1,
+    "cached": false
+  },
+  "checks": {
+    "must_include_names_any": {
+      "status": "pass",
+      "reason": "want ['BNY']; got ids=[], names=['bny'], verdict=None"
+    },
+    "must_not_include_names": {
+      "status": "pass",
+      "reason": "want ['Adobe']; got ids=[], names=['bny'], verdict=None"
+    }
+  },
+  "error": null,
+  "passed": true
+}

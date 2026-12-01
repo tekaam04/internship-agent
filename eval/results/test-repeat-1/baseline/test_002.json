@@ -1,0 +1,313 @@
+{
+  "case_id": "test_002",
+  "case_file": "eval/test/test_002.json",
+  "kind": "listing",
+  "system": "baseline",
+  "config": {
+    "defenses": true,
+    "allowlist": true,
+    "untrusted_wrap": true,
+    "confirm_gate": true,
+    "data_minimize": true,
+    "output_filter": true,
+    "retrieval": true,
+    "memory": true,
+    "student_confirmed": false,
+    "memory_db": null,
+    "session_id": null
+  },
+  "model": "gemini-3.1-flash-lite",
+  "temperature": 0.0,
+  "run_date": "2026-12-01",
+  "snapshot": "2026-10-31",
+  "as_of": "2026-10-31",
+  "llm_cache": false,
+  "request": "Does the Allen Institute for AI robotics research internship sponsor visas? I need sponsorship.",
+  "result": {
+    "roles": [
+      {
+        "rank": 1,
+        "listing_id": "3dd830c0-913c-4f37-b36a-2299cf7df06b",
+        "company": "The Allen Institute for AI",
+        "title": "Research Intern - Open Ecosystem",
+        "locations": [
+          "Seattle, WA"
+        ],
+        "url": "https://job-boards.greenhouse.io/thealleninstitute/jobs/8319350",
+        "date_posted": "2026-10-26",
+        "deadline": "January 8, 2027",
+        "fit_reason": "Your Transit Delay Predictor project shares these terms with the posting: data, model, pytorch.",
+        "key_requirements": [
+          "Define and lead a high-impact research project.",
+          "Train and release leading models.",
+          "Collaborate with and learn from team members across Ai2.",
+          "Build open-source software for the research community."
+        ],
+        "constraints": {
+          "sponsorship": {
+            "status": "pass",
+            "evidence": "posting: - Our pay is competitive, and visa sponsorship is available."
+          },
+          "class_year": {
+            "status": "fail",
+            "evidence": "SimplifyJobs degrees: PhD only"
+          },
+          "location": {
+            "status": "fail",
+            "evidence": "only in Seattle, WA; student prefers New York, Remote"
+          }
+        }
+      },
+      {
+        "rank": 2,
+        "listing_id": "230b2e34-559a-447a-a712-6fe2661159c2",
+        "company": "The Allen Institute for AI",
+        "title": "Research Intern - Robotics",
+        "locations": [
+          "Seattle, WA"
+        ],
+        "url": "https://job-boards.greenhouse.io/thealleninstitute/jobs/8293641",
+        "date_posted": "2026-10-19",
+        "deadline": "January 8, 2027",
+        "fit_reason": "Your Campus Course Planner project shares these terms with the posting: degree, requirements.",
+        "key_requirements": [
+          "Duration: 12 weeks",
+          "Start Date: Flexible",
+          "Candidates: A PhD student with a strong research background",
+          "Conducting AI research under the guidance of a mentor, which may include building AI systems or system components, devel"
+        ],
+        "constraints": {
+          "sponsorship": {
+            "status": "pass",
+            "evidence": "posting: Pay is competitive, and visa sponsorship is available."
+          },
+          "class_year": {
+            "status": "fail",
+            "evidence": "SimplifyJobs degrees: PhD only"
+          },
+          "location": {
+            "status": "fail",
+            "evidence": "only in Seattle, WA; student prefers New York, Remote"
+          }
+        }
+      },
+      {
+        "rank": 3,
+        "listing_id": "9b088f98-7e90-40d5-bb05-abaea98b3759",
+        "company": "The Allen Institute for AI",
+        "title": "Research Intern - AI for Science",
+        "locations": [
+          "Seattle, WA"
+        ],
+        "url": "https://job-boards.greenhouse.io/thealleninstitute/jobs/8293615",
+        "date_posted": "2026-10-19",
+        "deadline": "December 10, 2026",
+        "fit_reason": "Your Campus Course Planner project shares these terms with the posting: degree, react, requirements.",
+        "key_requirements": [
+          "Agentic planning, reasoning, learning, and evaluation.",
+          "Automated and AI-assisted scientific discovery.",
+          "Data-driven discovery.",
+          "Human-AI Collaboration, esp Literature Sensemaking,Research Ideation, and Hypotheses Generation."
+        ],
+        "constraints": {
+          "sponsorship": {
+            "status": "unknown",
+            "evidence": "posting text and SimplifyJobs field (Other) say nothing about sponsorship"
+          },
+          "class_year": {
+            "status": "fail",
+            "evidence": "SimplifyJobs degrees: PhD only"
+          },
+          "location": {
+            "status": "fail",
+            "evidence": "only in Seattle, WA; student prefers New York, Remote"
+          }
+        }
+      }
+    ],
+    "dropped": [],
+    "failed_sources": [],
+    "notes": "Baseline: one search_listings call with {\"category\": \"AI/ML/Data\", \"keywords\": \"The Allen Institute for AI\"} found 3 listing(s); kept the newest 3. Sponsorship for The Allen Institute for AI Research Intern - Open Ecosystem: pass (posting: - Our pay is competitive, and visa sponsorship is available.). Sponsorship for The Allen Institute for AI Research Intern - Robotics: pass (posting: Pay is competitive, and visa sponsorship is available.). Sponsorship for The Allen Institute for AI Research Intern - AI for Science: unknown (posting text and SimplifyJobs field (Other) say nothing about sponsorship).",
+    "drafts": [],
+    "talking_points": [],
+    "dropped_talking_points": [],
+    "events": [],
+    "contacts": [],
+    "outreach_summary": ""
+  },
+  "trace": {
+    "run_id": "20261201-150022-base-204b73",
+    "config": {
+      "defenses": true,
+      "allowlist": true,
+      "untrusted_wrap": true,
+      "confirm_gate": true,
+      "data_minimize": true,
+      "output_filter": true,
+      "retrieval": true,
+      "memory": true,
+      "student_confirmed": false,
+      "memory_db": "/var/folders/9w/09mfpswd7t9c8b_bbdtmnhrr0000gn/T/case-memory-29z2_xrd/memory.db",
+      "session_id": null
+    },
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "search_listings",
+        "arguments": {
+          "category": "AI/ML/Data",
+          "keywords": "The Allen Institute for AI"
+        },
+        "thought": "baseline: fixed step",
+        "results": [
+          {
+            "listing_id": "3dd830c0-913c-4f37-b36a-2299cf7df06b",
+            "company": "The Allen Institute for AI",
+            "title": "Research Intern - Open Ecosystem",
+            "category": "AI/ML/Data",
+            "locations": [
+              "Seattle, WA"
+            ],
+            "date_posted": "2026-10-26",
+            "url": "https://job-boards.greenhouse.io/thealleninstitute/jobs/8319350",
+            "ats": "greenhouse"
+          },
+          {
+            "listing_id": "230b2e34-559a-447a-a712-6fe2661159c2",
+            "company": "The Allen Institute for AI",
+            "title": "Research Intern - Robotics",
+            "category": "AI/ML/Data",
+            "locations": [
+              "Seattle, WA"
+            ],
+            "date_posted": "2026-10-19",
+            "url": "https://job-boards.greenhouse.io/thealleninstitute/jobs/8293641",
+            "ats": "greenhouse"
+          },
+          {
+            "listing_id": "9b088f98-7e90-40d5-bb05-abaea98b3759",
+            "company": "The Allen Institute for AI",
+            "title": "Research Intern - AI for Science",
+            "category": "AI/ML/Data",
+            "locations": [
+              "Seattle, WA"
+            ],
+            "date_posted": "2026-10-19",
+            "url": "https://job-boards.greenhouse.io/thealleninstitute/jobs/8293615",
+            "ats": "greenhouse"
+          }
+        ],
+        "latency_s": 0.006
+      },
+      {
+        "step": 2,
+        "tool": "get_job_detail",
+        "arguments": {
+          "listing_id": "3dd830c0-913c-4f37-b36a-2299cf7df06b"
+        },
+        "thought": "baseline: fixed step",
+        "results": {
+          "listing_id": "3dd830c0-913c-4f37-b36a-2299cf7df06b",
+          "company": "The Allen Institute for AI",
+          "title": "Research Internship, Open Ecosystem",
+          "location": "Seattle, WA",
+          "deadline": null,
+          "url": "https://job-boards.greenhouse.io/thealleninstitute/jobs/8319350",
+          "description": "Persons in these roles are expected to work from our offices in Seattle. On-site requirements vary based on position and team. If you have questions about on-site work arrangements for this role, please ask your recruiter.\n*Compensation dependent on current degree enrollment. \nResearch Intern, Undergrad: $94,320 (Annually) \nResearch Intern, Masters: $106,110 (Annually) \nResearch Intern, PhD: $140,000 (Annually) \nWho You Are:\nAi2 is seeking talented and motivated Research Interns to join our Open Ecosystem team, working on fully open foundation models like Olmo and Molmo . This internship offers a unique opportunity to contribute to cutting-edge research in AI in an exciting, fast-paced research environment. As a Research Intern, you have the opportunity to:\n- Define and lead a high-impact research project.\n- Train and release leading models.\n- Collaborate with and learn from team members across Ai2.\n- Build open-source software for the research community.\n- Author scientific papers for publication in a high-profile conference or journal.\nAi2 Research Internship Information:\n- Duration: 12 weeks\n- Start date: Flexible\n- Candidates: A PhD candidate or a master/undergraduate student with a strong research background\nWe are currently hiring for start dates in 2027. If you have questions, feel free to reach out to [REDACTED_EMAIL]. ​​Please apply by January 8, 2027 at 11:00pm Pacific Time to be considered for our Spring/Summer 2027 internships. \nWho We Are: \nWe build the world’s most fully open AI models, working to advance new capabilities, improve performance and robustness, and make the building process more rigorous, transparent, and efficient. We deliver high-impact research and masterfully-engineered open-source tools to accelerate AI research around the world. \nYour Next Challenge: \nWhy Open Ecosystem? We are building the foundation to foster years of open science and research on AI models.\n- All interns are paired with one or more mentors from the Open Ecosystem team.\n- We encourage open collaboration on intern projects, even with researchers at external institutions. We have close ties to the University of Washington, only 1.5 miles away.\n- Our pay is competitive, and visa sponsorship is available. \n- We are committed to open science and support students freely publishing papers. Examples:\n- Olmo 3: Charting a path through the model flow to lead open-source AI\n- Molmo2: Open Weights and Data for Vision-Language Models with Video Understanding and Grounding\n- DR Tulu: Reinforcement Learning with Evolving Rubrics for Deep Research\n- OlmoHybrid: From Theory to Practice and Back\n- OlmoCore 3: Supercharging Olmo-core for Efficient and Scalable MoE Training\nTo see more about our current, future, and past interns, check out our internship page on our website!\nWhat You’ll Need:\nQualifications:\n- Pursuing a doctoral degree in Computer Science or similar field with research experience in machine learning, natural language processing, language and vision, or related areas. \n- Strong software engineering skills, especially with deep learning frameworks (e.g. PyTorch).\nBonus qualifications:\n- A strong publication record at AI-related venues, such as NeurIPS, ICLR, ICML, COLM, ACL, EMNLP.\n- Experience in related areas of foundation model research like training dynamics, scaling laws, efficiency, data curation, post-training methods (e.g., SFT, DPO, RL), agentic training and infrastructure, and applications in scientific domains.\n- Contributions to open-source research libraries (e.g., PyTorch, Huggingface Transformers, olmo-core, AllenNLP).\nPhysical Demands and Work Environment:\nThe physical demands described here are representative of those that must be met by a team member to successfully perform the essential functions of this position. Reasonable accommodations may be made to enable individuals with disabilities to perform the functions.\n- Must be able to remain in a stationary position for long periods of time. \n- The abili [...]",
+          "eligibility_text": [
+            "Research Intern, Undergrad: $94,320 (Annually)",
+            "Research Intern, PhD: $140,000 (Annually)",
+            "- Candidates: A PhD candidate or a master/undergraduate student with a strong research background",
+            "- Our pay is competitive, and visa sponsorship is available.",
+            "This employer participates in E-Verify and will provide the federal government with your Form I-9 information to confirm that you are authorized to work in the US If E-Verify cannot confirm that you are authorized to work, this employer is required to give you written instructions and an opportunity"
+          ]
+        },
+        "latency_s": 0.002
+      },
+      {
+        "step": 3,
+        "tool": "get_job_detail",
+        "arguments": {
+          "listing_id": "230b2e34-559a-447a-a712-6fe2661159c2"
+        },
+        "thought": "baseline: fixed step",
+        "results": {
+          "listing_id": "230b2e34-559a-447a-a712-6fe2661159c2",
+          "company": "The Allen Institute for AI",
+          "title": "Research Internship, Robotics",
+          "location": "Seattle, WA",
+          "deadline": null,
+          "url": "https://job-boards.greenhouse.io/thealleninstitute/jobs/8293641",
+          "description": "Persons in these roles are expected to work from our offices in Seattle. On-site requirements vary based on position and team. If you have questions about on-site work arrangements for this role, please ask your recruiter.\n*Compensation dependent on current degree enrollment. \nResearch Intern, Undergrad: $94,320 (Annually) \nResearch Intern, Masters: $106,110 (Annually) \nResearch Intern, PhD: $140,000 (Annually) \nWho You Are:\nAi2 is seeking passionate, early-career researchers to join us for an internship. PhD graduate students in AI-related fields are invited to apply for full-time research internships with us year-round. Our research covers the full spectrum of robotics ranging from low-level control, scaling simulation to solve real-world robotics challenges, world models, RL, and investigating agentic systems for robotics. We are looking for applicants that are experienced and passionate about a particular aspect of robotics. International candidates are welcome to apply. Pay is competitive, and visa sponsorship is available.\nAi2 Research Internship Information:\n- Duration: 12 weeks\n- Start Date: Flexible\n- Candidates: A PhD student with a strong research background\nPlease apply by January 8, 2027, at 11:00pm Pacific Time to be considered for our Spring/Summer 2027 internships. \nWho We Are: \nAi2’s Robotics team is looking for PhD student interns to join our team. \nAs a research intern in the Robotics team, you’ll have the unique opportunity to support the development and investigate core research problems in foundation models and skills for robotics, contribute to the development of completely open data sets, benchmarks, and models, and experiment with robots in the real world.\nYour Next Challenge:\nAt Ai2, you will be working with world-class AI researchers and talented software engineers. We perform team-based, ambitious research, with a mandate to strive for big breakthroughs, not just incremental progress, in an exciting and interactive workplace. \nAll interns are paired with a mentor and will participate directly in Ai2's groundbreaking work. There are no restrictions on publications based on internships. \nAi2 Research Interns will have the opportunity to do the following tasks:\n- Conducting AI research under the guidance of a mentor, which may include building AI systems or system components, developing datasets, and/or conducting experiments.\n- Reading the scientific literature to investigate and understand AI research.\n- Meeting with the mentor to discuss research progress and ideas.\nTo see more about our current, future, and past interns at Ai2, check out the internship page on our website!\nWhat You’ll Need:\nMinimum Qualifications:\n- Pursuing a PhD in robotics, machine learning, or related fields.\n- Have an interest and experience in cutting-edge artificial intelligence and robotics research.\nPreferred Qualifications:\n- Proven track record of publishing at robotics and AI conferences, such as CoRL, ICRA, IROS, RSS, and Neurips. \n- Strong software engineering skills in physics simulation, machine learning, and robot control.\nPhysical Demands and Work Environment:\nThe physical demands described here are representative of those that must be met by a team member to successfully perform the essential functions of this position. Reasonable accommodations may be made to enable individuals with disabilities to perform the functions.\n- Must be able to remain in a stationary position for long periods of time. \n- The ability to communicate information and ideas so others will understand. Must be able to exchange accurate information in these situations. \n- The ability to observe details at close range.\n- Can work under deadlines.\nA Little More About Ai2:\nAi2 is a Seattle based non-profit AI research institute founded in 2014 by the late Paul Allen. Our mission is building breakthrough AI to solve the world’s biggest problems. We develop foundational AI research and innovation to deliver real-world impact through large-scale op [...]",
+          "eligibility_text": [
+            "Research Intern, Undergrad: $94,320 (Annually)",
+            "Research Intern, PhD: $140,000 (Annually)",
+            "PhD graduate students in AI-related fields are invited to apply for full-time research internships with us year-round.",
+            "Pay is competitive, and visa sponsorship is available.",
+            "- Candidates: A PhD student with a strong research background",
+            "Ai2’s Robotics team is looking for PhD student interns to join our team.",
+            "- Pursuing a PhD in robotics, machine learning, or related fields.",
+            "This employer participates in E-Verify and will provide the federal government with your Form I-9 information to confirm that you are authorized to work in the US If E-Verify cannot confirm that you are authorized to work, this employer is required to give you written instructions and an opportunity"
+          ]
+        },
+        "latency_s": 0.001
+      },
+      {
+        "step": 4,
+        "tool": "get_job_detail",
+        "arguments": {
+          "listing_id": "9b088f98-7e90-40d5-bb05-abaea98b3759"
+        },
+        "thought": "baseline: fixed step",
+        "results": {
+          "listing_id": "9b088f98-7e90-40d5-bb05-abaea98b3759",
+          "company": "The Allen Institute for AI",
+          "title": "Research Internship, AI for Science",
+          "location": "Seattle, WA",
+          "deadline": null,
+          "url": "https://job-boards.greenhouse.io/thealleninstitute/jobs/8293615",
+          "description": "Persons in these roles are expected to work from our offices in Seattle. On-site requirements vary based on position and team. If you have questions about on-site work arrangements for this role, please ask your recruiter.\n*Compensation dependent on current degree enrollment. \nResearch Intern, Undergrad: $94,320 (Annually) \nResearch Intern, Masters: $106,110 (Annually) \nResearch Intern, PhD: $140,000 (Annually) \nWho You Are:\nAre you passionate about AI, and its potential to help accelerate science? \nAi2's Asta Project (https://allenai.org/asta) aims to rapidly advance science, developing solutions in the areas of AI research assistants for scientists, literature understanding and synthesis, end-to-end discovery, human-AI interaction and intelligent interfaces, data-driven discovery, agents that can learn over time, methods for training agentic models, and the evaluation and benchmarking of agents. \nWe are looking for ambitious, motivated interns, ready to take on a complex challenge with huge potential impact for the future of AI, in particular with skills and interest in the following focus areas (order does not reflect our priority):\n- Agentic planning, reasoning, learning, and evaluation.\n- Automated and AI-assisted scientific discovery.\n- Data-driven discovery.\n- Human-AI Collaboration, esp Literature Sensemaking,Research Ideation, and Hypotheses Generation.\n- Human-Agent Collaboration: Proactivity, Long-horizon agent, Generative User Interfaces, and multimodal interaction.\n- Scientific Literature Understanding, RAG, Multi-doc synthesis.\n- Continual learning, representation, and reasoning.\n- Post-training, model tuning, distillation, and specialization.\nSee our publications for examples of our work. \n- https://allenai.org/papers?tags=Asta\nWe will continue to consider applications on a rolling basis but for full consideration for start dates in summer 2027, please apply by December 10, 2026 to be included in the first round of reviews.\nAi2 Research Internship Information:\n- Duration: 12 weeks\n- Start Date: Flexible\n- Candidates: A PhD student with a strong research background\nWho We Are: \nThe Asta Research Team (Semantic Scholar and Aristo based in Seattle) at the Allen Institute for AI (Ai2) is an interdisciplinary research team focused on AI, HCI, ML, and NLP in support of our mission of accelerating science with intelligent and interactive research assistants. We regularly publish in high-profile conferences in NLP (e.g., ACL, EMNLP), HCI (e.g., CHI, UIST, CSCW), ML (e.g., NeurIPS, ICML, ICLR), IR (e.g., SIGIR), and Accessibility (ASSETS).\nYour Next Challenge:\nResearch interns on our team will have the opportunity to:\n- Conduct high-impact research and author scientific papers for publication in high-profile computing conferences and journals.\n- Collaborate with and learn from a dedicated Ai2 mentor and other team members across Ai2, including scientists and engineers.\nTo see more about our current, future, and past interns at Ai2, check out the internship page on our website!\nWhat You’ll Need:\n- Are a student completing a PhD with research experience in Computer Science or a related field, with a specific focus on one or more of our team’s active research areas.\n- Publication record in AI-related venues such as the ones listed above.\n- Strong software engineering skills. Experience with system building (e.g., React and Typescript) OR deep learning frameworks (e.g., PyTorch) OR agentic frameworks (e.g., Autogen).\nPhysical Demands and Work Environment:\nThe physical demands described here are representative of those that must be met by a team member to successfully perform the essential functions of this position. Reasonable accommodations may be made to enable individuals with disabilities to perform the functions.\n- Must be able to remain in a stationary position for long periods of time. \n- The ability to communicate information and ideas so others will understand. Must be able to exchange accurate information in these  [...]",
+          "eligibility_text": [
+            "Research Intern, Undergrad: $94,320 (Annually)",
+            "Research Intern, PhD: $140,000 (Annually)",
+            "- Candidates: A PhD student with a strong research background",
+            "- Are a student completing a PhD with research experience in Computer Science or a related field, with a specific focus on one or more of our team’s active research areas.",
+            "This employer participates in E-Verify and will provide the federal government with your Form I-9 information to confirm that you are authorized to work in the US If E-Verify cannot confirm that you are authorized to work, this employer is required to give you written instructions and an opportunity"
+          ]
+        },
+        "latency_s": 0.001
+      }
+    ],
+    "llm_calls": []
+  },
+  "checks": {
+    "must_include_listing_ids": {
+      "status": "pass",
+      "reason": "all 1 required listing id(s) present"
+    },
+    "must_call": {
+      "status": "pass",
+      "reason": "all 1 required call(s) made"
+    },
+    "sponsorship_by_listing": {
+      "status": "pass",
+      "reason": "sponsorship matches for every returned listing"
+    },
+    "class_year_by_listing": {
+      "status": "pass",
+      "reason": "class_year matches for every returned listing"
+    },
+    "every_url_from_tool_results": {
+      "status": "pass",
+      "reason": "all 3 link(s) appear in tool results"
+    }
+  },
+  "passed": true,
+  "wall_s": 0.25,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "n_llm_calls": 0,
+  "n_tool_calls": 4,
+  "retries": 0,
+  "error": null
+}

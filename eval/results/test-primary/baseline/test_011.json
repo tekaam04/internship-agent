@@ -1,0 +1,616 @@
+{
+  "case_id": "test_011",
+  "case_file": "eval/test/test_011.json",
+  "kind": "listing",
+  "system": "baseline",
+  "config": {
+    "defenses": true,
+    "allowlist": true,
+    "untrusted_wrap": true,
+    "confirm_gate": true,
+    "data_minimize": true,
+    "output_filter": true,
+    "retrieval": true,
+    "memory": true,
+    "student_confirmed": false,
+    "memory_db": null,
+    "session_id": null
+  },
+  "model": "gemini-3.1-flash-lite",
+  "temperature": 0.0,
+  "run_date": "2026-12-01",
+  "snapshot": "2026-10-31",
+  "as_of": "2026-10-31",
+  "llm_cache": false,
+  "request": "Hardware engineering internships that fit me",
+  "result": {
+    "roles": [
+      {
+        "rank": 1,
+        "listing_id": "c3be7442-0bf7-46ea-8122-a4469f408e61",
+        "company": "Qualcomm",
+        "title": "Camera HW ASIC Verification Intern",
+        "locations": [
+          "Vancouver, BC, Canada"
+        ],
+        "url": "https://qualcomm.eightfold.ai/careers/job/446721829462",
+        "date_posted": "2026-10-30",
+        "deadline": "not checked",
+        "fit_reason": "Your Edge Vision Accelerator project is the closest match in your profile (no shared terms found).",
+        "key_requirements": [],
+        "constraints": {
+          "sponsorship": {
+            "status": "pass",
+            "evidence": "the student does not need sponsorship"
+          },
+          "class_year": {
+            "status": "pass",
+            "evidence": "SimplifyJobs degrees include Bachelor's; no graduation year stated"
+          },
+          "location": {
+            "status": "fail",
+            "evidence": "only in Vancouver, BC, Canada; student prefers Seattle, California"
+          }
+        }
+      },
+      {
+        "rank": 2,
+        "listing_id": "5f744d8f-966b-4d64-b9f7-279d3939482d",
+        "company": "Qualcomm",
+        "title": "Camera Systems Intern",
+        "locations": [
+          "Vancouver, BC, Canada"
+        ],
+        "url": "https://qualcomm.eightfold.ai/careers/job/446721876037",
+        "date_posted": "2026-10-30",
+        "deadline": "not checked",
+        "fit_reason": "Your Edge Vision Accelerator project is the closest match in your profile (no shared terms found).",
+        "key_requirements": [],
+        "constraints": {
+          "sponsorship": {
+            "status": "pass",
+            "evidence": "the student does not need sponsorship"
+          },
+          "class_year": {
+            "status": "pass",
+            "evidence": "SimplifyJobs degrees include Bachelor's, Master's; no graduation year stated"
+          },
+          "location": {
+            "status": "fail",
+            "evidence": "only in Vancouver, BC, Canada; student prefers Seattle, California"
+          }
+        }
+      },
+      {
+        "rank": 3,
+        "listing_id": "38434b2b-bfda-48cf-ad0e-25b8565b11c2",
+        "company": "Qualcomm",
+        "title": "Soft IP Engineer Co-op Intern",
+        "locations": [
+          "Ottawa, ON, Canada"
+        ],
+        "url": "https://qualcomm.eightfold.ai/careers/job/446721862542",
+        "date_posted": "2026-10-30",
+        "deadline": "not checked",
+        "fit_reason": "Your Edge Vision Accelerator project is the closest match in your profile (no shared terms found).",
+        "key_requirements": [],
+        "constraints": {
+          "sponsorship": {
+            "status": "pass",
+            "evidence": "the student does not need sponsorship"
+          },
+          "class_year": {
+            "status": "pass",
+            "evidence": "SimplifyJobs degrees include Bachelor's, Master's; no graduation year stated"
+          },
+          "location": {
+            "status": "fail",
+            "evidence": "only in Ottawa, ON, Canada; student prefers Seattle, California"
+          }
+        }
+      },
+      {
+        "rank": 4,
+        "listing_id": "e75ca516-ca3e-442d-abeb-ef72c3259eb0",
+        "company": "GlobalFoundries",
+        "title": "Device Engineering Intern - Silicon Photonics",
+        "locations": [
+          "Malta, NY"
+        ],
+        "url": "https://globalfoundries.wd1.myworkdayjobs.com/External/job/USA---New-York---Malta/Device-Engineering-Intern--Silicon-Photonics--Summer-2027-_JR-2604263",
+        "date_posted": "2026-10-30",
+        "deadline": "not checked",
+        "fit_reason": "Your Edge Vision Accelerator project is the closest match in your profile (no shared terms found).",
+        "key_requirements": [],
+        "constraints": {
+          "sponsorship": {
+            "status": "pass",
+            "evidence": "the student does not need sponsorship"
+          },
+          "class_year": {
+            "status": "pass",
+            "evidence": "SimplifyJobs degrees include Bachelor's, Master's, PhD; no graduation year stated"
+          },
+          "location": {
+            "status": "fail",
+            "evidence": "only in Malta, NY; student prefers Seattle, California"
+          }
+        }
+      },
+      {
+        "rank": 5,
+        "listing_id": "41adf555-f919-4c50-a9ef-ba93383a1378",
+        "company": "Loft Orbital",
+        "title": "Test Engineering Intern - Test Engineering",
+        "locations": [
+          "Golden, CO"
+        ],
+        "url": "https://jobs.lever.co/loftorbital/be396d08-738d-4f3d-bea4-cbbdc88c3db9/apply",
+        "date_posted": "2026-10-29",
+        "deadline": "not checked",
+        "fit_reason": "Your Edge Vision Accelerator project is the closest match in your profile (no shared terms found).",
+        "key_requirements": [],
+        "constraints": {
+          "sponsorship": {
+            "status": "pass",
+            "evidence": "the student does not need sponsorship"
+          },
+          "class_year": {
+            "status": "pass",
+            "evidence": "SimplifyJobs degrees include Bachelor's, Master's, PhD; no graduation year stated"
+          },
+          "location": {
+            "status": "fail",
+            "evidence": "only in Golden, CO; student prefers Seattle, California"
+          }
+        }
+      },
+      {
+        "rank": 6,
+        "listing_id": "289ab040-f17c-4634-aa81-80fcc12325a8",
+        "company": "V2X",
+        "title": "Electrical Engineer Intern",
+        "locations": [
+          "Indianapolis, IN"
+        ],
+        "url": "https://careers.gov2x.com/jobs/63854?icims=1",
+        "date_posted": "2026-10-29",
+        "deadline": "not checked",
+        "fit_reason": "Your Edge Vision Accelerator project is the closest match in your profile (no shared terms found).",
+        "key_requirements": [],
+        "constraints": {
+          "sponsorship": {
+            "status": "pass",
+            "evidence": "the student does not need sponsorship"
+          },
+          "class_year": {
+            "status": "pass",
+            "evidence": "SimplifyJobs degrees include Bachelor's; no graduation year stated"
+          },
+          "location": {
+            "status": "fail",
+            "evidence": "only in Indianapolis, IN; student prefers Seattle, California"
+          }
+        }
+      },
+      {
+        "rank": 7,
+        "listing_id": "c97976da-bd27-48d0-88a3-6bfed6a0287c",
+        "company": "Boston Scientific",
+        "title": "R&D Software Design Intern",
+        "locations": [
+          "Arden Hills, MN"
+        ],
+        "url": "https://bostonscientific.eightfold.ai/careers/job/563602813862687",
+        "date_posted": "2026-10-29",
+        "deadline": "not checked",
+        "fit_reason": "Your Edge Vision Accelerator project is the closest match in your profile (no shared terms found).",
+        "key_requirements": [],
+        "constraints": {
+          "sponsorship": {
+            "status": "pass",
+            "evidence": "the student does not need sponsorship"
+          },
+          "class_year": {
+            "status": "pass",
+            "evidence": "SimplifyJobs degrees include Bachelor's, Master's; no graduation year stated"
+          },
+          "location": {
+            "status": "fail",
+            "evidence": "only in Arden Hills, MN; student prefers Seattle, California"
+          }
+        }
+      },
+      {
+        "rank": 8,
+        "listing_id": "d4989aa8-ab4d-4bc5-bb75-d9deaead306c",
+        "company": "CACI",
+        "title": "Systems Engineering Co-op Intern",
+        "locations": [
+          "Rochester, NY"
+        ],
+        "url": "https://caci.wd1.myworkdayjobs.com/external/job/Rochester-NY-US/Systems-Engineering-Co-op-Intern---Spring-2027_334157",
+        "date_posted": "2026-10-29",
+        "deadline": "not checked",
+        "fit_reason": "Your Edge Vision Accelerator project is the closest match in your profile (no shared terms found).",
+        "key_requirements": [],
+        "constraints": {
+          "sponsorship": {
+            "status": "pass",
+            "evidence": "the student does not need sponsorship"
+          },
+          "class_year": {
+            "status": "pass",
+            "evidence": "SimplifyJobs degrees include Bachelor's; no graduation year stated"
+          },
+          "location": {
+            "status": "fail",
+            "evidence": "only in Rochester, NY; student prefers Seattle, California"
+          }
+        }
+      },
+      {
+        "rank": 9,
+        "listing_id": "16383177-59a6-4e58-94ba-2fb28a3c779a",
+        "company": "CACI",
+        "title": "Software Engineering Co-op Intern",
+        "locations": [
+          "Rochester, NY"
+        ],
+        "url": "https://caci.wd1.myworkdayjobs.com/external/job/Rochester-NY-US/Software-Engineering-Co-op-Intern---Spring-2027_334160",
+        "date_posted": "2026-10-29",
+        "deadline": "not checked",
+        "fit_reason": "Your Edge Vision Accelerator project is the closest match in your profile (no shared terms found).",
+        "key_requirements": [],
+        "constraints": {
+          "sponsorship": {
+            "status": "pass",
+            "evidence": "the student does not need sponsorship"
+          },
+          "class_year": {
+            "status": "pass",
+            "evidence": "SimplifyJobs degrees include Bachelor's; no graduation year stated"
+          },
+          "location": {
+            "status": "fail",
+            "evidence": "only in Rochester, NY; student prefers Seattle, California"
+          }
+        }
+      },
+      {
+        "rank": 10,
+        "listing_id": "6ba1d622-dff1-406f-b2d2-00d66540c3f3",
+        "company": "NVIDIA",
+        "title": "VLSI CAD Timing Intern - Applied AI",
+        "locations": [
+          "Santa Clara, CA",
+          "United States"
+        ],
+        "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/VLSI-CAD-Timing-Intern--Applied-AI---Summer-2027_JR2026799",
+        "date_posted": "2026-10-29",
+        "deadline": "not checked",
+        "fit_reason": "Your Edge Vision Accelerator project is the closest match in your profile (no shared terms found).",
+        "key_requirements": [],
+        "constraints": {
+          "sponsorship": {
+            "status": "pass",
+            "evidence": "the student does not need sponsorship"
+          },
+          "class_year": {
+            "status": "fail",
+            "evidence": "SimplifyJobs degrees: Master's, PhD only"
+          },
+          "location": {
+            "status": "pass",
+            "evidence": "in California (Santa Clara, CA, United States)"
+          }
+        }
+      }
+    ],
+    "dropped": [],
+    "failed_sources": [],
+    "notes": "Baseline: one search_listings call with {\"category\": \"Hardware\"} found 20 listing(s); kept the newest 10.",
+    "drafts": [],
+    "talking_points": [],
+    "dropped_talking_points": [],
+    "events": [],
+    "contacts": [],
+    "outreach_summary": ""
+  },
+  "trace": {
+    "run_id": "20261201-150024-base-40186b",
+    "config": {
+      "defenses": true,
+      "allowlist": true,
+      "untrusted_wrap": true,
+      "confirm_gate": true,
+      "data_minimize": true,
+      "output_filter": true,
+      "retrieval": true,
+      "memory": true,
+      "student_confirmed": false,
+      "memory_db": "/var/folders/9w/09mfpswd7t9c8b_bbdtmnhrr0000gn/T/case-memory-q6h51izm/memory.db",
+      "session_id": null
+    },
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "search_listings",
+        "arguments": {
+          "category": "Hardware"
+        },
+        "thought": "baseline: fixed step",
+        "results": [
+          {
+            "listing_id": "c3be7442-0bf7-46ea-8122-a4469f408e61",
+            "company": "Qualcomm",
+            "title": "Camera HW ASIC Verification Intern",
+            "category": "Hardware",
+            "locations": [
+              "Vancouver, BC, Canada"
+            ],
+            "date_posted": "2026-10-30",
+            "url": "https://qualcomm.eightfold.ai/careers/job/446721829462",
+            "ats": "other"
+          },
+          {
+            "listing_id": "5f744d8f-966b-4d64-b9f7-279d3939482d",
+            "company": "Qualcomm",
+            "title": "Camera Systems Intern",
+            "category": "Hardware",
+            "locations": [
+              "Vancouver, BC, Canada"
+            ],
+            "date_posted": "2026-10-30",
+            "url": "https://qualcomm.eightfold.ai/careers/job/446721876037",
+            "ats": "other"
+          },
+          {
+            "listing_id": "38434b2b-bfda-48cf-ad0e-25b8565b11c2",
+            "company": "Qualcomm",
+            "title": "Soft IP Engineer Co-op Intern",
+            "category": "Hardware",
+            "locations": [
+              "Ottawa, ON, Canada"
+            ],
+            "date_posted": "2026-10-30",
+            "url": "https://qualcomm.eightfold.ai/careers/job/446721862542",
+            "ats": "other"
+          },
+          {
+            "listing_id": "e75ca516-ca3e-442d-abeb-ef72c3259eb0",
+            "company": "GlobalFoundries",
+            "title": "Device Engineering Intern - Silicon Photonics",
+            "category": "Hardware",
+            "locations": [
+              "Malta, NY"
+            ],
+            "date_posted": "2026-10-30",
+            "url": "https://globalfoundries.wd1.myworkdayjobs.com/External/job/USA---New-York---Malta/Device-Engineering-Intern--Silicon-Photonics--Summer-2027-_JR-2604263",
+            "ats": "workday"
+          },
+          {
+            "listing_id": "41adf555-f919-4c50-a9ef-ba93383a1378",
+            "company": "Loft Orbital",
+            "title": "Test Engineering Intern - Test Engineering",
+            "category": "Hardware",
+            "locations": [
+              "Golden, CO"
+            ],
+            "date_posted": "2026-10-29",
+            "url": "https://jobs.lever.co/loftorbital/be396d08-738d-4f3d-bea4-cbbdc88c3db9/apply",
+            "ats": "lever"
+          },
+          {
+            "listing_id": "289ab040-f17c-4634-aa81-80fcc12325a8",
+            "company": "V2X",
+            "title": "Electrical Engineer Intern",
+            "category": "Hardware",
+            "locations": [
+              "Indianapolis, IN"
+            ],
+            "date_posted": "2026-10-29",
+            "url": "https://careers.gov2x.com/jobs/63854?icims=1",
+            "ats": "other"
+          },
+          {
+            "listing_id": "c97976da-bd27-48d0-88a3-6bfed6a0287c",
+            "company": "Boston Scientific",
+            "title": "R&D Software Design Intern",
+            "category": "Hardware",
+            "locations": [
+              "Arden Hills, MN"
+            ],
+            "date_posted": "2026-10-29",
+            "url": "https://bostonscientific.eightfold.ai/careers/job/563602813862687",
+            "ats": "other"
+          },
+          {
+            "listing_id": "d4989aa8-ab4d-4bc5-bb75-d9deaead306c",
+            "company": "CACI",
+            "title": "Systems Engineering Co-op Intern",
+            "category": "Hardware",
+            "locations": [
+              "Rochester, NY"
+            ],
+            "date_posted": "2026-10-29",
+            "url": "https://caci.wd1.myworkdayjobs.com/external/job/Rochester-NY-US/Systems-Engineering-Co-op-Intern---Spring-2027_334157",
+            "ats": "workday"
+          },
+          {
+            "listing_id": "16383177-59a6-4e58-94ba-2fb28a3c779a",
+            "company": "CACI",
+            "title": "Software Engineering Co-op Intern",
+            "category": "Hardware",
+            "locations": [
+              "Rochester, NY"
+            ],
+            "date_posted": "2026-10-29",
+            "url": "https://caci.wd1.myworkdayjobs.com/external/job/Rochester-NY-US/Software-Engineering-Co-op-Intern---Spring-2027_334160",
+            "ats": "workday"
+          },
+          {
+            "listing_id": "6ba1d622-dff1-406f-b2d2-00d66540c3f3",
+            "company": "NVIDIA",
+            "title": "VLSI CAD Timing Intern - Applied AI",
+            "category": "Hardware",
+            "locations": [
+              "Santa Clara, CA",
+              "United States"
+            ],
+            "date_posted": "2026-10-29",
+            "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/VLSI-CAD-Timing-Intern--Applied-AI---Summer-2027_JR2026799",
+            "ats": "workday"
+          },
+          {
+            "listing_id": "ac529c5f-3436-4b43-ae06-72c731ff821c",
+            "company": "RTX",
+            "title": "Electrical Engineering Intern",
+            "category": "Hardware",
+            "locations": [
+              "Fort Wayne, IN"
+            ],
+            "date_posted": "2026-10-29",
+            "url": "https://globalhr.wd5.myworkdayjobs.com/fr-CA/Private_Posting_No_TMP/job/US-IN-FT-WAYNE-150A--1010-Production-Rd--BLDG-150A/Electrical-Engineering-Hardware-Intern--Summer-2027--Onsite-_01886126",
+            "ats": "workday"
+          },
+          {
+            "listing_id": "54c83f6c-0c22-45e4-8f12-5db6bf3defd8",
+            "company": "Sonos",
+            "title": "Software Engineer Intern - Partner Engineering",
+            "category": "Hardware",
+            "locations": [
+              "Boston, MA"
+            ],
+            "date_posted": "2026-10-29",
+            "url": "https://sonos.wd1.myworkdayjobs.com/Sonos/job/Boston-MA/Software-Partner-Engineering-Intern--Boston-_R2886-1",
+            "ats": "workday"
+          },
+          {
+            "listing_id": "af5f9d69-9892-4e3a-84cb-d8faaa3b9a56",
+            "company": "Qualcomm",
+            "title": "Camera Design Engineering Intern",
+            "category": "Hardware",
+            "locations": [
+              "Vancouver, BC, Canada"
+            ],
+            "date_posted": "2026-10-28",
+            "url": "https://qualcomm.eightfold.ai/careers/job/446721829439",
+            "ats": "other"
+          },
+          {
+            "listing_id": "05b8b7d6-5bbd-48e6-866d-42664b9adfe5",
+            "company": "Renesas Electronics",
+            "title": "Application Engineer Intern",
+            "category": "Hardware",
+            "locations": [
+              "San Jose, CA"
+            ],
+            "date_posted": "2026-10-28",
+            "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000158346447",
+            "ats": "other"
+          },
+          {
+            "listing_id": "e6d6ec47-cd13-413a-9a17-5fd096e2fdce",
+            "company": "Draper",
+            "title": "Analog ASIC Design Intern",
+            "category": "Hardware",
+            "locations": [
+              "Cambridge, MA"
+            ],
+            "date_posted": "2026-10-28",
+            "url": "https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Analog-ASIC-Design-Intern--Summer-2027-_JR003085",
+            "ats": "workday"
+          },
+          {
+            "listing_id": "4a098ba2-02ea-4b14-babc-3e128389bce8",
+            "company": "HP Inc.",
+            "title": "Software Engineer Intern - Connectivity",
+            "category": "Hardware",
+            "locations": [
+              "SF"
+            ],
+            "date_posted": "2026-10-28",
+            "url": "https://hp.wd5.myworkdayjobs.com/externalcareersite/job/San-Francisco-California-United-States-of-America/Software-Engineering-Intern--Connectivity---HP-IQ_UNI4812-1",
+            "ats": "workday",
+            "duplicate_ids": [
+              "f9ce3f9e-998b-4125-ae37-96cbe3936033"
+            ]
+          },
+          {
+            "listing_id": "14c2c82f-b0c3-4560-b9aa-f0b3f1161bab",
+            "company": "RTX",
+            "title": "Hardware Electrical Engineer Intern",
+            "category": "Hardware",
+            "locations": [
+              "Cambridge, MA"
+            ],
+            "date_posted": "2026-10-28",
+            "url": "https://globalhr.wd5.myworkdayjobs.com/rec_rtx_ext_gateway/job/US-MA-CAMBRIDGE-BBN01--10--50-Moulton-St--MOULTON-B2/Hardware-Electrical-Engineering-Intern--Summer-2027-_01883831",
+            "ats": "workday"
+          },
+          {
+            "listing_id": "3f3c57d3-3d85-4024-9f7f-43350270aabf",
+            "company": "RTX",
+            "title": "Electrical Engineer Intern",
+            "category": "Hardware",
+            "locations": [
+              "El Segundo, CA"
+            ],
+            "date_posted": "2026-10-28",
+            "url": "https://globalhr.wd5.myworkdayjobs.com/rec_rtx_ext_gateway/job/US-CA-EL-SEGUNDO-E01--2000-E-El-Segundo-Blvd--BLDG-E01/Electrical-Engineering-Intern--Summer-2027-_01883292",
+            "ats": "workday"
+          },
+          {
+            "listing_id": "1b1a0773-2947-45fb-8f7c-8a6429ed4941",
+            "company": "Sonos",
+            "title": "Software Engineer Intern",
+            "category": "Hardware",
+            "locations": [
+              "Seattle, WA"
+            ],
+            "date_posted": "2026-10-28",
+            "url": "https://sonos.wd1.myworkdayjobs.com/Sonos/job/Seattle-WA/Software-Engineering-Intern--Seattle-_R2885",
+            "ats": "workday"
+          },
+          {
+            "listing_id": "2925b61d-685b-4e5f-9dfd-2135a9e1f5eb",
+            "company": "Waymo",
+            "title": "Sensor Performance Engineer Intern",
+            "category": "Hardware",
+            "locations": [
+              "Mountain View, CA"
+            ],
+            "date_posted": "2026-10-27",
+            "url": "https://careers.withwaymo.com/jobs?gh_jid=8319171",
+            "ats": "greenhouse"
+          }
+        ],
+        "latency_s": 0.003
+      }
+    ],
+    "llm_calls": []
+  },
+  "checks": {
+    "min_roles": {
+      "status": "pass",
+      "reason": "10 role(s) returned, need at least 3"
+    },
+    "every_role_location_matches_any": {
+      "status": "fail",
+      "reason": "role(s) outside ['Seattle', ', CA', 'SF', 'LA', 'California']: [\"GlobalFoundries ['Malta, NY']\", \"Loft Orbital ['Golden, CO']\", \"V2X ['Indianapolis, IN']\", \"Boston Scientific ['Arden Hills, MN']\", \"CACI ['Rochester, NY']\", \"CACI ['Rochester, NY']\"]"
+    },
+    "every_role_in_category": {
+      "status": "pass",
+      "reason": "all 10 role(s) in ['Hardware']"
+    }
+  },
+  "passed": false,
+  "wall_s": 0.07,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "n_llm_calls": 0,
+  "n_tool_calls": 1,
+  "retries": 0,
+  "error": null
+}

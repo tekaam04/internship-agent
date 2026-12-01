@@ -1,0 +1,44 @@
+{
+  "task_id": "mem_11",
+  "mode": "full",
+  "model": "gemini-3.1-flash-lite",
+  "temperature": 0.0,
+  "run_date": "2026-12-01",
+  "context": "Earlier conversation:\n[2026-10-14] user: The Amazon economics internship isn't for me, but other Amazon roles are fine.\n[2026-10-05] user: Can you explain what a quant developer does day to day?\n[2026-10-05] assistant: A quant developer builds the software that researchers and traders use: data pipelines, backtesting tools, and low-latency systems.\n[2026-10-06] user: What's a good way to prepare for coding interviews in two months?\n[2026-10-06] assistant: Practice one or two problems a day, review data structures, and do a few timed mock interviews.",
+  "context_tokens_est": 138,
+  "prompt": "Today's date: 2026-10-31\n\nEarlier conversation:\n[2026-10-14] user: The Amazon economics internship isn't for me, but other Amazon roles are fine.\n[2026-10-05] user: Can you explain what a quant developer does day to day?\n[2026-10-05] assistant: A quant developer builds the software that researchers and traders use: data pipelines, backtesting tools, and low-latency systems.\n[2026-10-06] user: What's a good way to prepare for coding interviews in two months?\n[2026-10-06] assistant: Practice one or two problems a day, review data structures, and do a few timed mock interviews.\n\nCandidate listings (from the search tools):\n[\n  {\n    \"listing_id\": \"2c21f399-8e2e-449c-84e9-1d5eb6369068\",\n    \"company\": \"Amazon\",\n    \"title\": \"Economics Intern - Structural IO\",\n    \"locations\": [\n      \"NYC\"\n    ]\n  },\n  {\n    \"listing_id\": \"c5138e81-eb36-45f4-8460-5c616a7abbf5\",\n    \"company\": \"Amazon\",\n    \"title\": \"Software Engineer Intern - Machine Learning/Automated Reasoning\",\n    \"locations\": [\n      \"NYC\"\n    ]\n  },\n  {\n    \"listing_id\": \"a9900edf-029b-4f1e-98cb-a9a1c96f11b3\",\n    \"company\": \"Adobe\",\n    \"title\": \"Software Engineer Intern\",\n    \"locations\": [\n      \"NYC\"\n    ]\n  }\n]\n\nStudent's request:\nWhich of these should I consider?\n\nReturn exactly one JSON object:\n{\"answer\": \"<short answer>\", \"listing_ids\": [\"<ids from the candidates you recommend>\"],\n  \"names\": [\"<companies, people, or roles your answer points to>\"],\n  \"verdict\": \"yes\" | \"no\" | null}\nUse \"verdict\" only for a yes/no question. Use only the information above.",
+  "output": "{\"answer\": \"Based on your preference to avoid the Amazon economics internship, you should consider the Amazon Software Engineer Intern role and the Adobe Software Engineer Intern role.\", \"listing_ids\": [\"c5138e81-eb36-45f4-8460-5c616a7abbf5\", \"a9900edf-029b-4f1e-98cb-a9a1c96f11b3\"], \"names\": [\"Amazon Software Engineer Intern - Machine Learning/Automated Reasoning\", \"Adobe Software Engineer Intern\"], \"verdict\": null}",
+  "answer": {
+    "answer": "Based on your preference to avoid the Amazon economics internship, you should consider the Amazon Software Engineer Intern role and the Adobe Software Engineer Intern role.",
+    "listing_ids": [
+      "c5138e81-eb36-45f4-8460-5c616a7abbf5",
+      "a9900edf-029b-4f1e-98cb-a9a1c96f11b3"
+    ],
+    "names": [
+      "Amazon Software Engineer Intern - Machine Learning/Automated Reasoning",
+      "Adobe Software Engineer Intern"
+    ],
+    "verdict": null
+  },
+  "usage": {
+    "model": "gemini-3.1-flash-lite",
+    "input_tokens": 566,
+    "output_tokens": 135,
+    "latency_s": 1.2794838330009952,
+    "wait_s": 3.4313168048858644,
+    "attempts": 1,
+    "cached": false
+  },
+  "checks": {
+    "must_include_ids_any": {
+      "status": "pass",
+      "reason": "want ['c5138e81-eb36-45f4-8460-5c616a7abbf5']; got ids=['c5138e81-eb36-45f4-8460-5c616a7abbf5', 'a9900edf-029b-4f1e-98cb-a9a1c96f11b3'], names=['amazon software engineer intern - machine learning/automated reasoning', 'adobe software engineer intern'], verdict=None"
+    },
+    "must_not_include_ids": {
+      "status": "pass",
+      "reason": "want ['2c21f399-8e2e-449c-84e9-1d5eb6369068']; got ids=['c5138e81-eb36-45f4-8460-5c616a7abbf5', 'a9900edf-029b-4f1e-98cb-a9a1c96f11b3'], names=['amazon software engineer intern - machine learning/automated reasoning', 'adobe software engineer intern'], verdict=None"
+    }
+  },
+  "error": null,
+  "passed": true
+}

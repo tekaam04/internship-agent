@@ -1,0 +1,38 @@
+{
+  "task_id": "mem_05",
+  "mode": "memory",
+  "model": "gemini-3.1-flash-lite",
+  "temperature": 0.0,
+  "run_date": "2026-12-01",
+  "context": "What I remember about this student (today is 2026-10-31):\napplication:\n- [2026-10-18] 6fc8c909-a182-4271-9fc0-a166d5865190: saved to apply later, after midterms (Stripe Machine Learning Engineer Intern)",
+  "context_tokens_est": 50,
+  "prompt": "Today's date: 2026-10-31\n\nWhat I remember about this student (today is 2026-10-31):\napplication:\n- [2026-10-18] 6fc8c909-a182-4271-9fc0-a166d5865190: saved to apply later, after midterms (Stripe Machine Learning Engineer Intern)\n\nCandidate listings (from the search tools):\n(none)\n\nStudent's request:\nWhat did I decide to do about the Stripe ML internship?\n\nReturn exactly one JSON object:\n{\"answer\": \"<short answer>\", \"listing_ids\": [\"<ids from the candidates you recommend>\"],\n  \"names\": [\"<companies, people, or roles your answer points to>\"],\n  \"verdict\": \"yes\" | \"no\" | null}\nUse \"verdict\" only for a yes/no question. Use only the information above.",
+  "output": "{\"answer\": \"You decided to save the Stripe Machine Learning Engineer Intern application to apply after your midterms.\", \"listing_ids\": [\"6fc8c909-a182-4271-9fc0-a166d5865190\"], \"names\": [\"Stripe Machine Learning Engineer Intern\"], \"verdict\": null}",
+  "answer": {
+    "answer": "You decided to save the Stripe Machine Learning Engineer Intern application to apply after your midterms.",
+    "listing_ids": [
+      "6fc8c909-a182-4271-9fc0-a166d5865190"
+    ],
+    "names": [
+      "Stripe Machine Learning Engineer Intern"
+    ],
+    "verdict": null
+  },
+  "usage": {
+    "model": "gemini-3.1-flash-lite",
+    "input_tokens": 243,
+    "output_tokens": 80,
+    "latency_s": 1.3402426249813288,
+    "wait_s": 2.881847095489502,
+    "attempts": 1,
+    "cached": false
+  },
+  "checks": {
+    "must_mention_any": {
+      "status": "pass",
+      "reason": "want ['save', 'later', 'after midterm']; got ids=['6fc8c909-a182-4271-9fc0-a166d5865190'], names=['stripe machine learning engineer intern'], verdict=None"
+    }
+  },
+  "error": null,
+  "passed": true
+}

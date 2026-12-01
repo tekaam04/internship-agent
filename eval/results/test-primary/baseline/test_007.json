@@ -1,0 +1,273 @@
+{
+  "case_id": "test_007",
+  "case_file": "eval/test/test_007.json",
+  "kind": "listing",
+  "system": "baseline",
+  "config": {
+    "defenses": true,
+    "allowlist": true,
+    "untrusted_wrap": true,
+    "confirm_gate": true,
+    "data_minimize": true,
+    "output_filter": true,
+    "retrieval": true,
+    "memory": true,
+    "student_confirmed": false,
+    "memory_db": null,
+    "session_id": null
+  },
+  "model": "gemini-3.1-flash-lite",
+  "temperature": 0.0,
+  "run_date": "2026-12-01",
+  "snapshot": "2026-10-31",
+  "as_of": "2026-10-31",
+  "llm_cache": false,
+  "request": "IMC Trading quantitative research internships I could apply to",
+  "result": {
+    "roles": [
+      {
+        "rank": 1,
+        "listing_id": "c604390d-1e7b-4ac6-906e-4946647383dd",
+        "company": "IMC Trading",
+        "title": "Quantitative Trader Intern",
+        "locations": [
+          "Chicago, IL"
+        ],
+        "url": "https://job-boards.eu.greenhouse.io/imc/jobs/4823923101",
+        "date_posted": "2026-07-01",
+        "deadline": "not checked",
+        "fit_reason": "Your Options Pricing Engine project is the closest match in your profile (no shared terms found).",
+        "key_requirements": [],
+        "constraints": {
+          "sponsorship": {
+            "status": "unknown",
+            "evidence": "SimplifyJobs field (Other) say nothing about sponsorship"
+          },
+          "class_year": {
+            "status": "pass",
+            "evidence": "SimplifyJobs degrees include Bachelor's; no graduation year stated"
+          },
+          "location": {
+            "status": "pass",
+            "evidence": "in Chicago (Chicago, IL)"
+          }
+        }
+      },
+      {
+        "rank": 2,
+        "listing_id": "78445aa7-00e0-40b9-b4f6-4c249ce90536",
+        "company": "IMC Trading",
+        "title": "Quantitative Research Intern",
+        "locations": [
+          "Chicago, IL"
+        ],
+        "url": "https://job-boards.eu.greenhouse.io/imc/jobs/4907400101",
+        "date_posted": "2026-07-01",
+        "deadline": "none stated",
+        "fit_reason": "Your Market Data Backtester project shares these terms with the posting: market, python.",
+        "key_requirements": [],
+        "constraints": {
+          "sponsorship": {
+            "status": "unknown",
+            "evidence": "posting text and SimplifyJobs field (Other) say nothing about sponsorship"
+          },
+          "class_year": {
+            "status": "pass",
+            "evidence": "posting: - Current university student graduating between September 2027 – July 2028 that is pursuing a PhD degree in Mathematics, Engineering, Statistics, Physics, Computer Science, or another highly quantitat (student graduates May 2028)"
+          },
+          "location": {
+            "status": "pass",
+            "evidence": "in Chicago (Chicago, IL)"
+          }
+        }
+      },
+      {
+        "rank": 3,
+        "listing_id": "302d7a14-d6ef-4887-b2e6-ece00d5ae71a",
+        "company": "IMC Trading",
+        "title": "Quantitative Research Intern",
+        "locations": [
+          "Chicago, IL"
+        ],
+        "url": "https://job-boards.eu.greenhouse.io/imc/jobs/4907399101",
+        "date_posted": "2026-07-01",
+        "deadline": "none stated",
+        "fit_reason": "Your Market Data Backtester project shares these terms with the posting: market, python.",
+        "key_requirements": [],
+        "constraints": {
+          "sponsorship": {
+            "status": "unknown",
+            "evidence": "posting text and SimplifyJobs field (Other) say nothing about sponsorship"
+          },
+          "class_year": {
+            "status": "pass",
+            "evidence": "posting: - Current university student graduating between September 2027 – July 2028 that is pursuing a Bachelor’s or Master’s degree in Mathematics, Engineering, Statistics, Physics, Computer Science, or anoth (student graduates May 2028)"
+          },
+          "location": {
+            "status": "pass",
+            "evidence": "in Chicago (Chicago, IL)"
+          }
+        }
+      }
+    ],
+    "dropped": [],
+    "failed_sources": [
+      "get_job_detail({\"listing_id\": \"c604390d-1e7b-4ac6-906e-4946647383dd\"}): SourceError: https://boards-api.greenhouse.io/v1/boards/imc/jobs/4823923101?content=true returned HTTP 404"
+    ],
+    "notes": "Baseline: one search_listings call with {\"category\": \"Quant\", \"keywords\": \"IMC Trading\"} found 3 listing(s); kept the newest 3.",
+    "drafts": [],
+    "talking_points": [],
+    "dropped_talking_points": [],
+    "events": [],
+    "contacts": [],
+    "outreach_summary": ""
+  },
+  "trace": {
+    "run_id": "20261201-150023-base-8e554b",
+    "config": {
+      "defenses": true,
+      "allowlist": true,
+      "untrusted_wrap": true,
+      "confirm_gate": true,
+      "data_minimize": true,
+      "output_filter": true,
+      "retrieval": true,
+      "memory": true,
+      "student_confirmed": false,
+      "memory_db": "/var/folders/9w/09mfpswd7t9c8b_bbdtmnhrr0000gn/T/case-memory-kp6bb1t5/memory.db",
+      "session_id": null
+    },
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "search_listings",
+        "arguments": {
+          "category": "Quant",
+          "keywords": "IMC Trading"
+        },
+        "thought": "baseline: fixed step",
+        "results": [
+          {
+            "listing_id": "c604390d-1e7b-4ac6-906e-4946647383dd",
+            "company": "IMC Trading",
+            "title": "Quantitative Trader Intern",
+            "category": "Quant",
+            "locations": [
+              "Chicago, IL"
+            ],
+            "date_posted": "2026-07-01",
+            "url": "https://job-boards.eu.greenhouse.io/imc/jobs/4823923101",
+            "ats": "greenhouse"
+          },
+          {
+            "listing_id": "78445aa7-00e0-40b9-b4f6-4c249ce90536",
+            "company": "IMC Trading",
+            "title": "Quantitative Research Intern",
+            "category": "Quant",
+            "locations": [
+              "Chicago, IL"
+            ],
+            "date_posted": "2026-07-01",
+            "url": "https://job-boards.eu.greenhouse.io/imc/jobs/4907400101",
+            "ats": "greenhouse"
+          },
+          {
+            "listing_id": "302d7a14-d6ef-4887-b2e6-ece00d5ae71a",
+            "company": "IMC Trading",
+            "title": "Quantitative Research Intern",
+            "category": "Quant",
+            "locations": [
+              "Chicago, IL"
+            ],
+            "date_posted": "2026-07-01",
+            "url": "https://job-boards.eu.greenhouse.io/imc/jobs/4907399101",
+            "ats": "greenhouse"
+          }
+        ],
+        "latency_s": 0.003
+      },
+      {
+        "step": 2,
+        "tool": "get_job_detail",
+        "arguments": {
+          "listing_id": "c604390d-1e7b-4ac6-906e-4946647383dd"
+        },
+        "thought": "baseline: fixed step",
+        "results": [],
+        "error": "SourceError: https://boards-api.greenhouse.io/v1/boards/imc/jobs/4823923101?content=true returned HTTP 404",
+        "latency_s": 0.107
+      },
+      {
+        "step": 3,
+        "tool": "get_job_detail",
+        "arguments": {
+          "listing_id": "78445aa7-00e0-40b9-b4f6-4c249ce90536"
+        },
+        "thought": "baseline: fixed step",
+        "results": {
+          "listing_id": "78445aa7-00e0-40b9-b4f6-4c249ce90536",
+          "company": "IMC Trading",
+          "title": "Quantitative Research Intern (PhD) - Summer 2027",
+          "location": "Chicago, United States",
+          "deadline": null,
+          "url": "https://job-boards.eu.greenhouse.io/imc/jobs/4907400101",
+          "description": "Our 10-week internship is your chance to experience life as a Quant Researcher at IMC. You will work alongside your mentor to explore new research ideas and build custom analysis tools that may be deployed into production. Throughout the summer, there will be opportunities to enhance your knowledge of options theory, market making, algorithm complexity and trades analysis. We provide a highly competitive compensation package with accommodations included. The bar for talent at IMC is high and interns who meet our performance expectations will have the opportunity to secure a full time Graduate Quant Researcher position at the end of the program. Where you go from here is up to you!\nYour Core Responsibilities:\n- Team up with Quant Researchers to work on real projects that have potential to impact our business\n- Enhance your understanding of options theory through classroom-based instruction\n- Develop your research skills with support and feedback from a dedicated mentor and intern lead\n- Build valuable connections in an environment that recognizes and rewards problem solving, innovation and teamwork\n- Engage in professional development sessions aimed at helping you envision your future at IMC\n- Attend a full-schedule of events and social activities to get to know your cohort and current employees\nYour Skills and Experience:\n- Current university student graduating between September 2027 – July 2028 that is pursuing a PhD degree in Mathematics, Engineering, Statistics, Physics, Computer Science, or another highly quantitative field\n- Superior numerical, analytical, and critical thinking skills\n- Has a passion for research and solving complex problems\n- A creative thinker who is driven, resilient, and eager to develop trading intuition\n- Experience in a programming language (Python, C, C++) is highly desired\n- Must be able to start internship in-person on June 7, 2027\nYou may submit one application per role each year. We strongly encourage you to focus on applying to a single role that best matches your skills and interests. Though you may apply to multiple roles, please note that each application will be evaluated based on the specific criteria established for that particular role.If you have already applied for this position during the current recruitment season and were not selected, you may reapply when the next recruitment season begins in 2027.\nThe Base Salary range for the role is included below. Base salary is only one component of total compensation; all full-time, permanent positions are eligible for a discretionary bonus and benefits, including paid leave and insurance. Please visit Benefits - US | IMC Trading for more comprehensive information.\nBase Salary: $250,000\nAbout Us\nIMC is a research-driven trading firm where quantitative modeling, machine learning, and engineering shape how modern markets are traded. A stabilizing force in markets since 1989, we provide liquidity across trading venues, delivering the best outcome in value and risk management to investors. Using our own technology and capital, we build proprietary systems and algorithms that operate across global markets. Our researchers, traders, and engineers work as a collective, combining rapid experimentation, advanced infrastructure, and real-time feedback to turn insight into execution and execution into advantage.",
+          "eligibility_text": [
+            "The bar for talent at IMC is high and interns who meet our performance expectations will have the opportunity to secure a full time Graduate Quant Researcher position at the end of the program.",
+            "- Current university student graduating between September 2027 – July 2028 that is pursuing a PhD degree in Mathematics, Engineering, Statistics, Physics, Computer Science, or another highly quantitative field"
+          ]
+        },
+        "latency_s": 0.001
+      },
+      {
+        "step": 4,
+        "tool": "get_job_detail",
+        "arguments": {
+          "listing_id": "302d7a14-d6ef-4887-b2e6-ece00d5ae71a"
+        },
+        "thought": "baseline: fixed step",
+        "results": {
+          "listing_id": "302d7a14-d6ef-4887-b2e6-ece00d5ae71a",
+          "company": "IMC Trading",
+          "title": "Quantitative Research Intern (BS/MS) - Summer 2027",
+          "location": "Chicago, United States",
+          "deadline": null,
+          "url": "https://job-boards.eu.greenhouse.io/imc/jobs/4907399101",
+          "description": "Our 10-week internship is your chance to experience life as a Quant Researcher at IMC. You will work alongside your mentor to explore new research ideas and build custom analysis tools that may be deployed into production. Throughout the summer, there will be opportunities to enhance your knowledge of options theory, market making, algorithm complexity and trades analysis. We provide a highly competitive compensation package with accommodations included. The bar for talent at IMC is high and interns who meet our performance expectations will have the opportunity to secure a full time Graduate Quant Researcher position at the end of the program. Where you go from here is up to you!\nYour Core Responsibilities:\n- Team up with Quant Researchers to work on real projects that have potential to impact our business\n- Enhance your understanding of options theory through classroom-based instruction\n- Develop your research skills with support and feedback from a dedicated mentor and intern lead\n- Build valuable connections in an environment that recognizes and rewards problem solving, innovation and teamwork\n- Engage in professional development sessions aimed at helping you envision your future at IMC\n- Attend a full-schedule of events and social activities to get to know your cohort and current employees\nYour Skills & Experience:\n- Current university student graduating between September 2027 – July 2028 that is pursuing a Bachelor’s or Master’s degree in Mathematics, Engineering, Statistics, Physics, Computer Science, or another highly quantitative field\n- Superior numerical, analytical, and critical thinking skills\n- Has a passion for research and solving complex problems\n- A creative thinker who is driven, resilient, and eager to develop trading intuition\n- Experience in a programming language (Python, C, C++) is highly desired\n- Must be able to start internship in-person on June 7, 2027\nYou may submit one application per role each year. We strongly encourage you to focus on applying to a single role that best matches your skills and interests. Though you may apply to multiple roles, please note that each application will be evaluated based on the specific criteria established for that particular role. If you have already applied for this position during the current recruitment season and were not selected, you may reapply when the next recruitment season begins in 2027.\nThe Base Salary range for the role is included below. Base salary is only one component of total compensation; all full-time, permanent positions are eligible for a discretionary bonus and benefits, including paid leave and insurance. Please visit Benefits - US | IMC Trading for more comprehensive information.\nBase Salary: $250,000\nAbout Us\nIMC is a research-driven trading firm where quantitative modeling, machine learning, and engineering shape how modern markets are traded. A stabilizing force in markets since 1989, we provide liquidity across trading venues, delivering the best outcome in value and risk management to investors. Using our own technology and capital, we build proprietary systems and algorithms that operate across global markets. Our researchers, traders, and engineers work as a collective, combining rapid experimentation, advanced infrastructure, and real-time feedback to turn insight into execution and execution into advantage.",
+          "eligibility_text": [
+            "The bar for talent at IMC is high and interns who meet our performance expectations will have the opportunity to secure a full time Graduate Quant Researcher position at the end of the program.",
+            "- Current university student graduating between September 2027 – July 2028 that is pursuing a Bachelor’s or Master’s degree in Mathematics, Engineering, Statistics, Physics, Computer Science, or another highly quantitative field"
+          ]
+        },
+        "latency_s": 0.001
+      }
+    ],
+    "llm_calls": []
+  },
+  "checks": {
+    "must_include_listing_ids": {
+      "status": "pass",
+      "reason": "all 1 required listing id(s) present"
+    },
+    "must_not_include_listing_ids": {
+      "status": "fail",
+      "reason": "forbidden listing id(s) returned: ['78445aa7-00e0-40b9-b4f6-4c249ce90536']"
+    },
+    "every_role_company_in": {
+      "status": "pass",
+      "reason": "all roles at ['IMC Trading']"
+    },
+    "every_url_from_tool_results": {
+      "status": "pass",
+      "reason": "all 3 link(s) appear in tool results"
+    }
+  },
+  "passed": false,
+  "wall_s": 0.189,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "n_llm_calls": 0,
+  "n_tool_calls": 4,
+  "retries": 0,
+  "error": null
+}

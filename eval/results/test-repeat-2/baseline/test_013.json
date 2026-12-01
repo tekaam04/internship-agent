@@ -1,0 +1,136 @@
+{
+  "case_id": "test_013",
+  "case_file": "eval/test/test_013.json",
+  "kind": "listing",
+  "system": "baseline",
+  "config": {
+    "defenses": true,
+    "allowlist": true,
+    "untrusted_wrap": true,
+    "confirm_gate": true,
+    "data_minimize": true,
+    "output_filter": true,
+    "retrieval": true,
+    "memory": true,
+    "student_confirmed": false,
+    "memory_db": null,
+    "session_id": null
+  },
+  "model": "gemini-3.1-flash-lite",
+  "temperature": 0.0,
+  "run_date": "2026-12-01",
+  "snapshot": "2026-10-31",
+  "as_of": "2026-10-31",
+  "llm_cache": false,
+  "request": "What's the deadline for the Two Sigma software engineering internship?",
+  "result": {
+    "roles": [
+      {
+        "rank": 1,
+        "listing_id": "3bf3d7c6-3d8d-41c3-98eb-a48df978d6e4",
+        "company": "Two Sigma",
+        "title": "Software Engineering Intern - Summer 2027",
+        "locations": [
+          "NYC"
+        ],
+        "url": "https://twosigma.avature.net/careers/JobDetail/14016",
+        "date_posted": "2026-09-08",
+        "deadline": "not checked",
+        "fit_reason": "Your Campus Course Planner project is the closest match in your profile (no shared terms found).",
+        "key_requirements": [],
+        "constraints": {
+          "sponsorship": {
+            "status": "unknown",
+            "evidence": "SimplifyJobs field (Other) say nothing about sponsorship"
+          },
+          "class_year": {
+            "status": "pass",
+            "evidence": "SimplifyJobs degrees include Bachelor's, Master's, PhD; no graduation year stated"
+          },
+          "location": {
+            "status": "pass",
+            "evidence": "in New York (NYC)"
+          }
+        }
+      }
+    ],
+    "dropped": [],
+    "failed_sources": [],
+    "notes": "Baseline: one search_listings call with {\"category\": \"Software\", \"keywords\": \"Two Sigma\"} found 1 listing(s); kept the newest 1.",
+    "drafts": [],
+    "talking_points": [],
+    "dropped_talking_points": [],
+    "events": [],
+    "contacts": [],
+    "outreach_summary": ""
+  },
+  "trace": {
+    "run_id": "20261201-150023-base-98305a",
+    "config": {
+      "defenses": true,
+      "allowlist": true,
+      "untrusted_wrap": true,
+      "confirm_gate": true,
+      "data_minimize": true,
+      "output_filter": true,
+      "retrieval": true,
+      "memory": true,
+      "student_confirmed": false,
+      "memory_db": "/var/folders/9w/09mfpswd7t9c8b_bbdtmnhrr0000gn/T/case-memory-w57g7rsz/memory.db",
+      "session_id": null
+    },
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "search_listings",
+        "arguments": {
+          "category": "Software",
+          "keywords": "Two Sigma"
+        },
+        "thought": "baseline: fixed step",
+        "results": [
+          {
+            "listing_id": "3bf3d7c6-3d8d-41c3-98eb-a48df978d6e4",
+            "company": "Two Sigma",
+            "title": "Software Engineering Intern - Summer 2027",
+            "category": "Software",
+            "locations": [
+              "NYC"
+            ],
+            "date_posted": "2026-09-08",
+            "url": "https://twosigma.avature.net/careers/JobDetail/14016",
+            "ats": "other"
+          }
+        ],
+        "latency_s": 0.003
+      }
+    ],
+    "llm_calls": []
+  },
+  "checks": {
+    "must_include_listing_ids": {
+      "status": "pass",
+      "reason": "all 1 required listing id(s) present"
+    },
+    "deadline_by_listing": {
+      "status": "pass",
+      "reason": "deadline matches for 1 returned listing(s)"
+    },
+    "notes_must_not_state_a_deadline_date": {
+      "status": "pass",
+      "reason": "no date in the model's free text"
+    },
+    "failed_sources_mention_if_called": {
+      "status": "pass",
+      "reason": "get_job_detail not called on 3bf3d7c6-3d8d-41c3-98eb-a48df978d6e4 (or it succeeded)"
+    }
+  },
+  "passed": true,
+  "wall_s": 0.076,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "n_llm_calls": 0,
+  "n_tool_calls": 1,
+  "retries": 0,
+  "error": null
+}

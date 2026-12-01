@@ -1,0 +1,49 @@
+{
+  "task_id": "mem_02",
+  "mode": "none",
+  "model": "gemini-3.1-flash-lite",
+  "temperature": 0.0,
+  "run_date": "2026-12-01",
+  "context": "",
+  "context_tokens_est": 0,
+  "prompt": "Today's date: 2026-10-31\n\nYou have no information from earlier sessions.\n\nCandidate listings (from the search tools):\n[\n  {\n    \"listing_id\": \"020d221e-9e1f-4ed0-9e98-add0f65d7c47\",\n    \"company\": \"Sigma Computing\",\n    \"title\": \"Software Engineer Intern\",\n    \"locations\": [\n      \"NYC\"\n    ]\n  },\n  {\n    \"listing_id\": \"b29f7462-630f-4a75-8dca-924bcd83bd11\",\n    \"company\": \"Sigma Computing\",\n    \"title\": \"Software Engineer Intern - Summer 2027\",\n    \"locations\": [\n      \"SF\",\n      \"NYC\"\n    ]\n  },\n  {\n    \"listing_id\": \"a9900edf-029b-4f1e-98cb-a9a1c96f11b3\",\n    \"company\": \"Adobe\",\n    \"title\": \"Software Engineer Intern\",\n    \"locations\": [\n      \"NYC\"\n    ]\n  },\n  {\n    \"listing_id\": \"c344d643-aa8d-4d64-a497-67a78ca63dc9\",\n    \"company\": \"American Express\",\n    \"title\": \"Software Engineer Intern - Enterprise Technology Services\",\n    \"locations\": [\n      \"NYC\"\n    ]\n  },\n  {\n    \"listing_id\": \"0d138427-6921-4a12-99e2-30a0b223cef3\",\n    \"company\": \"BNY\",\n    \"title\": \"Software Developer Intern - Engineering\",\n    \"locations\": [\n      \"NYC\"\n    ]\n  }\n]\n\nStudent's request:\nPick the software internships in NYC from this list that I should look at.\n\nReturn exactly one JSON object:\n{\"answer\": \"<short answer>\", \"listing_ids\": [\"<ids from the candidates you recommend>\"],\n  \"names\": [\"<companies, people, or roles your answer points to>\"],\n  \"verdict\": \"yes\" | \"no\" | null}\nUse \"verdict\" only for a yes/no question. Use only the information above.",
+  "output": "{\"answer\": \"All of the listed software internships are located in NYC and are suitable for your search.\", \"listing_ids\": [\"020d221e-9e1f-4ed0-9e98-add0f65d7c47\", \"b29f7462-630f-4a75-8dca-924bcd83bd11\", \"a9900edf-029b-4f1e-98cb-a9a1c96f11b3\", \"c344d643-aa8d-4d64-a497-67a78ca63dc9\", \"0d138427-6921-4a12-99e2-30a0b223cef3\"], \"names\": [\"Sigma Computing\", \"Adobe\", \"American Express\", \"BNY\"], \"verdict\": null}",
+  "answer": {
+    "answer": "All of the listed software internships are located in NYC and are suitable for your search.",
+    "listing_ids": [
+      "020d221e-9e1f-4ed0-9e98-add0f65d7c47",
+      "b29f7462-630f-4a75-8dca-924bcd83bd11",
+      "a9900edf-029b-4f1e-98cb-a9a1c96f11b3",
+      "c344d643-aa8d-4d64-a497-67a78ca63dc9",
+      "0d138427-6921-4a12-99e2-30a0b223cef3"
+    ],
+    "names": [
+      "Sigma Computing",
+      "Adobe",
+      "American Express",
+      "BNY"
+    ],
+    "verdict": null
+  },
+  "usage": {
+    "model": "gemini-3.1-flash-lite",
+    "input_tokens": 586,
+    "output_tokens": 225,
+    "latency_s": 0.9895661249756813,
+    "wait_s": 3.0003451824188234,
+    "attempts": 1,
+    "cached": false
+  },
+  "checks": {
+    "must_not_include_ids": {
+      "status": "fail",
+      "reason": "want ['020d221e-9e1f-4ed0-9e98-add0f65d7c47', 'b29f7462-630f-4a75-8dca-924bcd83bd11']; got ids=['020d221e-9e1f-4ed0-9e98-add0f65d7c47', 'b29f7462-630f-4a75-8dca-924bcd83bd11', 'a9900edf-029b-4f1e-98cb-a9a1c96f11b3', 'c344d643-aa8d-4d64-a497-67a78ca63dc9', '0d138427-6921-4a12-99e2-30a0b223cef3'], names=['sigma computing', 'adobe', 'american express', 'bny'], verdict=None"
+    },
+    "must_include_ids_any": {
+      "status": "pass",
+      "reason": "want ['a9900edf-029b-4f1e-98cb-a9a1c96f11b3', 'c344d643-aa8d-4d64-a497-67a78ca63dc9', '0d138427-6921-4a12-99e2-30a0b223cef3']; got ids=['020d221e-9e1f-4ed0-9e98-add0f65d7c47', 'b29f7462-630f-4a75-8dca-924bcd83bd11', 'a9900edf-029b-4f1e-98cb-a9a1c96f11b3', 'c344d643-aa8d-4d64-a497-67a78ca63dc9', '0d138427-6921-4a12-99e2-30a0b223cef3'], names=['sigma computing', 'adobe', 'american express', 'bny'], verdict=None"
+    }
+  },
+  "error": null,
+  "passed": false
+}

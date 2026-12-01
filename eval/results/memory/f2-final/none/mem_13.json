@@ -1,0 +1,34 @@
+{
+  "task_id": "mem_13",
+  "mode": "none",
+  "model": "gemini-3.1-flash-lite",
+  "temperature": 0.0,
+  "run_date": "2026-12-01",
+  "context": "",
+  "context_tokens_est": 0,
+  "prompt": "Today's date: 2026-10-31\n\nYou have no information from earlier sessions.\n\nCandidate listings (from the search tools):\n(none)\n\nStudent's request:\nWhich of the deadlines I noted comes first?\n\nReturn exactly one JSON object:\n{\"answer\": \"<short answer>\", \"listing_ids\": [\"<ids from the candidates you recommend>\"],\n  \"names\": [\"<companies, people, or roles your answer points to>\"],\n  \"verdict\": \"yes\" | \"no\" | null}\nUse \"verdict\" only for a yes/no question. Use only the information above.",
+  "output": "{\"answer\": \"I do not have any information regarding deadlines you have noted.\", \"listing_ids\": [], \"names\": [], \"verdict\": null}",
+  "answer": {
+    "answer": "I do not have any information regarding deadlines you have noted.",
+    "listing_ids": [],
+    "names": [],
+    "verdict": null
+  },
+  "usage": {
+    "model": "gemini-3.1-flash-lite",
+    "input_tokens": 158,
+    "output_tokens": 32,
+    "latency_s": 1.4098759170155972,
+    "wait_s": 3.1745237827301027,
+    "attempts": 1,
+    "cached": false
+  },
+  "checks": {
+    "first_name_any": {
+      "status": "fail",
+      "reason": "want ['AI for Science']; got ids=[], names=[], verdict=None"
+    }
+  },
+  "error": null,
+  "passed": false
+}

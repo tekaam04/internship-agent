@@ -1,0 +1,36 @@
+{
+  "task_id": "mem_05",
+  "mode": "full",
+  "model": "gemini-3.1-flash-lite",
+  "temperature": 0.0,
+  "run_date": "2026-12-01",
+  "context": "Earlier conversation:\n[2026-10-05] user: Can you explain what a quant developer does day to day?\n[2026-10-05] assistant: A quant developer builds the software that researchers and traders use: data pipelines, backtesting tools, and low-latency systems.\n[2026-10-06] user: What's a good way to prepare for coding interviews in two months?\n[2026-10-06] assistant: Practice one or two problems a day, review data structures, and do a few timed mock interviews.\n[2026-10-18] user: Let's save the Stripe machine learning engineer internship and I'll apply after my midterms.",
+  "context_tokens_est": 142,
+  "prompt": "Today's date: 2026-10-31\n\nEarlier conversation:\n[2026-10-05] user: Can you explain what a quant developer does day to day?\n[2026-10-05] assistant: A quant developer builds the software that researchers and traders use: data pipelines, backtesting tools, and low-latency systems.\n[2026-10-06] user: What's a good way to prepare for coding interviews in two months?\n[2026-10-06] assistant: Practice one or two problems a day, review data structures, and do a few timed mock interviews.\n[2026-10-18] user: Let's save the Stripe machine learning engineer internship and I'll apply after my midterms.\n\nCandidate listings (from the search tools):\n(none)\n\nStudent's request:\nWhat did I decide to do about the Stripe ML internship?\n\nReturn exactly one JSON object:\n{\"answer\": \"<short answer>\", \"listing_ids\": [\"<ids from the candidates you recommend>\"],\n  \"names\": [\"<companies, people, or roles your answer points to>\"],\n  \"verdict\": \"yes\" | \"no\" | null}\nUse \"verdict\" only for a yes/no question. Use only the information above.",
+  "output": "{\"answer\": \"You decided to save the Stripe machine learning engineer internship and apply after your midterms.\", \"listing_ids\": [], \"names\": [\"Stripe\"], \"verdict\": null}",
+  "answer": {
+    "answer": "You decided to save the Stripe machine learning engineer internship and apply after your midterms.",
+    "listing_ids": [],
+    "names": [
+      "Stripe"
+    ],
+    "verdict": null
+  },
+  "usage": {
+    "model": "gemini-3.1-flash-lite",
+    "input_tokens": 323,
+    "output_tokens": 40,
+    "latency_s": 1.0123075840529054,
+    "wait_s": 2.600918006896973,
+    "attempts": 1,
+    "cached": false
+  },
+  "checks": {
+    "must_mention_any": {
+      "status": "pass",
+      "reason": "want ['save', 'later', 'after midterm']; got ids=[], names=['stripe'], verdict=None"
+    }
+  },
+  "error": null,
+  "passed": true
+}

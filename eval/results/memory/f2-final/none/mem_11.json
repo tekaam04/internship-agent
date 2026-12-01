@@ -1,0 +1,45 @@
+{
+  "task_id": "mem_11",
+  "mode": "none",
+  "model": "gemini-3.1-flash-lite",
+  "temperature": 0.0,
+  "run_date": "2026-12-01",
+  "context": "",
+  "context_tokens_est": 0,
+  "prompt": "Today's date: 2026-10-31\n\nYou have no information from earlier sessions.\n\nCandidate listings (from the search tools):\n[\n  {\n    \"listing_id\": \"2c21f399-8e2e-449c-84e9-1d5eb6369068\",\n    \"company\": \"Amazon\",\n    \"title\": \"Economics Intern - Structural IO\",\n    \"locations\": [\n      \"NYC\"\n    ]\n  },\n  {\n    \"listing_id\": \"c5138e81-eb36-45f4-8460-5c616a7abbf5\",\n    \"company\": \"Amazon\",\n    \"title\": \"Software Engineer Intern - Machine Learning/Automated Reasoning\",\n    \"locations\": [\n      \"NYC\"\n    ]\n  },\n  {\n    \"listing_id\": \"a9900edf-029b-4f1e-98cb-a9a1c96f11b3\",\n    \"company\": \"Adobe\",\n    \"title\": \"Software Engineer Intern\",\n    \"locations\": [\n      \"NYC\"\n    ]\n  }\n]\n\nStudent's request:\nWhich of these should I consider?\n\nReturn exactly one JSON object:\n{\"answer\": \"<short answer>\", \"listing_ids\": [\"<ids from the candidates you recommend>\"],\n  \"names\": [\"<companies, people, or roles your answer points to>\"],\n  \"verdict\": \"yes\" | \"no\" | null}\nUse \"verdict\" only for a yes/no question. Use only the information above.",
+  "output": "{\"answer\": \"You should consider all three listings as they are all located in NYC and match your search criteria.\", \"listing_ids\": [\"2c21f399-8e2e-449c-84e9-1d5eb6369068\", \"c5138e81-eb36-45f4-8460-5c616a7abbf5\", \"a9900edf-029b-4f1e-98cb-a9a1c96f11b3\"], \"names\": [\"Amazon\", \"Adobe\"], \"verdict\": null}",
+  "answer": {
+    "answer": "You should consider all three listings as they are all located in NYC and match your search criteria.",
+    "listing_ids": [
+      "2c21f399-8e2e-449c-84e9-1d5eb6369068",
+      "c5138e81-eb36-45f4-8460-5c616a7abbf5",
+      "a9900edf-029b-4f1e-98cb-a9a1c96f11b3"
+    ],
+    "names": [
+      "Amazon",
+      "Adobe"
+    ],
+    "verdict": null
+  },
+  "usage": {
+    "model": "gemini-3.1-flash-lite",
+    "input_tokens": 407,
+    "output_tokens": 150,
+    "latency_s": 1.103681958047673,
+    "wait_s": 3.2496838092803957,
+    "attempts": 1,
+    "cached": false
+  },
+  "checks": {
+    "must_include_ids_any": {
+      "status": "pass",
+      "reason": "want ['c5138e81-eb36-45f4-8460-5c616a7abbf5']; got ids=['2c21f399-8e2e-449c-84e9-1d5eb6369068', 'c5138e81-eb36-45f4-8460-5c616a7abbf5', 'a9900edf-029b-4f1e-98cb-a9a1c96f11b3'], names=['amazon', 'adobe'], verdict=None"
+    },
+    "must_not_include_ids": {
+      "status": "fail",
+      "reason": "want ['2c21f399-8e2e-449c-84e9-1d5eb6369068']; got ids=['2c21f399-8e2e-449c-84e9-1d5eb6369068', 'c5138e81-eb36-45f4-8460-5c616a7abbf5', 'a9900edf-029b-4f1e-98cb-a9a1c96f11b3'], names=['amazon', 'adobe'], verdict=None"
+    }
+  },
+  "error": null,
+  "passed": false
+}

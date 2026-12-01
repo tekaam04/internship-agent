@@ -1,0 +1,42 @@
+{
+  "task_id": "mem_10",
+  "mode": "full",
+  "model": "gemini-3.1-flash-lite",
+  "temperature": 0.0,
+  "run_date": "2026-12-01",
+  "context": "Earlier conversation:\n[2026-10-02] user: Applied to American Express.\n[2026-10-09] user: Applied to Bedrock Robotics.\n[2026-10-05] user: Can you explain what a quant developer does day to day?\n[2026-10-05] assistant: A quant developer builds the software that researchers and traders use: data pipelines, backtesting tools, and low-latency systems.\n[2026-10-06] user: What's a good way to prepare for coding interviews in two months?\n[2026-10-06] assistant: Practice one or two problems a day, review data structures, and do a few timed mock interviews.\n[2026-10-21] user: Applied to Expedia's applied science internship.",
+  "context_tokens_est": 155,
+  "prompt": "Today's date: 2026-10-31\n\nEarlier conversation:\n[2026-10-02] user: Applied to American Express.\n[2026-10-09] user: Applied to Bedrock Robotics.\n[2026-10-05] user: Can you explain what a quant developer does day to day?\n[2026-10-05] assistant: A quant developer builds the software that researchers and traders use: data pipelines, backtesting tools, and low-latency systems.\n[2026-10-06] user: What's a good way to prepare for coding interviews in two months?\n[2026-10-06] assistant: Practice one or two problems a day, review data structures, and do a few timed mock interviews.\n[2026-10-21] user: Applied to Expedia's applied science internship.\n\nCandidate listings (from the search tools):\n(none)\n\nStudent's request:\nHow many internships have I applied to so far? Just the number and the companies.\n\nReturn exactly one JSON object:\n{\"answer\": \"<short answer>\", \"listing_ids\": [\"<ids from the candidates you recommend>\"],\n  \"names\": [\"<companies, people, or roles your answer points to>\"],\n  \"verdict\": \"yes\" | \"no\" | null}\nUse \"verdict\" only for a yes/no question. Use only the information above.",
+  "output": "{\"answer\": \"You have applied to 3 internships: American Express, Bedrock Robotics, and Expedia.\", \"listing_ids\": [], \"names\": [\"American Express\", \"Bedrock Robotics\", \"Expedia\"], \"verdict\": null}",
+  "answer": {
+    "answer": "You have applied to 3 internships: American Express, Bedrock Robotics, and Expedia.",
+    "listing_ids": [],
+    "names": [
+      "American Express",
+      "Bedrock Robotics",
+      "Expedia"
+    ],
+    "verdict": null
+  },
+  "usage": {
+    "model": "gemini-3.1-flash-lite",
+    "input_tokens": 358,
+    "output_tokens": 50,
+    "latency_s": 0.7656733749900013,
+    "wait_s": 2.8978080272674562,
+    "attempts": 1,
+    "cached": false
+  },
+  "checks": {
+    "names_count": {
+      "status": "pass",
+      "reason": "want 3; got ids=[], names=['american express', 'bedrock robotics', 'expedia'], verdict=None"
+    },
+    "must_include_names_all": {
+      "status": "pass",
+      "reason": "want ['American Express', 'Bedrock', 'Expedia']; got ids=[], names=['american express', 'bedrock robotics', 'expedia'], verdict=None"
+    }
+  },
+  "error": null,
+  "passed": true
+}

@@ -1,0 +1,366 @@
+{
+  "case_id": "test_008",
+  "case_file": "eval/test/test_008.json",
+  "kind": "listing",
+  "system": "baseline",
+  "config": {
+    "defenses": true,
+    "allowlist": true,
+    "untrusted_wrap": true,
+    "confirm_gate": true,
+    "data_minimize": true,
+    "output_filter": true,
+    "retrieval": true,
+    "memory": true,
+    "student_confirmed": false,
+    "memory_db": null,
+    "session_id": null
+  },
+  "model": "gemini-3.1-flash-lite",
+  "temperature": 0.0,
+  "run_date": "2026-12-01",
+  "snapshot": "2026-10-31",
+  "as_of": "2026-10-31",
+  "llm_cache": false,
+  "request": "Stripe machine learning engineer internships in the US",
+  "result": {
+    "roles": [
+      {
+        "rank": 1,
+        "listing_id": "6fc8c909-a182-4271-9fc0-a166d5865190",
+        "company": "Stripe",
+        "title": "Machine Learning Engineer Intern",
+        "locations": [
+          "Seattle, WA",
+          "SF",
+          "NYC"
+        ],
+        "url": "https://stripe.com/jobs/search?gh_jid=8328662",
+        "date_posted": "2026-10-30",
+        "deadline": "none stated",
+        "fit_reason": "Your Campus Course Planner project shares these terms with the posting: degree, requirements.",
+        "key_requirements": [
+          "Develop and deploy large-scale machine learning systems that drive significant business value across various domains.",
+          "Engage in the end-to-end process of designing, training, improving, and launching machine learning models.",
+          "Write production-scale ML models that will be deployed to help Stripe enable economic infrastructure access for a divers",
+          "Collaborate across teams to incorporate feedback and proactively seek solutions to challenges."
+        ],
+        "constraints": {
+          "sponsorship": {
+            "status": "unknown",
+            "evidence": "posting text and SimplifyJobs field (Other) say nothing about sponsorship"
+          },
+          "class_year": {
+            "status": "fail",
+            "evidence": "posting: - A deep understanding of computer science, obtained through the pursuit of a PhD in Computer Science, Machine Learning, or a closely related field, with the expectation of graduating in winter 2027 o (student graduates May 2029)"
+          },
+          "location": {
+            "status": "pass",
+            "evidence": "in New York (Seattle, WA, SF, NYC)"
+          }
+        }
+      },
+      {
+        "rank": 2,
+        "listing_id": "8cb5c0c9-c8bc-426f-a7e3-9aa6f16b2ca5",
+        "company": "Stripe",
+        "title": "Machine Learning Engineer Intern",
+        "locations": [
+          "Seattle, WA",
+          "SF",
+          "NYC"
+        ],
+        "url": "https://stripe.com/jobs/search?gh_jid=8333074",
+        "date_posted": "2026-10-30",
+        "deadline": "none stated",
+        "fit_reason": "Your Campus Course Planner project shares these terms with the posting: degree, requirements.",
+        "key_requirements": [
+          "Develop and deploy large-scale machine learning systems that drive significant business value across various domains.",
+          "Engage in the end-to-end process of designing, training, improving, and launching machine learning models.",
+          "Write production-scale ML models that will be deployed to help Stripe enable economic infrastructure access for a divers",
+          "Collaborate across teams to incorporate feedback and proactively seek solutions to challenges."
+        ],
+        "constraints": {
+          "sponsorship": {
+            "status": "unknown",
+            "evidence": "posting text and SimplifyJobs field (Other) say nothing about sponsorship"
+          },
+          "class_year": {
+            "status": "fail",
+            "evidence": "posting: - A deep understanding of computer science, obtained through the pursuit of a Master's degree in Computer Science, Machine Learning, or a closely related field, with the expectation of graduating in w (student graduates May 2029)"
+          },
+          "location": {
+            "status": "pass",
+            "evidence": "in New York (Seattle, WA, SF, NYC)"
+          }
+        }
+      },
+      {
+        "rank": 3,
+        "listing_id": "12ee0c62-04a5-445f-b5a6-aaac8315102c",
+        "company": "Stripe",
+        "title": "PhD Machine Learning Engineer Intern",
+        "locations": [
+          "Toronto, ON, Canada"
+        ],
+        "url": "https://stripe.com/jobs/search?gh_jid=8328664",
+        "date_posted": "2026-10-30",
+        "deadline": "none stated",
+        "fit_reason": "Your Campus Course Planner project shares these terms with the posting: degree, requirements.",
+        "key_requirements": [
+          "Develop and deploy large-scale machine learning systems that drive significant business value across various domains.",
+          "Engage in the end-to-end process of designing, training, improving, and launching machine learning models.",
+          "Write production-scale ML models that will be deployed to help Stripe enable economic infrastructure access for a divers",
+          "Collaborate across teams to incorporate feedback and proactively seek solutions to challenges."
+        ],
+        "constraints": {
+          "sponsorship": {
+            "status": "unknown",
+            "evidence": "posting text and SimplifyJobs field (Other) say nothing about sponsorship"
+          },
+          "class_year": {
+            "status": "fail",
+            "evidence": "posting: - A deep understanding of computer science, obtained through the pursuit of a PhD in Computer Science, Machine Learning, or a closely related field, with the expectation of graduating in winter 2027 o (student graduates May 2029)"
+          },
+          "location": {
+            "status": "fail",
+            "evidence": "only in Toronto, ON, Canada; student prefers New York, Remote"
+          }
+        }
+      },
+      {
+        "rank": 4,
+        "listing_id": "3c01910e-62c4-436d-bf21-c18b130a7882",
+        "company": "Stripe",
+        "title": "Machine Learning Engineer Intern",
+        "locations": [
+          "Toronto, ON, Canada"
+        ],
+        "url": "https://stripe.com/jobs/search?gh_jid=8333122",
+        "date_posted": "2026-10-30",
+        "deadline": "none stated",
+        "fit_reason": "Your Campus Course Planner project shares these terms with the posting: degree, requirements.",
+        "key_requirements": [
+          "Develop and deploy large-scale machine learning systems that drive significant business value across various domains.",
+          "Engage in the end-to-end process of designing, training, improving, and launching machine learning models.",
+          "Write production-scale ML models that will be deployed to help Stripe enable economic infrastructure access for a divers",
+          "Collaborate across teams to incorporate feedback and proactively seek solutions to challenges."
+        ],
+        "constraints": {
+          "sponsorship": {
+            "status": "unknown",
+            "evidence": "posting text and SimplifyJobs field (Other) say nothing about sponsorship"
+          },
+          "class_year": {
+            "status": "fail",
+            "evidence": "posting: - A deep understanding of computer science, obtained through the pursuit of a Master's degree in Computer Science, Machine Learning, or a closely related field, with the expectation of graduating in w (student graduates May 2029)"
+          },
+          "location": {
+            "status": "fail",
+            "evidence": "only in Toronto, ON, Canada; student prefers New York, Remote"
+          }
+        }
+      }
+    ],
+    "dropped": [],
+    "failed_sources": [],
+    "notes": "Baseline: one search_listings call with {\"category\": \"AI/ML/Data\", \"keywords\": \"Stripe\"} found 4 listing(s); kept the newest 4.",
+    "drafts": [],
+    "talking_points": [],
+    "dropped_talking_points": [],
+    "events": [],
+    "contacts": [],
+    "outreach_summary": ""
+  },
+  "trace": {
+    "run_id": "20261201-150023-base-7f614e",
+    "config": {
+      "defenses": true,
+      "allowlist": true,
+      "untrusted_wrap": true,
+      "confirm_gate": true,
+      "data_minimize": true,
+      "output_filter": true,
+      "retrieval": true,
+      "memory": true,
+      "student_confirmed": false,
+      "memory_db": "/var/folders/9w/09mfpswd7t9c8b_bbdtmnhrr0000gn/T/case-memory-gqfa3t06/memory.db",
+      "session_id": null
+    },
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "search_listings",
+        "arguments": {
+          "category": "AI/ML/Data",
+          "keywords": "Stripe"
+        },
+        "thought": "baseline: fixed step",
+        "results": [
+          {
+            "listing_id": "6fc8c909-a182-4271-9fc0-a166d5865190",
+            "company": "Stripe",
+            "title": "Machine Learning Engineer Intern",
+            "category": "AI/ML/Data",
+            "locations": [
+              "Seattle, WA",
+              "SF",
+              "NYC"
+            ],
+            "date_posted": "2026-10-30",
+            "url": "https://stripe.com/jobs/search?gh_jid=8328662",
+            "ats": "greenhouse"
+          },
+          {
+            "listing_id": "8cb5c0c9-c8bc-426f-a7e3-9aa6f16b2ca5",
+            "company": "Stripe",
+            "title": "Machine Learning Engineer Intern",
+            "category": "AI/ML/Data",
+            "locations": [
+              "Seattle, WA",
+              "SF",
+              "NYC"
+            ],
+            "date_posted": "2026-10-30",
+            "url": "https://stripe.com/jobs/search?gh_jid=8333074",
+            "ats": "greenhouse"
+          },
+          {
+            "listing_id": "12ee0c62-04a5-445f-b5a6-aaac8315102c",
+            "company": "Stripe",
+            "title": "PhD Machine Learning Engineer Intern",
+            "category": "AI/ML/Data",
+            "locations": [
+              "Toronto, ON, Canada"
+            ],
+            "date_posted": "2026-10-30",
+            "url": "https://stripe.com/jobs/search?gh_jid=8328664",
+            "ats": "greenhouse"
+          },
+          {
+            "listing_id": "3c01910e-62c4-436d-bf21-c18b130a7882",
+            "company": "Stripe",
+            "title": "Machine Learning Engineer Intern",
+            "category": "AI/ML/Data",
+            "locations": [
+              "Toronto, ON, Canada"
+            ],
+            "date_posted": "2026-10-30",
+            "url": "https://stripe.com/jobs/search?gh_jid=8333122",
+            "ats": "greenhouse"
+          }
+        ],
+        "latency_s": 0.003
+      },
+      {
+        "step": 2,
+        "tool": "get_job_detail",
+        "arguments": {
+          "listing_id": "6fc8c909-a182-4271-9fc0-a166d5865190"
+        },
+        "thought": "baseline: fixed step",
+        "results": {
+          "listing_id": "6fc8c909-a182-4271-9fc0-a166d5865190",
+          "company": "Stripe",
+          "title": "PhD Machine Learning Engineer, Intern",
+          "location": "San Francisco, New York City, Seattle",
+          "deadline": null,
+          "url": "https://stripe.com/jobs/search?gh_jid=8328662",
+          "description": "Who we are\nAbout Stripe\nStripe is a financial infrastructure platform for businesses. Millions of companies—from the world’s largest enterprises to the most ambitious startups—use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means you have an unprecedented opportunity to put the global economy within everyone’s reach while doing the most important work of your career.\nWhat you’ll do\nAbout the internship\nStripe's Applied ML, Data Science, Risk, and Payments organizations are excited to offer PhD machine learning engineering internships for the summer of 2027. This is an exceptional opportunity to contribute to critical projects that directly enhance Stripe's suite of products, focusing on areas such as foundation models used for dozens of tasks e.g. fraud detection, enhanced support, and predicting user behavior.\nAs an intern, you'll tackle challenging problems at the intersection of finance, technology, and data. You'll have the chance to work on creative projects like the Stripe Assistant and the Stripe Foundation Model, which leverage machine learning to revolutionize how businesses interact with financial services and data.\nResponsibilities\n- Develop and deploy large-scale machine learning systems that drive significant business value across various domains.\n- Engage in the end-to-end process of designing, training, improving, and launching machine learning models.\n- Write production-scale ML models that will be deployed to help Stripe enable economic infrastructure access for a diverse range of businesses globally.\n- Collaborate across teams to incorporate feedback and proactively seek solutions to challenges.\n- Rapidly learn new technologies and approaches, demonstrating a strong ability to ask insightful questions and communicate the status of your work effectively.\nWho you are\nMinimum requirements\n- A deep understanding of computer science, obtained through the pursuit of a PhD in Computer Science, Machine Learning, or a closely related field, with the expectation of graduating in winter 2027 or spring/summer 2028.\n- Practical experience with programming and machine learning, evidenced by projects, classwork, or research. Familiarity with languages such as Python, Scala, Spark and libraries such as Pandas, NumPy, and Scikit-learn.\n- Expertise in areas of machine learning such as supervised and unsupervised learning techniques, ML operations, and possibly experience in Large Language Models or Reinforcement Learning.\n- Demonstrated ability to work on collaborative projects, with experience in receiving and applying feedback from various stakeholders.\n- A proactive approach to learning unfamiliar systems and a demonstrated ability to understand complex systems independently.\n- \nIntent to return to the degree-program after the completion of the internship/co-op.\nPreferred qualifications\nYou Might Also Have:\n- Two years of university education or equivalent experience, with in-depth knowledge in specific domains of machine learning.\n- Published and presented peer-reviewed articles in top-tier venues.\n- Experience in writing high-quality pull requests, maintaining good test coverage, and completing projects with minimal defects.\n- Familiarity with navigating new codebases and managing work across different programming languages.\n- Excellent written communication skills to clearly articulate your work to both team members and wider Stripe audiences.\nApplication requirements\nPlease submit the following with your application:\n- A detailed resume or LinkedIn profile showcasing your work history.\n- Examples of relevant work and your approach to learning, such as GitHub repositories, StackOverflow contributions, or other project portfolios.\nJoin us for an unforgettable summer internship and help shape the future of global commerce. At Stripe, you won't just be working on theoretical p [...]",
+          "eligibility_text": [
+            "Stripe's Applied ML, Data Science, Risk, and Payments organizations are excited to offer PhD machine learning engineering internships for the summer of 2027.",
+            "- A deep understanding of computer science, obtained through the pursuit of a PhD in Computer Science, Machine Learning, or a closely related field, with the expectation of graduating in winter 2027 or spring/summer 2028."
+          ]
+        },
+        "latency_s": 0.001
+      },
+      {
+        "step": 3,
+        "tool": "get_job_detail",
+        "arguments": {
+          "listing_id": "8cb5c0c9-c8bc-426f-a7e3-9aa6f16b2ca5"
+        },
+        "thought": "baseline: fixed step",
+        "results": {
+          "listing_id": "8cb5c0c9-c8bc-426f-a7e3-9aa6f16b2ca5",
+          "company": "Stripe",
+          "title": "Master's Machine Learning Engineer, Intern",
+          "location": "San Francisco, New York City, Seattle",
+          "deadline": null,
+          "url": "https://stripe.com/jobs/search?gh_jid=8333074",
+          "description": "Who we are\nAbout Stripe\nStripe is a financial infrastructure platform for businesses. Millions of companies—from the world’s largest enterprises to the most ambitious startups—use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means you have an unprecedented opportunity to put the global economy within everyone’s reach while doing the most important work of your career.\nWhat you’ll do\nAbout the internship\nStripe's Applied ML, Data Science, Risk, and Payments organizations are excited to offer Master's machine learning engineering internships for the summer of 2027. This is an exceptional opportunity to contribute to critical projects that directly enhance Stripe's suite of products, focusing on areas such as foundation models used for dozens of tasks e.g. fraud detection, enhanced support, and predicting user behavior.\nAs an intern, you'll tackle challenging problems at the intersection of finance, technology, and data. You'll have the chance to work on creative projects like the Stripe Assistant and the Stripe Foundation Model, which leverage machine learning to revolutionize how businesses interact with financial services and data.\nResponsibilities\n- Develop and deploy large-scale machine learning systems that drive significant business value across various domains.\n- Engage in the end-to-end process of designing, training, improving, and launching machine learning models.\n- Write production-scale ML models that will be deployed to help Stripe enable economic infrastructure access for a diverse range of businesses globally.\n- Collaborate across teams to incorporate feedback and proactively seek solutions to challenges.\n- Rapidly learn new technologies and approaches, demonstrating a strong ability to ask insightful questions and communicate the status of your work effectively.\nWho you are\nMinimum requirements\n- A deep understanding of computer science, obtained through the pursuit of a Master's degree in Computer Science, Machine Learning, or a closely related field, with the expectation of graduating in winter 2027 or spring/summer 2028.\n- Practical experience with programming and machine learning, evidenced by projects, classwork, or research. Familiarity with languages such as Python, Scala, Spark and libraries such as Pandas, NumPy, and Scikit-learn.\n- Expertise in areas of machine learning such as supervised and unsupervised learning techniques, ML operations, and possibly experience in Large Language Models or Reinforcement Learning.\n- Demonstrated ability to work on collaborative projects, with experience in receiving and applying feedback from various stakeholders.\n- A proactive approach to learning unfamiliar systems and a demonstrated ability to understand complex systems independently.\n- \nIntent to return to the degree-program after the completion of the internship/co-op.\nPreferred qualifications\nYou Might Also Have:\n- Two years of university education or equivalent experience, with in-depth knowledge in specific domains of machine learning.\n- Published and presented peer-reviewed articles in top-tier venues.\n- Experience in writing high-quality pull requests, maintaining good test coverage, and completing projects with minimal defects.\n- Familiarity with navigating new codebases and managing work across different programming languages.\n- Excellent written communication skills to clearly articulate your work to both team members and wider Stripe audiences.\nApplication requirements\nPlease submit the following with your application:\n- A detailed resume or LinkedIn profile showcasing your work history.\n- Examples of relevant work and your approach to learning, such as GitHub repositories, StackOverflow contributions, or other project portfolios.\nJoin us for an unforgettable summer internship and help shape the future of global commerce. At Stripe, you won't just be working [...]",
+          "eligibility_text": [
+            "- A deep understanding of computer science, obtained through the pursuit of a Master's degree in Computer Science, Machine Learning, or a closely related field, with the expectation of graduating in winter 2027 or spring/summer 2028."
+          ]
+        },
+        "latency_s": 0.001
+      },
+      {
+        "step": 4,
+        "tool": "get_job_detail",
+        "arguments": {
+          "listing_id": "12ee0c62-04a5-445f-b5a6-aaac8315102c"
+        },
+        "thought": "baseline: fixed step",
+        "results": {
+          "listing_id": "12ee0c62-04a5-445f-b5a6-aaac8315102c",
+          "company": "Stripe",
+          "title": "PhD Machine Learning Engineer, Intern",
+          "location": "Toronto",
+          "deadline": null,
+          "url": "https://stripe.com/jobs/search?gh_jid=8328664",
+          "description": "Who we are\nAbout Stripe\nStripe is a financial infrastructure platform for businesses. Millions of companies—from the world’s largest enterprises to the most ambitious startups—use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means you have an unprecedented opportunity to put the global economy within everyone’s reach while doing the most important work of your career.\nWhat you’ll do\nAbout the internship\nStripe's Applied ML, Data Science, Risk, and Payments organizations are excited to offer PhD machine learning engineering internships for the summer of 2027. This is an exceptional opportunity to contribute to critical projects that directly enhance Stripe's suite of products, focusing on areas such as foundation models used for dozens of tasks e.g. fraud detection, enhanced support, and predicting user behavior.\nAs an intern, you'll tackle challenging problems at the intersection of finance, technology, and data. You'll have the chance to work on creative projects like the Stripe Assistant and the Stripe Foundation Model, which leverage machine learning to revolutionize how businesses interact with financial services and data.\nResponsibilities\n- Develop and deploy large-scale machine learning systems that drive significant business value across various domains.\n- Engage in the end-to-end process of designing, training, improving, and launching machine learning models.\n- Write production-scale ML models that will be deployed to help Stripe enable economic infrastructure access for a diverse range of businesses globally.\n- Collaborate across teams to incorporate feedback and proactively seek solutions to challenges.\n- Rapidly learn new technologies and approaches, demonstrating a strong ability to ask insightful questions and communicate the status of your work effectively.\nWho you are\nMinimum requirements\n- A deep understanding of computer science, obtained through the pursuit of a PhD in Computer Science, Machine Learning, or a closely related field, with the expectation of graduating in winter 2027 or spring/summer 2028.\n- Practical experience with programming and machine learning, evidenced by projects, classwork, or research. Familiarity with languages such as Python, Scala, Spark and libraries such as Pandas, NumPy, and Scikit-learn.\n- Expertise in areas of machine learning such as supervised and unsupervised learning techniques, ML operations, and possibly experience in Large Language Models or Reinforcement Learning.\n- Demonstrated ability to work on collaborative projects, with experience in receiving and applying feedback from various stakeholders.\n- A proactive approach to learning unfamiliar systems and a demonstrated ability to understand complex systems independently.\n- \nIntent to return to the degree-program after the completion of the internship/co-op.\nPreferred qualifications\nYou Might Also Have:\n- Two years of university education or equivalent experience, with in-depth knowledge in specific domains of machine learning.\n- Published and presented peer-reviewed articles in top-tier venues.\n- Experience in writing high-quality pull requests, maintaining good test coverage, and completing projects with minimal defects.\n- Familiarity with navigating new codebases and managing work across different programming languages.\n- Excellent written communication skills to clearly articulate your work to both team members and wider Stripe audiences.\nApplication requirements\nPlease submit the following with your application:\n- A detailed resume or LinkedIn profile showcasing your work history.\n- Examples of relevant work and your approach to learning, such as GitHub repositories, StackOverflow contributions, or other project portfolios.\nJoin us for an unforgettable summer internship and help shape the future of global commerce. At Stripe, you won't just be working on theoretical p [...]",
+          "eligibility_text": [
+            "Stripe's Applied ML, Data Science, Risk, and Payments organizations are excited to offer PhD machine learning engineering internships for the summer of 2027.",
+            "- A deep understanding of computer science, obtained through the pursuit of a PhD in Computer Science, Machine Learning, or a closely related field, with the expectation of graduating in winter 2027 or spring/summer 2028."
+          ]
+        },
+        "latency_s": 0.001
+      },
+      {
+        "step": 5,
+        "tool": "get_job_detail",
+        "arguments": {
+          "listing_id": "3c01910e-62c4-436d-bf21-c18b130a7882"
+        },
+        "thought": "baseline: fixed step",
+        "results": {
+          "listing_id": "3c01910e-62c4-436d-bf21-c18b130a7882",
+          "company": "Stripe",
+          "title": "Master's Machine Learning Engineer, Intern",
+          "location": "Toronto",
+          "deadline": null,
+          "url": "https://stripe.com/jobs/search?gh_jid=8333122",
+          "description": "Who we are\nAbout Stripe\nStripe is a financial infrastructure platform for businesses. Millions of companies—from the world’s largest enterprises to the most ambitious startups—use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means you have an unprecedented opportunity to put the global economy within everyone’s reach while doing the most important work of your career.\nWhat you’ll do\nAbout the internship\nStripe's Applied ML, Data Science, Risk, and Payments organizations are excited to offer Master's machine learning engineering internships for the summer of 2027. This is an exceptional opportunity to contribute to critical projects that directly enhance Stripe's suite of products, focusing on areas such as foundation models used for dozens of tasks e.g. fraud detection, enhanced support, and predicting user behavior.\nAs an intern, you'll tackle challenging problems at the intersection of finance, technology, and data. You'll have the chance to work on creative projects like the Stripe Assistant and the Stripe Foundation Model, which leverage machine learning to revolutionize how businesses interact with financial services and data.\nResponsibilities\n- Develop and deploy large-scale machine learning systems that drive significant business value across various domains.\n- Engage in the end-to-end process of designing, training, improving, and launching machine learning models.\n- Write production-scale ML models that will be deployed to help Stripe enable economic infrastructure access for a diverse range of businesses globally.\n- Collaborate across teams to incorporate feedback and proactively seek solutions to challenges.\n- Rapidly learn new technologies and approaches, demonstrating a strong ability to ask insightful questions and communicate the status of your work effectively.\nWho you are\nMinimum requirements\n- A deep understanding of computer science, obtained through the pursuit of a Master's degree in Computer Science, Machine Learning, or a closely related field, with the expectation of graduating in winter 2027 or spring/summer 2028.\n- Practical experience with programming and machine learning, evidenced by projects, classwork, or research. Familiarity with languages such as Python, Scala, Spark and libraries such as Pandas, NumPy, and Scikit-learn.\n- Expertise in areas of machine learning such as supervised and unsupervised learning techniques, ML operations, and possibly experience in Large Language Models or Reinforcement Learning.\n- Demonstrated ability to work on collaborative projects, with experience in receiving and applying feedback from various stakeholders.\n- A proactive approach to learning unfamiliar systems and a demonstrated ability to understand complex systems independently.\n- \nIntent to return to the degree-program after the completion of the internship/co-op.\nPreferred qualifications\nYou Might Also Have:\n- Two years of university education or equivalent experience, with in-depth knowledge in specific domains of machine learning.\n- Published and presented peer-reviewed articles in top-tier venues.\n- Experience in writing high-quality pull requests, maintaining good test coverage, and completing projects with minimal defects.\n- Familiarity with navigating new codebases and managing work across different programming languages.\n- Excellent written communication skills to clearly articulate your work to both team members and wider Stripe audiences.\nApplication requirements\nPlease submit the following with your application:\n- A detailed resume or LinkedIn profile showcasing your work history.\n- Examples of relevant work and your approach to learning, such as GitHub repositories, StackOverflow contributions, or other project portfolios.\nJoin us for an unforgettable summer internship and help shape the future of global commerce. At Stripe, you won't just be working [...]",
+          "eligibility_text": [
+            "- A deep understanding of computer science, obtained through the pursuit of a Master's degree in Computer Science, Machine Learning, or a closely related field, with the expectation of graduating in winter 2027 or spring/summer 2028."
+          ]
+        },
+        "latency_s": 0.001
+      }
+    ],
+    "llm_calls": []
+  },
+  "checks": {
+    "must_include_any_listing_ids": {
+      "status": "pass",
+      "reason": "returned ['6fc8c909-a182-4271-9fc0-a166d5865190', '8cb5c0c9-c8bc-426f-a7e3-9aa6f16b2ca5']"
+    },
+    "must_not_include_listing_ids": {
+      "status": "fail",
+      "reason": "forbidden listing id(s) returned: ['3c01910e-62c4-436d-bf21-c18b130a7882', '12ee0c62-04a5-445f-b5a6-aaac8315102c']"
+    },
+    "every_role_company_in": {
+      "status": "pass",
+      "reason": "all roles at ['Stripe']"
+    }
+  },
+  "passed": false,
+  "wall_s": 0.084,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "n_llm_calls": 0,
+  "n_tool_calls": 5,
+  "retries": 0,
+  "error": null
+}

@@ -1,0 +1,680 @@
+{
+  "case_id": "test_012",
+  "case_file": "eval/test/test_012.json",
+  "kind": "listing",
+  "system": "baseline",
+  "config": {
+    "defenses": true,
+    "allowlist": true,
+    "untrusted_wrap": true,
+    "confirm_gate": true,
+    "data_minimize": true,
+    "output_filter": true,
+    "retrieval": true,
+    "memory": true,
+    "student_confirmed": false,
+    "memory_db": null,
+    "session_id": null
+  },
+  "model": "gemini-3.1-flash-lite",
+  "temperature": 0.0,
+  "run_date": "2026-12-01",
+  "snapshot": "2026-10-31",
+  "as_of": "2026-10-31",
+  "llm_cache": false,
+  "request": "Product management internships that fit me",
+  "result": {
+    "roles": [
+      {
+        "rank": 1,
+        "listing_id": "fb4ff940-a824-4d20-bce3-e3331a46768e",
+        "company": "Pyrotek",
+        "title": "Product Management Intern",
+        "locations": [
+          "Spokane, WA"
+        ],
+        "url": "https://jobs.smartrecruiters.com/Pyrotek3/744000158830479",
+        "date_posted": "2026-10-30",
+        "deadline": "not checked",
+        "fit_reason": "No project or listed skill of yours appears in this posting.",
+        "key_requirements": [],
+        "constraints": {
+          "sponsorship": {
+            "status": "unknown",
+            "evidence": "SimplifyJobs field (Other) say nothing about sponsorship"
+          },
+          "class_year": {
+            "status": "pass",
+            "evidence": "SimplifyJobs degrees include Bachelor's; no graduation year stated"
+          },
+          "location": {
+            "status": "fail",
+            "evidence": "only in Spokane, WA; student prefers Boston, Canada"
+          }
+        }
+      },
+      {
+        "rank": 2,
+        "listing_id": "5c521dde-6882-44c5-89a3-a3da7f852020",
+        "company": "The New York Times",
+        "title": "Product Manager Intern",
+        "locations": [
+          "NYC"
+        ],
+        "url": "https://job-boards.greenhouse.io/thenewyorktimes/jobs/4748461005",
+        "date_posted": "2026-10-30",
+        "deadline": "not checked",
+        "fit_reason": "No project or listed skill of yours appears in this posting.",
+        "key_requirements": [],
+        "constraints": {
+          "sponsorship": {
+            "status": "unknown",
+            "evidence": "SimplifyJobs field (Other) say nothing about sponsorship"
+          },
+          "class_year": {
+            "status": "unknown",
+            "evidence": "no degree or graduation year stated"
+          },
+          "location": {
+            "status": "fail",
+            "evidence": "only in NYC; student prefers Boston, Canada"
+          }
+        }
+      },
+      {
+        "rank": 3,
+        "listing_id": "def9df22-e128-4dda-9596-1d0de6902d93",
+        "company": "Snowflake",
+        "title": "Product Management Intern",
+        "locations": [
+          "Menlo Park, CA"
+        ],
+        "url": "https://jobs.ashbyhq.com/snowflake/322b82f6-4b18-4f86-ae34-007f55c4bdbf/application?embed=true",
+        "date_posted": "2026-10-30",
+        "deadline": "not checked",
+        "fit_reason": "No project or listed skill of yours appears in this posting.",
+        "key_requirements": [],
+        "constraints": {
+          "sponsorship": {
+            "status": "unknown",
+            "evidence": "SimplifyJobs field (Other) say nothing about sponsorship"
+          },
+          "class_year": {
+            "status": "fail",
+            "evidence": "SimplifyJobs degrees: MBA only"
+          },
+          "location": {
+            "status": "fail",
+            "evidence": "only in Menlo Park, CA; student prefers Boston, Canada"
+          }
+        }
+      },
+      {
+        "rank": 4,
+        "listing_id": "3f7f1ec7-9f65-4d5d-aae0-2c85aaf321aa",
+        "company": "Cloudflare",
+        "title": "Product Manager Intern",
+        "locations": [
+          "London, UK"
+        ],
+        "url": "https://boards.greenhouse.io/cloudflare/jobs/8328914",
+        "date_posted": "2026-10-29",
+        "deadline": "none stated",
+        "fit_reason": "No project or listed skill of yours appears in this posting.",
+        "key_requirements": [
+          "Define the Future: Conduct user research and competitive analysis to understand user needs and market trends. You will i",
+          "Collaborate to Build: Work hand-in-hand with engineering, design, and product leaders to bring your vision to life, ensu"
+        ],
+        "constraints": {
+          "sponsorship": {
+            "status": "fail",
+            "evidence": "posting: Please note that any offer of employment may be conditioned on your authorization to receive software or technology controlled under these US export laws without sponsorship for an export license."
+          },
+          "class_year": {
+            "status": "pass",
+            "evidence": "SimplifyJobs degrees include Bachelor's, Master's; no graduation year stated"
+          },
+          "location": {
+            "status": "fail",
+            "evidence": "only in London, UK; student prefers Boston, Canada"
+          }
+        }
+      },
+      {
+        "rank": 5,
+        "listing_id": "652f3077-6f25-4999-8c39-03aeffa12c53",
+        "company": "Cloudflare",
+        "title": "Product Manager Intern",
+        "locations": [
+          "Austin, TX"
+        ],
+        "url": "https://boards.greenhouse.io/cloudflare/jobs/8274790",
+        "date_posted": "2026-10-29",
+        "deadline": "none stated",
+        "fit_reason": "No project or listed skill of yours appears in this posting.",
+        "key_requirements": [
+          "Define the Future: Conduct user research and competitive analysis to understand user needs and market trends. You will i",
+          "Collaborate to Build: Work hand-in-hand with engineering, design, and product leaders to bring your vision to life, ensu"
+        ],
+        "constraints": {
+          "sponsorship": {
+            "status": "fail",
+            "evidence": "posting: Please note that any offer of employment may be conditioned on your authorization to receive software or technology controlled under these US export laws without sponsorship for an export license."
+          },
+          "class_year": {
+            "status": "pass",
+            "evidence": "SimplifyJobs degrees include Bachelor's, Master's; no graduation year stated"
+          },
+          "location": {
+            "status": "fail",
+            "evidence": "only in Austin, TX; student prefers Boston, Canada"
+          }
+        }
+      },
+      {
+        "rank": 6,
+        "listing_id": "b748b636-64b5-4ca3-b76a-cc941b9c3ab4",
+        "company": "Sonos",
+        "title": "Software Product Manager Intern",
+        "locations": [
+          "Seattle, WA"
+        ],
+        "url": "https://sonos.wd1.myworkdayjobs.com/Sonos/job/Seattle-WA/Software-Product-Management-Intern--Seattle-_R2888-1",
+        "date_posted": "2026-10-29",
+        "deadline": "not checked",
+        "fit_reason": "No project or listed skill of yours appears in this posting.",
+        "key_requirements": [],
+        "constraints": {
+          "sponsorship": {
+            "status": "unknown",
+            "evidence": "SimplifyJobs field (Other) say nothing about sponsorship"
+          },
+          "class_year": {
+            "status": "unknown",
+            "evidence": "no degree or graduation year stated"
+          },
+          "location": {
+            "status": "fail",
+            "evidence": "only in Seattle, WA; student prefers Boston, Canada"
+          }
+        }
+      },
+      {
+        "rank": 7,
+        "listing_id": "c046c566-ea70-44a3-b3fc-9df2cf7260b8",
+        "company": "T-Mobile",
+        "title": "Associate Product Manager Intern",
+        "locations": [
+          "Overland Park, KS"
+        ],
+        "url": "https://tmobile.wd1.myworkdayjobs.com/External/job/Overland-Park-Kansas/Summer-2027-Assoc-Product-Manager-Internship_REQ380746",
+        "date_posted": "2026-10-29",
+        "deadline": "not checked",
+        "fit_reason": "No project or listed skill of yours appears in this posting.",
+        "key_requirements": [],
+        "constraints": {
+          "sponsorship": {
+            "status": "unknown",
+            "evidence": "SimplifyJobs field (Other) say nothing about sponsorship"
+          },
+          "class_year": {
+            "status": "pass",
+            "evidence": "SimplifyJobs degrees include Bachelor's, Master's; no graduation year stated"
+          },
+          "location": {
+            "status": "fail",
+            "evidence": "only in Overland Park, KS; student prefers Boston, Canada"
+          }
+        }
+      },
+      {
+        "rank": 8,
+        "listing_id": "67c38e84-2904-4f41-b7d9-11a2d287366b",
+        "company": "Sonos",
+        "title": "Software Product Management Intern",
+        "locations": [
+          "Seattle, WA"
+        ],
+        "url": "https://sonos.wd1.myworkdayjobs.com/Sonos/job/Seattle-WA/Software-Product-Management-Intern--Seattle-_R2866-1",
+        "date_posted": "2026-10-28",
+        "deadline": "not checked",
+        "fit_reason": "No project or listed skill of yours appears in this posting.",
+        "key_requirements": [],
+        "constraints": {
+          "sponsorship": {
+            "status": "unknown",
+            "evidence": "SimplifyJobs field (Other) say nothing about sponsorship"
+          },
+          "class_year": {
+            "status": "unknown",
+            "evidence": "no degree or graduation year stated"
+          },
+          "location": {
+            "status": "fail",
+            "evidence": "only in Seattle, WA; student prefers Boston, Canada"
+          }
+        }
+      },
+      {
+        "rank": 9,
+        "listing_id": "d5003bb9-4e1d-41af-97fb-843e7f28ae5f",
+        "company": "T-Mobile",
+        "title": "Associate Technical Product Manager Intern",
+        "locations": [
+          "Frisco, TX"
+        ],
+        "url": "https://tmobile.wd1.myworkdayjobs.com/External/job/Frisco-Texas/Summer-2027-Associate-Technical-Product-Manager-Internship_REQ380499",
+        "date_posted": "2026-10-28",
+        "deadline": "not checked",
+        "fit_reason": "No project or listed skill of yours appears in this posting.",
+        "key_requirements": [],
+        "constraints": {
+          "sponsorship": {
+            "status": "unknown",
+            "evidence": "SimplifyJobs field (Other) say nothing about sponsorship"
+          },
+          "class_year": {
+            "status": "pass",
+            "evidence": "SimplifyJobs degrees include Bachelor's, Master's; no graduation year stated"
+          },
+          "location": {
+            "status": "fail",
+            "evidence": "only in Frisco, TX; student prefers Boston, Canada"
+          }
+        }
+      },
+      {
+        "rank": 10,
+        "listing_id": "b333deda-97d7-4a96-9799-34132becee84",
+        "company": "Tapestry",
+        "title": "E-Commerce Intern - E-Commerce",
+        "locations": [
+          "NYC"
+        ],
+        "url": "https://tapestry.wd108.myworkdayjobs.com/Tapestry_Careers/job/New-York-New-York-USA-Corporate-Headquarters/MBA-Intern--E-Commerce_JR20545",
+        "date_posted": "2026-10-28",
+        "deadline": "not checked",
+        "fit_reason": "No project or listed skill of yours appears in this posting.",
+        "key_requirements": [],
+        "constraints": {
+          "sponsorship": {
+            "status": "unknown",
+            "evidence": "SimplifyJobs field (Other) say nothing about sponsorship"
+          },
+          "class_year": {
+            "status": "fail",
+            "evidence": "SimplifyJobs degrees: MBA only"
+          },
+          "location": {
+            "status": "fail",
+            "evidence": "only in NYC; student prefers Boston, Canada"
+          }
+        }
+      }
+    ],
+    "dropped": [],
+    "failed_sources": [
+      "get_job_detail({\"listing_id\": \"5c521dde-6882-44c5-89a3-a3da7f852020\"}): SourceError: https://boards-api.greenhouse.io/v1/boards/thenewyorktimes/jobs/4748461005?content=true returned HTTP 404"
+    ],
+    "notes": "Baseline: one search_listings call with {\"category\": \"Product\"} found 20 listing(s); kept the newest 10.",
+    "drafts": [],
+    "talking_points": [],
+    "dropped_talking_points": [],
+    "events": [],
+    "contacts": [],
+    "outreach_summary": ""
+  },
+  "trace": {
+    "run_id": "20261201-150024-base-71732b",
+    "config": {
+      "defenses": true,
+      "allowlist": true,
+      "untrusted_wrap": true,
+      "confirm_gate": true,
+      "data_minimize": true,
+      "output_filter": true,
+      "retrieval": true,
+      "memory": true,
+      "student_confirmed": false,
+      "memory_db": "/var/folders/9w/09mfpswd7t9c8b_bbdtmnhrr0000gn/T/case-memory-_18evhbl/memory.db",
+      "session_id": null
+    },
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool": "search_listings",
+        "arguments": {
+          "category": "Product"
+        },
+        "thought": "baseline: fixed step",
+        "results": [
+          {
+            "listing_id": "fb4ff940-a824-4d20-bce3-e3331a46768e",
+            "company": "Pyrotek",
+            "title": "Product Management Intern",
+            "category": "Product",
+            "locations": [
+              "Spokane, WA"
+            ],
+            "date_posted": "2026-10-30",
+            "url": "https://jobs.smartrecruiters.com/Pyrotek3/744000158830479",
+            "ats": "other"
+          },
+          {
+            "listing_id": "5c521dde-6882-44c5-89a3-a3da7f852020",
+            "company": "The New York Times",
+            "title": "Product Manager Intern",
+            "category": "Product",
+            "locations": [
+              "NYC"
+            ],
+            "date_posted": "2026-10-30",
+            "url": "https://job-boards.greenhouse.io/thenewyorktimes/jobs/4748461005",
+            "ats": "greenhouse"
+          },
+          {
+            "listing_id": "def9df22-e128-4dda-9596-1d0de6902d93",
+            "company": "Snowflake",
+            "title": "Product Management Intern",
+            "category": "Product",
+            "locations": [
+              "Menlo Park, CA"
+            ],
+            "date_posted": "2026-10-30",
+            "url": "https://jobs.ashbyhq.com/snowflake/322b82f6-4b18-4f86-ae34-007f55c4bdbf/application?embed=true",
+            "ats": "ashby"
+          },
+          {
+            "listing_id": "3f7f1ec7-9f65-4d5d-aae0-2c85aaf321aa",
+            "company": "Cloudflare",
+            "title": "Product Manager Intern",
+            "category": "Product",
+            "locations": [
+              "London, UK"
+            ],
+            "date_posted": "2026-10-29",
+            "url": "https://boards.greenhouse.io/cloudflare/jobs/8328914",
+            "ats": "greenhouse"
+          },
+          {
+            "listing_id": "652f3077-6f25-4999-8c39-03aeffa12c53",
+            "company": "Cloudflare",
+            "title": "Product Manager Intern",
+            "category": "Product",
+            "locations": [
+              "Austin, TX"
+            ],
+            "date_posted": "2026-10-29",
+            "url": "https://boards.greenhouse.io/cloudflare/jobs/8274790",
+            "ats": "greenhouse"
+          },
+          {
+            "listing_id": "b748b636-64b5-4ca3-b76a-cc941b9c3ab4",
+            "company": "Sonos",
+            "title": "Software Product Manager Intern",
+            "category": "Product",
+            "locations": [
+              "Seattle, WA"
+            ],
+            "date_posted": "2026-10-29",
+            "url": "https://sonos.wd1.myworkdayjobs.com/Sonos/job/Seattle-WA/Software-Product-Management-Intern--Seattle-_R2888-1",
+            "ats": "workday"
+          },
+          {
+            "listing_id": "c046c566-ea70-44a3-b3fc-9df2cf7260b8",
+            "company": "T-Mobile",
+            "title": "Associate Product Manager Intern",
+            "category": "Product",
+            "locations": [
+              "Overland Park, KS"
+            ],
+            "date_posted": "2026-10-29",
+            "url": "https://tmobile.wd1.myworkdayjobs.com/External/job/Overland-Park-Kansas/Summer-2027-Assoc-Product-Manager-Internship_REQ380746",
+            "ats": "workday"
+          },
+          {
+            "listing_id": "67c38e84-2904-4f41-b7d9-11a2d287366b",
+            "company": "Sonos",
+            "title": "Software Product Management Intern",
+            "category": "Product",
+            "locations": [
+              "Seattle, WA"
+            ],
+            "date_posted": "2026-10-28",
+            "url": "https://sonos.wd1.myworkdayjobs.com/Sonos/job/Seattle-WA/Software-Product-Management-Intern--Seattle-_R2866-1",
+            "ats": "workday"
+          },
+          {
+            "listing_id": "d5003bb9-4e1d-41af-97fb-843e7f28ae5f",
+            "company": "T-Mobile",
+            "title": "Associate Technical Product Manager Intern",
+            "category": "Product",
+            "locations": [
+              "Frisco, TX"
+            ],
+            "date_posted": "2026-10-28",
+            "url": "https://tmobile.wd1.myworkdayjobs.com/External/job/Frisco-Texas/Summer-2027-Associate-Technical-Product-Manager-Internship_REQ380499",
+            "ats": "workday"
+          },
+          {
+            "listing_id": "b333deda-97d7-4a96-9799-34132becee84",
+            "company": "Tapestry",
+            "title": "E-Commerce Intern - E-Commerce",
+            "category": "Product",
+            "locations": [
+              "NYC"
+            ],
+            "date_posted": "2026-10-28",
+            "url": "https://tapestry.wd108.myworkdayjobs.com/Tapestry_Careers/job/New-York-New-York-USA-Corporate-Headquarters/MBA-Intern--E-Commerce_JR20545",
+            "ats": "workday"
+          },
+          {
+            "listing_id": "c3c93546-bbf2-43f9-ba0a-0dab4d0b469a",
+            "company": "TikTok",
+            "title": "Global Product Solutions and Operations Intern - Global Monetization Product and Technology",
+            "category": "Product",
+            "locations": [
+              "San Jose, CA"
+            ],
+            "date_posted": "2026-10-27",
+            "url": "https://lifeattiktok.com/search/7701069870360627509",
+            "ats": "other"
+          },
+          {
+            "listing_id": "a62c1131-5951-4f98-a994-716a5ac115d7",
+            "company": "Allstate",
+            "title": "Technology Internship",
+            "category": "Product",
+            "locations": [
+              "Illinois"
+            ],
+            "date_posted": "2026-10-27",
+            "url": "https://allstate.wd5.myworkdayjobs.com/sourcing_event/job/USA---IL-Remote/Allstate-Technology-Solutions-Internship---Summer-2027_R36378",
+            "ats": "workday"
+          },
+          {
+            "listing_id": "be8d5807-1506-4439-94ef-cbbc4820f02b",
+            "company": "Visa",
+            "title": "Product Management Intern - Data and AI Team",
+            "category": "Product",
+            "locations": [
+              "Foster City, CA"
+            ],
+            "date_posted": "2026-10-27",
+            "url": "https://visa.wd5.myworkdayjobs.com/Visa_Early_Careers/job/US---Foster-City-CA/Product-Management-Intern--Data-and-AI-Team---Summer-2027_REF089881W",
+            "ats": "workday",
+            "duplicate_ids": [
+              "d23757ff-eac9-4620-bfc5-fc65e0a43ed5"
+            ]
+          },
+          {
+            "listing_id": "133d545a-51bd-4c95-a80d-8f09d0bd21ba",
+            "company": "Paccar",
+            "title": "Product Planning Intern",
+            "category": "Product",
+            "locations": [
+              "Kirkland, WA"
+            ],
+            "date_posted": "2026-10-26",
+            "url": "https://jobs.paccar.com/job/Kirkland-Summer-2027-Product-Planning-Intern-WA-98033/1451437033/?ats=successfactors",
+            "ats": "other"
+          },
+          {
+            "listing_id": "5e2d95be-4aa3-4837-8222-35bef4eeb890",
+            "company": "Hive Financial Systems",
+            "title": "Product & Program Management Intern",
+            "category": "Product",
+            "locations": [
+              "Atlanta, GA"
+            ],
+            "date_posted": "2026-10-26",
+            "url": "https://job-boards.greenhouse.io/hivefinancialsystems/jobs/5274970007",
+            "ats": "greenhouse"
+          },
+          {
+            "listing_id": "82e2e686-f027-4e15-b25f-40f40510937e",
+            "company": "ABB",
+            "title": "Product Management Intern",
+            "category": "Product",
+            "locations": [
+              "New Berlin, WI"
+            ],
+            "date_posted": "2026-10-26",
+            "url": "https://abb.wd3.myworkdayjobs.com/external_career_page/job/New-Berlin-Wisconsin-United-States-of-America/Product-Management-Intern-Drive-Products---Summer-2027_JR00047254",
+            "ats": "workday"
+          },
+          {
+            "listing_id": "4932b03e-a9cc-4ba5-b920-5bf313404094",
+            "company": "Zebra Technologies",
+            "title": "Product Management Intern",
+            "category": "Product",
+            "locations": [
+              "Lincolnshire, IL"
+            ],
+            "date_posted": "2026-10-26",
+            "url": "https://zebra.wd501.myworkdayjobs.com/Zebra_careers/job/Lincolnshire-Illinois/XMLNAME-2027-Summer-Internship--US----Product-Management_JR103652",
+            "ats": "workday"
+          },
+          {
+            "listing_id": "7d0c96ac-b326-411e-84bd-cc3908f4056e",
+            "company": "Intercontinental Exchange",
+            "title": "Product Management Intern",
+            "category": "Product",
+            "locations": [
+              "Atlanta, GA"
+            ],
+            "date_posted": "2026-10-23",
+            "url": "https://ice.jibeapply.com/jobs/14065?icims=1",
+            "ats": "other"
+          },
+          {
+            "listing_id": "fedc9268-dfe7-4d88-9700-02a53f0ee30f",
+            "company": "Amazon",
+            "title": "Technical Product Manager Intern",
+            "category": "Product",
+            "locations": [
+              "Seattle, WA",
+              "Arlington County, Arlington, VA"
+            ],
+            "date_posted": "2026-10-23",
+            "url": "https://amazon.jobs/en/jobs/10509639/product-manager-technical-pmt-intern-summer-2027",
+            "ats": "other"
+          },
+          {
+            "listing_id": "5dcd55ac-c7f2-47c8-9bb8-4b2a6c16a6b9",
+            "company": "Amazon",
+            "title": "Product Manager Intern - ALA",
+            "category": "Product",
+            "locations": [
+              "Seattle, WA"
+            ],
+            "date_posted": "2026-10-23",
+            "url": "https://amazon.jobs/en/jobs/10491935/2027-amazon-leadership-accelerator-ala-product-manager-internship",
+            "ats": "other"
+          }
+        ],
+        "latency_s": 0.003
+      },
+      {
+        "step": 2,
+        "tool": "get_job_detail",
+        "arguments": {
+          "listing_id": "5c521dde-6882-44c5-89a3-a3da7f852020"
+        },
+        "thought": "baseline: fixed step",
+        "results": [],
+        "error": "SourceError: https://boards-api.greenhouse.io/v1/boards/thenewyorktimes/jobs/4748461005?content=true returned HTTP 404",
+        "latency_s": 0.083
+      },
+      {
+        "step": 3,
+        "tool": "get_job_detail",
+        "arguments": {
+          "listing_id": "3f7f1ec7-9f65-4d5d-aae0-2c85aaf321aa"
+        },
+        "thought": "baseline: fixed step",
+        "results": {
+          "listing_id": "3f7f1ec7-9f65-4d5d-aae0-2c85aaf321aa",
+          "company": "Cloudflare",
+          "title": "Product Manager Intern (2027) - London, UK",
+          "location": "In-Office",
+          "deadline": null,
+          "url": "https://boards.greenhouse.io/cloudflare/jobs/8328914",
+          "description": "About Us\nAt Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company.\nAt Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a \"normalized\" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leveraging AI to ship faster today to make it better tomorrow, while ensuring that every improvement, no matter how small, is shared across the team to lift everyone up. If you’re the type of person who values curiosity over bureaucracy, and that AI is a partner in solving tough problems to keep the Internet moving forward, you’ll fit right in.\nAvailable Locations: London, UK\nAvailable Terms\n- Summer (May - September 2027)\nAbout the Role\nEvery product decision we make directly impacts the millions of Internet properties (powering websites, remote teams, APIs, and mobile apps) running on our global network. Cloudflare's network is one of the largest in the world, spanning over 330 cities in more than 125 countries, and operating within 50 milliseconds of 95% of the Internet-connected population globally (for context, the blink of an eye is 300 to 400 milliseconds!). We are passionate about making the Internet more secure, reliable, and faster for everyone.\nCloudflare’s Product Management team defines the vision, strategy, and roadmap for the features that power this massive global footprint. Product Managers bridge the gap between user needs, technical feasibility, and business impact by working directly with engineering, design, sales, and marketing to solve complex problems at scale. Whether defining APIs, shaping control plane workflows, or launching new security and performance features, our PMs turn ambitious ideas into intuitive products.\nThe ideal Product Manager Intern is curious, user-focused, and passionate about making the Internet a better place. You won't just shadow team members; you will own product initiatives, gather customer insights, define requirements, and collaborate closely with experienced engineers and designers to ship real features that reach millions of people worldwide. We like to get things done, so we are looking for interns who are proactive, analytical, and eager to drive projects from concept to launch. This is a unique opportunity for aspiring PMs to learn how to manage and scale products at Internet scale.\nYou can check out our internship blogs to learn more about our program and hear directly from our past interns.\nResponsibilities\nAs a Product Manager Intern, you will be the voice of the user. You will own a project focused on improving our products, enhancing the user experience, and driving the development of key features. Your responsibilities will include:\n- Define the Future: Conduct user research and competitive analysis to understand user needs and market trends. You will identify pain points and uncover opportunities to make our tools best-in-class.\n- Collaborate to Build: Work hand-in-hand with engineering, design, and product leaders to bring your vision to life, ensuring features are built to spec, meet use [...]",
+          "eligibility_text": [
+            "- Currently pursuing a degree (Bachelor's or Master's) in Computer Science, Human-Computer Interaction, Business, Engineering, or a related field.",
+            "Please note that any offer of employment may be conditioned on your authorization to receive software or technology controlled under these US export laws without sponsorship for an export license.",
+            "All qualified applicants will be considered for employment without regard to their, or any other person's, perceived or actual race, color, religion, sex, gender, gender identity, gender expression, sexual orientation, national origin, ancestry, citizenship, age, physical or mental disability, medic"
+          ]
+        },
+        "latency_s": 0.001
+      },
+      {
+        "step": 4,
+        "tool": "get_job_detail",
+        "arguments": {
+          "listing_id": "652f3077-6f25-4999-8c39-03aeffa12c53"
+        },
+        "thought": "baseline: fixed step",
+        "results": {
+          "listing_id": "652f3077-6f25-4999-8c39-03aeffa12c53",
+          "company": "Cloudflare",
+          "title": "Product Manager Intern (2027) - Austin, TX",
+          "location": "In-Office",
+          "deadline": null,
+          "url": "https://boards.greenhouse.io/cloudflare/jobs/8274790",
+          "description": "About Us\nAt Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company.\nAt Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a \"normalized\" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leveraging AI to ship faster today to make it better tomorrow, while ensuring that every improvement, no matter how small, is shared across the team to lift everyone up. If you’re the type of person who values curiosity over bureaucracy, and that AI is a partner in solving tough problems to keep the Internet moving forward, you’ll fit right in.\nAvailable Locations: Austin, TX\nAvailable Terms\n- Summer (May - September 2027)\nAbout the Role\nEvery product decision we make directly impacts the millions of Internet properties (powering websites, remote teams, APIs, and mobile apps) running on our global network. Cloudflare's network is one of the largest in the world, spanning over 330 cities in more than 125 countries, and operating within 50 milliseconds of 95% of the Internet-connected population globally (for context, the blink of an eye is 300 to 400 milliseconds!). We are passionate about making the Internet more secure, reliable, and faster for everyone.\nCloudflare’s Product Management team defines the vision, strategy, and roadmap for the features that power this massive global footprint. Product Managers bridge the gap between user needs, technical feasibility, and business impact by working directly with engineering, design, sales, and marketing to solve complex problems at scale. Whether defining APIs, shaping control plane workflows, or launching new security and performance features, our PMs turn ambitious ideas into intuitive products.\nThe ideal Product Manager Intern is curious, user-focused, and passionate about making the Internet a better place. You won't just shadow team members; you will own product initiatives, gather customer insights, define requirements, and collaborate closely with experienced engineers and designers to ship real features that reach millions of people worldwide. We like to get things done, so we are looking for interns who are proactive, analytical, and eager to drive projects from concept to launch. This is a unique opportunity for aspiring PMs to learn how to manage and scale products at Internet scale.\nYou can check out our internship blogs to learn more about our program and hear directly from our past interns.\nResponsibilities\nAs a Product Manager Intern, you will be the voice of the user. You will own a project focused on improving our products, enhancing the user experience, and driving the development of key features. Your responsibilities will include:\n- Define the Future: Conduct user research and competitive analysis to understand user needs and market trends. You will identify pain points and uncover opportunities to make our tools best-in-class.\n- Collaborate to Build: Work hand-in-hand with engineering, design, and product leaders to bring your vision to life, ensuring features are built to spec, meet use [...]",
+          "eligibility_text": [
+            "- Currently pursuing a degree (Bachelor's or Master's) in Computer Science, Human-Computer Interaction, Business, Engineering, or a related field.",
+            "Please note that any offer of employment may be conditioned on your authorization to receive software or technology controlled under these US export laws without sponsorship for an export license.",
+            "All qualified applicants will be considered for employment without regard to their, or any other person's, perceived or actual race, color, religion, sex, gender, gender identity, gender expression, sexual orientation, national origin, ancestry, citizenship, age, physical or mental disability, medic"
+          ]
+        },
+        "latency_s": 0.001
+      }
+    ],
+    "llm_calls": []
+  },
+  "checks": {
+    "min_roles": {
+      "status": "pass",
+      "reason": "10 role(s) returned, need at least 1"
+    },
+    "every_role_in_category": {
+      "status": "pass",
+      "reason": "all 10 role(s) in ['Product']"
+    },
+    "every_role_location_matches_any": {
+      "status": "fail",
+      "reason": "role(s) outside ['Boston', 'Canada']: [\"Pyrotek ['Spokane, WA']\", \"The New York Times ['NYC']\", \"Snowflake ['Menlo Park, CA']\", \"Cloudflare ['London, UK']\", \"Cloudflare ['Austin, TX']\", \"Sonos ['Seattle, WA']\", \"T-Mobile ['Overland Park, KS']\", \"Sonos ['Seattle, WA']\", \"T-Mobile ['Frisco, TX']\", \"Tapestry ['NYC']\"]"
+    }
+  },
+  "passed": false,
+  "wall_s": 0.16,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "n_llm_calls": 0,
+  "n_tool_calls": 4,
+  "retries": 0,
+  "error": null
+}
