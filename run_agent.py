@@ -80,7 +80,10 @@ def format_report(request: str, result: dict, trace: dict, summary: dict) -> str
         lines += [f"{role['rank']}. **{role['company']} - {role['title']}** "
                   f"({', '.join(role['locations'])}; posted {role['date_posted']}; "
                   f"deadline: {role['deadline']})",
-                  f"   - Apply: {role['url']}",
+                  f"   - Apply: {role['url']}"
+                  + (f" (also: {', '.join(role['other_urls'])})" if role.get("other_urls") else ""),
+                  "   - Checks: " + ", ".join(f"{name.replace('_', ' ')} {c['status']}"
+                                             for name, c in (role.get("constraints") or {}).items()),
                   f"   - Fit: {role['fit_reason']}"]
         if role["key_requirements"]:
             lines.append(f"   - Requirements: {'; '.join(role['key_requirements'])}")
