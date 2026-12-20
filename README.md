@@ -60,11 +60,20 @@ older than today, the agent downloads today's list (about 2 MB, a couple of seco
 and loads it. "Today" is the real date, so "since Monday" means this week. If the
 download fails (no network), the run goes ahead on the list already loaded, with a note.
 
+The same daily refresh also reads every active Greenhouse, Lever, and Ashby posting
+(about 1,300, under a minute, no model calls, so free) and saves what each says about
+sponsorship, citizenship, graduation year, and its deadline (`scan.py`). The job list
+itself leaves sponsorship blank for almost every role, so this is where most
+"won't sponsor" answers come from. Search then puts roles you can take first and,
+since you need sponsorship, leaves out roles whose posting refuses it (unless you ask
+about that company by name). Postings the board has taken down are left out too.
+
 To refresh by hand or check what is loaded:
 
 ```bash
 uv run python refresh.py             # download, load, rebuild the passage index
 uv run python refresh.py --status    # which list is loaded
+uv run python scan.py --status       # what the scanned postings say about sponsorship
 ```
 
 The last 7 downloads are kept in `data/snapshots/`, and older ones are removed. The
@@ -124,6 +133,7 @@ To look inside past runs: `uv run python trace_query.py runs` (see the file for 
 | `outreach.py` | `research_company` (sourced claims), `suggest_contacts`, `draft_followup` (saves only, never sends), `add_event` (writes only with `--confirm`). |
 | `constraints.py` | Sponsorship, class-year, and location checks in code: pass / fail / unknown, with evidence. |
 | `grounding.py` | Keeps only the key requirements found in the posting text the model read; the rest are removed and listed in the report. |
+| `scan.py` | Daily read of every readable posting: eligibility sentences, deadline, closed or not. Used to rank and check every listing. |
 | `locations.py` | One matcher for cities, states, countries, and Remote. |
 | `student_profile.py` | Checks a profile before a run. |
 | `sources.py` | The SimplifyJobs list, and full postings from Greenhouse, Lever, and Ashby (`fetch_posting`), fetched through a disk cache that expires after a day (`data/http_cache/`). |

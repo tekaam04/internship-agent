@@ -30,11 +30,13 @@ import operator
 from constraints import check_constraints, statuses
 from db import listing_rows
 from grounding import check_requirements
+from scan import stored_postings
 from defenses import (allowed_tools, blocked_reason, fence, filter_text, minimize_profile,
                       untrusted_rule)
 from llm import DEV_MODEL, complete_with_usage
 from memory import MEMORY_DB, Memory
-from tools import TOOL_SCHEMAS, TOOLS, listing_summary
+from sources import READABLE_ATS
+from tools import TOOL_SCHEMAS, TOOLS, duplicate_key, listing_summary
 from traces import redact, redact_value, save_run
 
 
@@ -257,6 +259,8 @@ Rules:
   allowed: one search per category ("software or ML" means both Software
   and AI/ML/Data), or per preferred place (including Remote) when the
   request names no place.
+- Use posted_after only when the request mentions a time ("since Monday",
+  "this week", "new"); otherwise leave it out so older open roles are found.
 - keywords must ALL appear in a title or company name, so use one or two
   words (a company name, or a word like "quant"), and prefer the category
   filter for a field of work.
@@ -406,10 +410,14 @@ def _finalize(state: AgentState, answer: dict) -> dict:
         Company, title, location, and link come from the search results, not
         from the model, so the answer cannot contain an invented link. The
         deadline is the posting's own field when get_job_detail ran, "none
-        listed" when the posting has none, and "not checked" otherwise. A
-        listing that appears twice is kept once, at its best rank. Each role
+        listed" when the posting has none, the scan's (scan.py) when the
+        posting was not opened in this run, and "not checked" otherwise. A
+        listing that appears twice, or a duplicate of it (same company,
+        title, and degrees; see ``tools.merge_duplicates``), is kept once, at
+        its best rank, with every location and apply link (``other_urls``). Each role
         gets ``constraints`` from ``constraints.check_constraints``, computed
-        here in code from the listing, the fetched posting (if any), and any
+        here in code from the listing, the fetched posting (if any), the
+        eligibility sentences scan.py saved (if any), and any
         of its passages found by search_documents. Requirements go through
         ``grounding.check_requirements`` against that same text: those it
         does not support (all of them, when no text was read) are moved to
@@ -420,6 +428,7 @@ def _finalize(state: AgentState, answer: dict) -> dict:
     seen, details = {}, {}
     found_elsewhere: set[str] = set()
     passages: dict[str, list[str]] = {}
+    alias: dict[str, str] = {}   # a merged duplicate's id -> the listing kept for it
     failed = []
     for record in state.get("scratchpad") or []:
         if record.get("error"):
@@ -427,6 +436,8 @@ def _finalize(state: AgentState, answer: dict) -> dict:
         elif record["tool"] == "search_listings":
             for listing in record["results"]:
                 seen.setdefault(listing["listing_id"], listing)
+                for duplicate in listing.get("duplicate_ids") or []:
+                    alias.setdefault(duplicate, listing["listing_id"])
         elif record["tool"] == "get_job_detail":
             details[record["results"]["listing_id"]] = record["results"]
             found_elsewhere.add(record["results"]["listing_id"])
@@ -441,35 +452,61 @@ def _finalize(state: AgentState, answer: dict) -> dict:
     for listing_id, row in listing_rows(missing).items():
         seen[listing_id] = listing_summary(row)
 
-    roles, dropped = [], []
-    for role in answer["roles"]:
-        listing_id = str(role.get("listing_id") or "")
+    wanted = [str(r.get("listing_id") or "") for r in answer["roles"]]
+    wanted = [alias.get(i, i) if alias.get(i, i) in seen else i for i in wanted]
+    rows = listing_rows([i for i in wanted if i in seen])
+    stored = stored_postings(list(rows))
+    roles, dropped, by_key = [], [], {}
+    for role, listing_id in zip(answer["roles"], wanted):
         if listing_id not in seen:
             dropped.append(listing_id)
             continue
-        if any(r["listing_id"] == listing_id for r in roles):
-            continue
         listing = seen[listing_id]
-        if listing_id in details:
-            deadline = details[listing_id]["deadline"] or "none listed"
-        else:
-            deadline = "not checked"
+        row = rows.get(listing_id)
+        key = duplicate_key(listing["company"], listing["title"], row["degrees"] if row else None)
+        if key in by_key:   # the same role, found twice (e.g. by two searches)
+            first = by_key[key]
+            if listing_id not in first["_ids"]:
+                first["_ids"].append(listing_id)
+                first["locations"] += [l for l in listing["locations"] if l not in first["locations"]]
+                for url in [listing["url"], *listing.get("other_urls", [])]:
+                    if url != first["url"] and url not in first["other_urls"]:
+                        first["other_urls"].append(url)
+            continue
         roles.append({"rank": len(roles) + 1, "listing_id": listing_id,
                       "company": listing["company"], "title": listing["title"],
-                      "locations": listing["locations"], "url": listing["url"],
-                      "date_posted": listing["date_posted"], "deadline": deadline,
+                      "locations": list(listing["locations"]), "url": listing["url"],
+                      "other_urls": list(listing.get("other_urls") or []),
+                      "date_posted": listing["date_posted"],
                       "fit_reason": str(role.get("fit_reason") or ""),
-                      "key_requirements": [str(x) for x in role.get("key_requirements") or []]})
+                      "key_requirements": [str(x) for x in role.get("key_requirements") or []],
+                      "_ids": [listing_id, *(listing.get("duplicate_ids") or [])]})
+        by_key[key] = roles[-1]
 
     outreach = _outreach_results(state, answer)
 
-    rows = listing_rows([r["listing_id"] for r in roles])
     unsupported = []
     for role in roles:
+        ids = role.pop("_ids")
+        # A posting opened under any of the merged ids counts for the role.
+        opened = next((details[i] for i in ids if i in details), None)
+        scan = next((stored[i] for i in ids if stored.get(i, {}).get("status") == "ok"), None)
+        if opened:
+            role["deadline"] = opened["deadline"] or "none listed"
+        elif scan:
+            role["deadline"] = scan["deadline"] or "none listed"
+        else:
+            role["deadline"] = "not checked"
+        text = "\n".join(filter(None, [_posting_text(opened),
+                                       *(p for i in ids for p in passages.get(i, []))])) or None
+        checked = "\n".join(filter(None, [text, scan and scan["text"]])) or None
         row = rows.get(role["listing_id"])
-        text = "\n".join(filter(None, [_posting_text(details.get(role["listing_id"])),
-                                       *passages.get(role["listing_id"], [])])) or None
-        role["constraints"] = check_constraints(state["profile"], row, text) if row else {}
+        if row is not None:
+            # Locations of every merged listing count for the location check.
+            row = {**dict(row), "locations": json.dumps(role["locations"])}
+        role["constraints"] = check_constraints(state["profile"], row, checked) if row else {}
+        # Requirements are checked against what the model was shown, not the
+        # scan, which holds only eligibility sentences the model never saw.
         role["key_requirements"], removed = check_requirements(role["key_requirements"], text)
         if removed:
             unsupported.append({"listing_id": role["listing_id"], "company": role["company"],
@@ -633,18 +670,21 @@ def _add_constraints(record: dict, profile: dict) -> None:
 
     Description:
         Search results get just the three statuses, so the model can rank
-        without a long prompt. A fetched posting gets the full checks with
+        without a long prompt; they use the eligibility sentences scan.py
+        saved, when there are any. A fetched posting gets the full checks with
         evidence. The model sees these results but cannot change them;
         ``_finalize`` recomputes them for the final roles.
     """
     if record.get("error"):
         return
     if record["tool"] == "search_listings":
-        rows = listing_rows([listing["listing_id"] for listing in record["results"]])
+        ids = [listing["listing_id"] for listing in record["results"]]
+        rows, stored = listing_rows(ids), stored_postings(ids)
         for listing in record["results"]:
             row = rows.get(listing["listing_id"])
             if row is not None:
-                listing["constraints"] = statuses(check_constraints(profile, row))
+                text = stored.get(listing["listing_id"], {}).get("text")
+                listing["constraints"] = statuses(check_constraints(profile, row, text))
     elif record["tool"] == "get_job_detail":
         rows = listing_rows([record["results"]["listing_id"]])
         row = rows.get(record["results"]["listing_id"])
@@ -718,7 +758,9 @@ def _agent_step(state: AgentState) -> dict:
         An answer is not accepted before any tool has run; the model is told
         to call a tool, and if it still answers, the search runs with no
         filters. Once ``MAX_STEPS`` tool calls have run, no tool is allowed:
-        the model is asked for its best answer from the data collected. This
+        the model is asked for its best answer from the data collected. An
+        answer given while readable postings are still unopened is sent back
+        until enough are read (see ``_unread_postings``). This
         node never changes ``steps``; only ``tools_node`` does.
     """
     scratchpad = state.get("scratchpad") or []
@@ -752,9 +794,72 @@ No data has been gathered yet. Do not answer yet. Return only a tool call.
                    "thought": parsed.get("thought", "")}
         return {"messages": [json.dumps(request)], "llm_calls": usages}
 
+    unread = _unread_postings(state, parsed["answer"])
+    asked = sum(c.get("node") == "agent (read postings)" for c in state.get("llm_calls") or [])
+    if unread and asked < POSTINGS_TO_READ:
+        listed = "\n".join(f"- {listing['listing_id']}: {listing['company']} - {listing['title']}"
+                           for listing in unread)
+        prompt = _build_agent_prompt(state) + f"""
+Do not answer yet. You opened {_postings_read(state)} posting(s), but these
+readable listings from your searches are still unopened:
+{listed}
+Call get_job_detail on the first of them now (you will open the others
+next). Return only a tool call.
+"""
+        parsed, usage = _ask_model(prompt, "agent (read postings)", state["steps"])
+        usages.append(usage)
+        if "tool" in parsed:
+            request = {"tool": parsed["tool"], "arguments": parsed["arguments"],
+                       "thought": parsed.get("thought", "")}
+            return {"messages": [json.dumps(request)], "llm_calls": usages}
+
     result = _finalize(state, parsed["answer"])
     return {"result": result, "llm_calls": usages,
             "messages": [f"Final answer: {len(result['roles'])} role(s)"]}
+
+
+# How many postings the agent should open before answering, when it can.
+POSTINGS_TO_READ = 5
+
+
+def _postings_read(state: AgentState) -> int:
+    """_postings_read - how many get_job_detail calls were made, successful or not."""
+    return sum(r["tool"] == "get_job_detail" for r in state.get("scratchpad") or [])
+
+
+def _unread_postings(state: AgentState, answer: dict) -> list[dict]:
+    """_unread_postings - readable listings the agent should open before answering.
+
+    Parameters:
+        state (AgentState): The current graph state.
+        answer (dict): The model's proposed answer.
+
+    Returns:
+        list[dict]: Up to ``POSTINGS_TO_READ`` minus the postings already
+        opened: search results on a readable board (sources.READABLE_ATS)
+        that were not opened yet, the ones the answer ranks first, then the
+        rest in search order. Empty when enough were opened.
+
+    Description:
+        The prompt asks for up to five postings to be read, but the model
+        often answers after one. ``_agent_step`` uses this to send it back
+        (at most ``POSTINGS_TO_READ`` times), naming the listings, so requirements, deadlines, and
+        sponsorship come from the posting instead of being unknown.
+    """
+    budget = POSTINGS_TO_READ - _postings_read(state)
+    if budget <= 0:
+        return []
+    opened = {r["arguments"].get("listing_id") for r in state.get("scratchpad") or []
+              if r["tool"] == "get_job_detail" and isinstance(r.get("arguments"), dict)}
+    readable: dict[str, dict] = {}
+    for record in state.get("scratchpad") or []:
+        if record["tool"] == "search_listings" and not record.get("error"):
+            for listing in record["results"]:
+                if listing.get("ats") in READABLE_ATS and listing["listing_id"] not in opened:
+                    readable.setdefault(listing["listing_id"], listing)
+    ranked = [str(r.get("listing_id")) for r in answer.get("roles") or []]
+    order = [i for i in ranked if i in readable] + [i for i in readable if i not in ranked]
+    return [readable[i] for i in order[:budget]]
 
 
 def _run_tool(tool: str, arguments: dict, step: int, thought: str,
@@ -824,6 +929,11 @@ def tools_node(state: AgentState) -> dict:
     else:
         if tool == "draft_followup":
             arguments = _filter_draft(arguments, state.get("scratchpad") or [], config)
+        if tool == "search_listings" and arguments.get("posted_after") \
+                and not mentions_time(state["request"]):
+            # The model sometimes adds a date the student never asked for,
+            # which hides older roles that are still open.
+            arguments = {k: v for k, v in arguments.items() if k != "posted_after"}
         context = {"profile": state["profile"], "as_of": AS_OF, "run_id": state.get("run_id"),
                    "memory": student_memory(state["profile"], config)}
         record = _run_tool(tool, arguments, steps + 1, payload.get("thought", ""), context)
@@ -835,6 +945,30 @@ def tools_node(state: AgentState) -> dict:
         count = len(record["results"]) if isinstance(record["results"], list) else 1
         observation = f"Observation: {record['tool']} returned {count} result(s)"
     return {"scratchpad": [record], "messages": [observation], "steps": steps + 1}
+
+
+# Words that put a time limit on a request: "since Monday", "this week",
+# "posted in the last 3 days", "new roles", "after Dec 1", "2026-12-14".
+_TIME_WORDS = re.compile(
+    r"\b(since|posted|recent(ly)?|new(est)?|latest|fresh|today|yesterday|tonight|"
+    r"this (week|month)|last|past|ago|days?|weeks?|months?|before|after|"
+    r"mon|tue|wed|thu|fri|sat|sun)(day|sday|nesday|rsday|urday)?\b|"
+    r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+\d|"
+    r"\d{4}-\d{2}-\d{2}|\d{1,2}/\d{1,2}", re.I)
+
+
+def mentions_time(request: str) -> bool:
+    """mentions_time - whether the request limits when roles were posted.
+
+    Parameters:
+        request (str): The student's request.
+
+    Returns:
+        bool: True if it names a time ("since Monday", "this week", "new",
+        a date). Without one, ``tools_node`` drops any ``posted_after`` the
+        model added to a search.
+    """
+    return bool(_TIME_WORDS.search(request or ""))
 
 
 def should_continue(state: AgentState) -> str:

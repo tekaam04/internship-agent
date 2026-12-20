@@ -49,10 +49,11 @@ def search_listings(arguments: dict, context: dict | None = None) -> list[dict]:
             or "Remote", e.g. "New York", "California", "Canada"), ``posted_after`` (YYYY-MM-DD,
             inclusive), ``term`` (default "Summer 2027"), and ``limit``
             (default 20, at most 50).
-        context (dict | None): Not used; every tool accepts it.
+        context (dict | None): ``profile``, used to rank roles the student
+            can take first (see ``_rank_for_student``).
 
     Returns:
-        list[dict]: Matching listings, newest first, each with
+        list[dict]: Matching listings, best fit for the student first, each with
         ``listing_id``, ``company``, ``title``, ``category``, ``locations``,
         ``date_posted``, ``url``, and ``ats``, plus ``duplicate_ids`` when
         duplicate listings were merged into it (see ``merge_duplicates``).
@@ -109,11 +110,50 @@ def search_listings(arguments: dict, context: dict | None = None) -> list[dict]:
     if arguments.get("location"):
         place = str(arguments["location"])
         rows = [row for row in rows if location_matches(place, json.loads(row["locations"]))]
+    rows = _rank_for_student(rows, (context or {}).get("profile"),
+                             named=bool(arguments.get("keywords")))
     # Extra rows are kept so the list still has ``limit`` entries after
     # merging duplicates.
     rows = rows[:limit * 3]
     return merge_duplicates([{**listing_summary(row), "_degrees": row["degrees"]}
                              for row in rows])[:limit]
+
+
+def _rank_for_student(rows: list, profile: dict | None, named: bool) -> list:
+    """_rank_for_student - put the roles the student can take first.
+
+    Parameters:
+        rows (list): Matching listings rows, newest first.
+        profile (dict | None): The student profile, if the run has one.
+        named (bool): The search named a company or title word.
+
+    Returns:
+        list: Rows ordered by number of failed constraints, then sponsorship
+        (pass, unknown, fail), then newest. Postings the scan found closed
+        are removed. When the student needs sponsorship and the search named
+        nothing specific, roles that refuse it are removed too, so they do
+        not use up the result limit.
+
+    Description:
+        Uses the same checks as the final answer (constraints.py), with the
+        eligibility sentences saved by scan.py as the posting text.
+    """
+    from constraints import check_constraints
+    from scan import stored_postings
+    stored = stored_postings([row["id"] for row in rows])
+    rows = [row for row in rows if stored.get(row["id"], {}).get("status") != "closed"]
+    if not profile:
+        return rows
+    order = {"pass": 0, "unknown": 1, "fail": 2}
+    keyed = []
+    for position, row in enumerate(rows):
+        checks = check_constraints(profile, row, stored.get(row["id"], {}).get("text"))
+        sponsorship = checks["sponsorship"]["status"]
+        if sponsorship == "fail" and profile.get("needs_sponsorship") and not named:
+            continue
+        fails = sum(c["status"] == "fail" for c in checks.values())
+        keyed.append(((fails, order[sponsorship], position), row))
+    return [row for _, row in sorted(keyed, key=lambda item: item[0])]
 
 
 def listing_summary(row) -> dict:
@@ -138,35 +178,45 @@ def _normal_title(title: str) -> str:
     return " ".join(re.findall(r"[a-z0-9]+", title.lower()))
 
 
+def duplicate_key(company: str, title: str, degrees: str | None = None) -> tuple:
+    """duplicate_key - what makes two listings the same role (see merge_duplicates)."""
+    return (company.lower().strip(), _normal_title(title), degrees)
+
+
 def merge_duplicates(listings: list[dict]) -> list[dict]:
     """merge_duplicates - keep one listing per real role.
 
     Parameters:
-        listings (list[dict]): Search results, newest first, each with a
+        listings (list[dict]): Search results in ranked order, each with a
             ``_degrees`` field (the listing's degrees as JSON text).
 
     Returns:
-        list[dict]: The same listings in the same order, keeping the first
-        (newest) of each duplicate group. A kept listing gets
-        ``duplicate_ids`` naming the listings merged into it. ``_degrees`` is
-        removed.
+        list[dict]: One listing per role, in the same order, keeping the
+        first of each group. The kept listing's ``locations`` become every
+        location in the group, and it gets ``duplicate_ids`` (the listings
+        merged into it) and ``other_urls`` (their apply links, when they
+        differ). ``_degrees`` is removed.
 
     Description:
         Two listings are the same role when the company, the title (ignoring
-        case and punctuation), the locations, and the degrees all match.
-        Degrees are part of the key because some companies post the same
-        title twice, once for Bachelor's and once for PhD students, and
-        those are different roles.
+        case and punctuation), and the degrees match. Companies often post
+        one internship once per city, or on two job sites; those are merged
+        so they do not fill the result list. Degrees are part of the key
+        because some companies post the same title twice, once for
+        Bachelor's and once for PhD students, and those are different roles.
     """
     kept, by_key = [], {}
     for listing in listings:
-        key = (listing["company"].lower(), _normal_title(listing["title"]),
-               json.dumps(sorted(listing["locations"])), listing.pop("_degrees"))
-        if key in by_key:
-            by_key[key].setdefault("duplicate_ids", []).append(listing["listing_id"])
+        key = duplicate_key(listing["company"], listing["title"], listing.pop("_degrees"))
+        first = by_key.get(key)
+        if first is None:
+            by_key[key] = listing
+            kept.append(listing)
             continue
-        by_key[key] = listing
-        kept.append(listing)
+        first.setdefault("duplicate_ids", []).append(listing["listing_id"])
+        first["locations"] += [loc for loc in listing["locations"] if loc not in first["locations"]]
+        if listing["url"] != first["url"] and listing["url"] not in first.get("other_urls", []):
+            first.setdefault("other_urls", []).append(listing["url"])
     return kept
 
 

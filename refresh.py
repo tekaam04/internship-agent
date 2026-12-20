@@ -3,6 +3,7 @@ refresh.py - get today's SimplifyJobs list into the agent in one step.
 
     uv run python refresh.py              # download, load, and rebuild the passage index
     uv run python refresh.py --no-index   # skip the index rebuild
+    uv run python refresh.py --no-scan    # skip reading every posting (scan.py)
     uv run python refresh.py --status     # say which list is loaded, change nothing
 
 run_agent.py calls ``ensure_fresh`` before every run, so you rarely need this
@@ -48,16 +49,20 @@ def _prune() -> list[str]:
     return removed
 
 
-def refresh(today: str | None = None, *, index: bool = True) -> dict:
+def refresh(today: str | None = None, *, index: bool = True,
+            scan_postings: bool = True) -> dict:
     """refresh - download today's list, load it, and optionally rebuild the passage index.
 
     Parameters:
         today (str | None): The date to save under, default today.
+        scan_postings (bool): Also read every readable posting for its
+            eligibility sentences (scan.py). Takes a minute or two; no model.
         index (bool): Also rebuild data/index.db. Only new passages are sent to
             Gemini for embedding, so this is cheap (a fraction of a cent).
 
     Returns:
-        dict: ``snapshot``, ``listings`` (rows loaded), ``passages`` (or None
+        dict: ``snapshot``, ``listings`` (rows loaded), ``scanned`` (counts
+        by scan status, or None), ``passages`` (or None
         when the index was skipped or failed), and ``pruned`` (old downloads
         removed).
 
@@ -68,6 +73,13 @@ def refresh(today: str | None = None, *, index: bool = True) -> dict:
     today = today or date.today().isoformat()
     sources.save_simplify_snapshot(today)
     count = db.load_listings(today)
+    scanned = None
+    if scan_postings:
+        try:
+            import scan
+            scanned = dict(scan.scan())
+        except Exception as error:   # the run works without a scan, as before
+            print(f"Note: postings were not scanned ({str(error)[:120]}).")
     passages = None
     if index:
         try:
@@ -75,7 +87,7 @@ def refresh(today: str | None = None, *, index: bool = True) -> dict:
             passages = retrieval.build_index()
         except Exception as error:   # the run works without a fresh index
             print(f"Note: the passage index was not rebuilt ({str(error)[:120]}).")
-    return {"snapshot": today, "listings": count, "passages": passages, "pruned": _prune()}
+    return {"snapshot": today, "listings": count, "scanned": scanned, "passages": passages, "pruned": _prune()}
 
 
 def ensure_fresh() -> str | None:
@@ -99,22 +111,27 @@ def ensure_fresh() -> str | None:
         print(f"Note: could not refresh ({error}). Using the list from {loaded}.")
         return loaded
     print(f"Loaded {result['listings']} listings from {today}.")
+    if result["scanned"]:
+        print("Postings scanned: " + ", ".join(f"{n} {k}" for k, n in result["scanned"].items()))
     return today
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Load today's SimplifyJobs list.")
     parser.add_argument("--no-index", action="store_true", help="skip the passage index rebuild")
+    parser.add_argument("--no-scan", action="store_true", help="skip the posting scan")
     parser.add_argument("--status", action="store_true", help="show the loaded list and stop")
     args = parser.parse_args()
     if args.status:
         print(f"Loaded list: {loaded_snapshot() or 'none'} (today is {date.today().isoformat()})")
         return
     try:
-        result = refresh(index=not args.no_index)
+        result = refresh(index=not args.no_index, scan_postings=not args.no_scan)
     except sources.SourceError as error:
         raise SystemExit(f"Refresh failed: {error}")
     print(f"Loaded {result['listings']} listings from {result['snapshot']}.")
+    if result["scanned"]:
+        print("Postings scanned: " + ", ".join(f"{n} {k}" for k, n in result["scanned"].items()))
     if result["passages"] is not None:
         print(f"Passage index: {result['passages']} passages.")
     if result["pruned"]:

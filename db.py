@@ -33,6 +33,15 @@ CREATE TABLE IF NOT EXISTS listings (
     active INTEGER,
     snapshot TEXT
 );
+-- Filled by scan.py: what each readable posting says about who may apply.
+CREATE TABLE IF NOT EXISTS posting_facts (
+    listing_id TEXT PRIMARY KEY,
+    checked_on TEXT,
+    status TEXT,            -- ok, closed, or error
+    eligibility_text TEXT,  -- JSON list of sentences
+    deadline TEXT,
+    error TEXT
+);
 """
 
 

@@ -153,6 +153,9 @@ def complete_with_usage(prompt: str, *, system: str = "", temperature: float = 0
     config = types.GenerateContentConfig(
         temperature=temperature,
         system_instruction=system or None,
+        # The agent parses JSON itself; Gemini's automatic function calling is
+        # never used, and leaving it on prints a warning on every run.
+        automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
     )
     for attempt in range(MAX_ATTEMPTS):
         # This timestamp is shared by calls in the current process. It prevents
