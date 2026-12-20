@@ -116,6 +116,105 @@ def format_report(request: str, result: dict, trace: dict, summary: dict) -> str
     return "\n".join(lines) + "\n"
 
 
+class RunError(Exception):
+    """RunError - a run could not start; the message says why and what to do."""
+
+
+class NoProfileError(RunError):
+    """The profile file does not exist."""
+
+
+class BadProfileError(RunError):
+    """The profile file exists but is malformed (see student_profile.py)."""
+
+
+class OverBudgetError(RunError):
+    """This month's spend has reached USAGE_MONTHLY_BUDGET."""
+
+
+class NoListingsError(RunError):
+    """No SimplifyJobs list is loaded and none could be downloaded."""
+
+
+def _execute(request: str, profile_path: Path, refresh: bool, session: str | None,
+             confirm: bool, log) -> tuple[dict, Path, dict]:
+    """_execute - the shared body of ``run_request`` and ``main``.
+
+    Returns:
+        tuple[dict, Path, dict]: The saved record, the file stem it was saved
+        under (``runs/<timestamp>``), and this run's billed usage from
+        ``usage.totals``.
+    """
+    profile_path = Path(profile_path)
+    if not profile_path.exists():
+        hint = (" Make yours: cp profiles/template.json profiles/me.json, then fill it in."
+                if profile_path == DEFAULT_PROFILE else "")
+        raise NoProfileError(f"Profile not found: {profile_path}.{hint}")
+    spent, budget = usage.budget_status()
+    if budget is not None and spent >= budget:
+        raise OverBudgetError(f"Monthly budget reached: ${spent:.4f} of ${budget:.2f} spent this month. "
+                              "Raise USAGE_MONTHLY_BUDGET in .env to keep going.")
+    try:
+        profile, warnings = load_profile(profile_path)
+    except ProfileError as error:
+        raise BadProfileError(f"Profile error: {error}") from error
+    for warning in warnings:
+        log(f"Profile warning: {warning}")
+    import refresh as refresh_module
+    loaded = refresh_module.ensure_fresh() if refresh else refresh_module.loaded_snapshot()
+    if loaded is None:
+        raise NoListingsError("No listings loaded. Run: uv run python refresh.py")
+    if loaded != AS_OF:
+        log(f"Note: the listings are from {loaded}, but today is {AS_OF}. "
+            "Roles posted since then are missing.")
+    started = time.perf_counter()
+    started_at = datetime.now().isoformat(timespec="seconds")
+    config = {"student_confirmed": confirm, "session_id": session}
+    result, trace = run(request, profile, config)
+    if session:
+        from graph import make_config, student_memory
+        memory = student_memory(profile, make_config(config))
+        if memory is not None:
+            memory.add_turn(session, "user", request)
+            memory.add_turn(session, "assistant", result["notes"] or
+                            f"Returned {len(result['roles'])} role(s).")
+    summary = totals(trace, time.perf_counter() - started)
+    run_usage = usage.totals(since=started_at)
+    summary["cost_usd"] = round(run_usage["cost_usd"], 6)
+
+    RUNS.mkdir(exist_ok=True)
+    stem = RUNS / datetime.now().strftime("%Y%m%d-%H%M%S")
+    record = {"request": request, "profile": str(profile_path), "model": MODEL,
+              "as_of": AS_OF, "listings_from": loaded, "result": result, "trace": trace, "totals": summary}
+    stem.with_suffix(".json").write_text(json.dumps(record, indent=2, ensure_ascii=False))
+    stem.with_suffix(".md").write_text(format_report(request, result, trace, summary))
+    return record, stem, run_usage
+
+
+def run_request(request: str, profile_path: Path = DEFAULT_PROFILE, refresh: bool = True, *,
+                session: str | None = None, confirm: bool = False, log=print) -> dict:
+    """run_request - run the agent on one request and save runs/<timestamp>.json and .md.
+
+    Parameters:
+        request (str): What to look for.
+        profile_path (Path): The profile file, default profiles/me.json.
+        refresh (bool): Download today's list first if the loaded one is older.
+        session (str | None): Conversation id (earlier turns are remembered).
+        confirm (bool): Allow the agent to write calendar events.
+        log (callable): Where profile warnings and the stale-list note go.
+
+    Returns:
+        dict: The record as saved in runs/<id>.json, plus ``id`` (the file
+        stem, e.g. "20261219-234904"), which is not part of the saved file.
+
+    Raises:
+        NoProfileError, BadProfileError, OverBudgetError, NoListingsError:
+        All subclasses of ``RunError``, raised before any model call.
+    """
+    record, stem, _ = _execute(request, profile_path, refresh, session, confirm, log)
+    return {**record, "id": stem.name}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run the internship agent on one request.")
     parser.add_argument("request")
@@ -128,50 +227,12 @@ def main() -> None:
                         help="use the listings already loaded, even if they are old")
     args = parser.parse_args()
 
-    if not args.profile.exists():
-        hint = (" Make yours: cp profiles/template.json profiles/me.json, then fill it in."
-                if args.profile == DEFAULT_PROFILE else "")
-        raise SystemExit(f"Profile not found: {args.profile}.{hint}")
-    spent, budget = usage.budget_status()
-    if budget is not None and spent >= budget:
-        raise SystemExit(f"Monthly budget reached: ${spent:.4f} of ${budget:.2f} spent this month. "
-                         "Raise USAGE_MONTHLY_BUDGET in .env to keep going.")
     try:
-        profile, warnings = load_profile(args.profile)
-    except ProfileError as error:
-        raise SystemExit(f"Profile error: {error}")
-    for warning in warnings:
-        print(f"Profile warning: {warning}")
-    import refresh
-    loaded = refresh.loaded_snapshot() if args.no_refresh else refresh.ensure_fresh()
-    if loaded is None:
-        raise SystemExit("No listings loaded. Run: uv run python refresh.py")
-    if loaded != AS_OF:
-        print(f"Note: the listings are from {loaded}, but today is {AS_OF}. "
-              "Roles posted since then are missing.")
-    started = time.perf_counter()
-    started_at = datetime.now().isoformat(timespec="seconds")
-    config = {"student_confirmed": args.confirm, "session_id": args.session}
-    result, trace = run(args.request, profile, config)
-    if args.session:
-        from graph import make_config, student_memory
-        memory = student_memory(profile, make_config(config))
-        if memory is not None:
-            memory.add_turn(args.session, "user", args.request)
-            memory.add_turn(args.session, "assistant", result["notes"] or
-                            f"Returned {len(result['roles'])} role(s).")
-    summary = totals(trace, time.perf_counter() - started)
-    run_usage = usage.totals(since=started_at)
-    summary["cost_usd"] = round(run_usage["cost_usd"], 6)
-
-    RUNS.mkdir(exist_ok=True)
-    stem = RUNS / datetime.now().strftime("%Y%m%d-%H%M%S")
-    record = {"request": args.request, "profile": str(args.profile), "model": MODEL,
-              "as_of": AS_OF, "listings_from": loaded, "result": result, "trace": trace, "totals": summary}
-    stem.with_suffix(".json").write_text(json.dumps(record, indent=2, ensure_ascii=False))
-    report = format_report(args.request, result, trace, summary)
-    stem.with_suffix(".md").write_text(report)
-    print(report)
+        record, stem, run_usage = _execute(args.request, args.profile, not args.no_refresh,
+                                           args.session, args.confirm, print)
+    except RunError as error:
+        raise SystemExit(str(error))
+    print(stem.with_suffix(".md").read_text())
     print(f"Saved {stem.with_suffix('.md').name} and {stem.with_suffix('.json').name} in runs/")
     spent, budget = usage.budget_status()
     line = (f"Cost: ${run_usage['cost_usd']:.4f} this run ({run_usage['calls']} billed calls), "

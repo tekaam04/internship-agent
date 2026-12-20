@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internship agent</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #fff; --text: #1d2430; --muted: #5d6675; --line: #dde1e7;
+    --accent: #2457c5; --accent-text: #fff;
+    --pass-bg: #e3f4e8; --pass: #1d6b37; --fail-bg: #fbe5e5; --fail: #a32020;
+    --unk-bg: #eceef1; --unk: #4f5866; --warn-bg: #fff6dc; --warn: #7a5600;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171c; --panel: #1c2027; --text: #e4e7ec; --muted: #9aa3b2; --line: #2e343e;
+      --accent: #6d9bff; --accent-text: #0d1424;
+      --pass-bg: #173322; --pass: #8fdcaa; --fail-bg: #3a1a1a; --fail: #ff9f9f;
+      --unk-bg: #2a2f38; --unk: #b8c0cc; --warn-bg: #3a3014; --warn: #f2d27a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+         background: var(--bg); color: var(--text); }
+  a { color: var(--accent); }
+  .layout { display: grid; grid-template-columns: 270px 1fr; min-height: 100vh; }
+  aside { border-right: 1px solid var(--line); background: var(--panel); padding: 16px 12px;
+          overflow-y: auto; max-height: 100vh; position: sticky; top: 0; }
+  aside h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted);
+             margin: 4px 6px 10px; }
+  .run-item { display: block; width: 100%; text-align: left; border: 0; background: none;
+              color: inherit; font: inherit; padding: 8px 8px; border-radius: 6px; cursor: pointer; }
+  .run-item:hover { background: var(--bg); }
+  .run-item.active { background: var(--unk-bg); }
+  .run-item .req { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+                   overflow: hidden; font-size: 14px; }
+  .run-item .meta { font-size: 12px; color: var(--muted); }
+  main { padding: 20px 28px 40px; max-width: 1000px; width: 100%; }
+  h1 { font-size: 20px; margin: 0 0 14px; }
+  form { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+  textarea { width: 100%; min-height: 64px; resize: vertical; font: inherit; color: inherit;
+             background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+  button.primary { background: var(--accent); color: var(--accent-text); border: 0; border-radius: 6px;
+                   padding: 8px 18px; font: inherit; font-weight: 600; cursor: pointer; }
+  button.primary:disabled { opacity: .55; cursor: wait; }
+  label { color: var(--muted); font-size: 14px; user-select: none; }
+  .status { font-size: 14px; color: var(--muted); }
+  .spinner { display: inline-block; width: 12px; height: 12px; border: 2px solid var(--line);
+             border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite;
+             vertical-align: -1px; margin-right: 6px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .error { background: var(--fail-bg); color: var(--fail); border-radius: 8px; padding: 10px 12px;
+           margin-top: 14px; white-space: pre-wrap; }
+  .message { background: var(--warn-bg); color: var(--warn); border-radius: 8px; padding: 8px 12px;
+             margin-top: 8px; font-size: 14px; }
+  .run-head { margin: 22px 0 8px; }
+  .run-head .req { font-size: 17px; font-weight: 600; }
+  .run-head .meta { color: var(--muted); font-size: 13px; }
+  .filters { display: flex; gap: 18px; flex-wrap: wrap; margin: 10px 0 12px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+          padding: 14px 16px; margin-bottom: 12px; }
+  .card-top { display: flex; gap: 12px; align-items: flex-start; }
+  .rank { font-weight: 700; font-size: 18px; color: var(--muted); min-width: 28px; }
+  .card-title { flex: 1; min-width: 0; }
+  .company { font-weight: 700; }
+  .title { font-size: 16px; }
+  .facts { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .apply { background: var(--accent); color: var(--accent-text); text-decoration: none; border-radius: 6px;
+           padding: 6px 14px; font-weight: 600; white-space: nowrap; }
+  .no-link { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 4px; }
+  .badge { border: 0; border-radius: 999px; padding: 3px 10px; font: inherit; font-size: 13px;
+           cursor: pointer; }
+  .badge.pass { background: var(--pass-bg); color: var(--pass); }
+  .badge.fail { background: var(--fail-bg); color: var(--fail); }
+  .badge.unknown { background: var(--unk-bg); color: var(--unk); }
+  .badge[aria-expanded="true"] { outline: 2px solid currentColor; outline-offset: 1px; }
+  .evidence { font-size: 13px; color: var(--muted); background: var(--bg); border-radius: 6px;
+              padding: 6px 10px; margin-top: 4px; }
+  .section-label { font-size: 12px; text-transform: uppercase; letter-spacing: .04em;
+                   color: var(--muted); margin-top: 10px; }
+  ul { margin: 4px 0; padding-left: 20px; }
+  .removed li { color: var(--muted); text-decoration: line-through; }
+  .block { background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+           padding: 12px 16px; margin-top: 14px; }
+  .block h3 { font-size: 14px; margin: 0 0 6px; }
+  .pre { white-space: pre-wrap; }
+  .draft { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 8px; }
+  details summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+  .tool { border-top: 1px solid var(--line); padding: 8px 0; font-size: 13px; }
+  .tool code { font-size: 12px; word-break: break-all; }
+  .tool .ok { color: var(--pass); } .tool .err { color: var(--fail); }
+  footer { color: var(--muted); font-size: 13px; margin-top: 20px; border-top: 1px solid var(--line);
+           padding-top: 10px; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  .empty { color: var(--muted); }
+  @media (max-width: 760px) {
+    .layout { grid-template-columns: 1fr; }
+    aside { position: static; max-height: 230px; border-right: 0; border-bottom: 1px solid var(--line); }
+    main { padding: 14px; }
+    .card-top { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <h2>Past runs</h2>
+    <div id="runs"><div class="empty">Loading…</div></div>
+  </aside>
+  <main>
+    <h1>Internship agent</h1>
+    <form id="form">
+      <textarea id="request" placeholder="e.g. software engineering or AI internships anywhere in the US that could sponsor a visa" maxlength="2000"></textarea>
+      <div class="row">
+        <button class="primary" id="run" type="submit">Run</button>
+        <label><input type="checkbox" id="skip-refresh"> Skip refresh (use the list already loaded)</label>
+        <span class="status" id="status"></span>
+      </div>
+    </form>
+    <div id="error"></div>
+    <div id="view"></div>
+  </main>
+</div>
+<script>
+"use strict";
+// Everything that comes from a run (listing text, posting text, model output) is
+// untrusted: it is only ever inserted with textContent, never as HTML.
+
+function el(tag, props, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props || {})) {
+    if (value === undefined || value === null || value === false) continue;
+    if (key === "class") node.className = value;
+    else if (key === "text") node.textContent = String(value);
+    else if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+    else node.setAttribute(key, String(value));
+  }
+  for (const child of children.flat(Infinity)) {
+    if (child === null || child === undefined || child === false) continue;
+    node.append(child instanceof Node ? child : document.createTextNode(String(child)));
+  }
+  return node;
+}
+const arr = (v) => Array.isArray(v) ? v : [];
+const obj = (v) => (v && typeof v === "object" && !Array.isArray(v)) ? v : {};
+const str = (v) => (v === undefined || v === null) ? "" : (typeof v === "string" ? v : JSON.stringify(v));
+function safeUrl(u) {
+  if (typeof u !== "string") return null;
+  const t = u.trim();
+  return /^https?:\/\//i.test(t) ? t : null;
+}
+function money(v) {
+  if (typeof v !== "number") return "?";
+  return v < 1 ? "$" + v.toFixed(4) : "$" + v.toFixed(2);
+}
+function runTime(id) {
+  const m = /^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})(\d{2})$/.exec(id || "");
+  if (!m) return id || "";
+  const d = new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]);
+  return d.toLocaleString(undefined, {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"});
+}
+
+async function api(path, options) {
+  const response = await fetch(path, options);
+  let data = null;
+  try { data = await response.json(); } catch (e) { /* not JSON */ }
+  if (!response.ok) throw new Error((data && data.error) || `HTTP ${response.status}`);
+  return data;
+}
+
+const state = { record: null, usage: null, hideFails: false, sortSponsor: false };
+const $ = (id) => document.getElementById(id);
+
+function showError(message) {
+  $("error").replaceChildren(message ? el("div", {class: "error", role: "alert", text: message}) : "");
+}
+
+// ---- sidebar -------------------------------------------------------------
+async function loadRuns() {
+  try {
+    const runs = await api("/api/runs");
+    const box = $("runs");
+    if (!arr(runs).length) { box.replaceChildren(el("div", {class: "empty", text: "No runs yet."})); return; }
+    box.replaceChildren(...runs.map((r) => el("button", {
+      class: "run-item" + (state.record && state.record.id === r.id ? " active" : ""),
+      type: "button", "data-id": r.id, onclick: () => openRun(r.id)},
+      el("div", {class: "req", text: r.request || "(no request)"}),
+      el("div", {class: "meta", text: `${runTime(r.id)} · ${r.roles} role${r.roles === 1 ? "" : "s"} · ${money(r.cost_usd)}`}))));
+  } catch (e) {
+    $("runs").replaceChildren(el("div", {class: "empty", text: "Could not load runs: " + e.message}));
+  }
+}
+async function loadUsage() {
+  try { state.usage = await api("/api/usage"); } catch (e) { state.usage = null; }
+}
+async function openRun(id) {
+  showError("");
+  try {
+    const record = await api("/api/runs/" + encodeURIComponent(id));
+    state.record = record;
+    history.replaceState(null, "", "#" + record.id);
+    render();
+    loadRuns();
+  } catch (e) { showError("Could not open that run: " + e.message); }
+}
+
+// ---- running -------------------------------------------------------------
+let timer = null;
+$("form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const request = $("request").value.trim();
+  if (!request) { showError("Type a request first."); return; }
+  showError("");
+  const button = $("run");
+  button.disabled = true;
+  const started = Date.now();
+  const tick = () => {
+    const s = Math.round((Date.now() - started) / 1000);
+    $("status").replaceChildren(el("span", {class: "spinner"}), `Running… ${s}s (usually 5–30 s)`);
+  };
+  tick(); timer = setInterval(tick, 1000);
+  try {
+    const record = await api("/api/run", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({request, refresh: !$("skip-refresh").checked}),
+    });
+    state.record = record;
+    history.replaceState(null, "", "#" + record.id);
+    await loadUsage();
+    render();
+    loadRuns();
+    $("status").textContent = `Done in ${Math.round((Date.now() - started) / 1000)}s.`;
+  } catch (e) {
+    $("status").textContent = "";
+    showError(e.message);
+  } finally {
+    clearInterval(timer);
+    button.disabled = false;
+  }
+});
+$("request").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) $("form").requestSubmit();
+});
+
+// ---- rendering -----------------------------------------------------------
+const CHECKS = [["sponsorship", "Sponsorship"], ["class_year", "Class year"], ["location", "Location"]];
+const STATUS_ORDER = {pass: 0, unknown: 1, fail: 2};
+function statusOf(c) { const s = obj(c).status; return s === "pass" || s === "fail" ? s : "unknown"; }
+
+function badges(role) {
+  const constraints = obj(role.constraints);
+  const evidence = el("div", {class: "evidence", hidden: true});
+  let openKey = null;
+  const buttons = CHECKS.map(([key, label]) => {
+    const c = obj(constraints[key]);
+    const status = statusOf(c);
+    const ev = str(c.evidence) || "No evidence recorded.";
+    const button = el("button", {type: "button", class: "badge " + status, title: ev,
+                                 "aria-expanded": "false", text: `${label}: ${status}`});
+    button.addEventListener("click", () => {
+      const opening = openKey !== key;
+      openKey = opening ? key : null;
+      for (const b of buttons) b.setAttribute("aria-expanded", "false");
+      if (opening) {
+        button.setAttribute("aria-expanded", "true");
+        evidence.textContent = `${label}: ${ev}`;
+        evidence.hidden = false;
+      } else evidence.hidden = true;
+    });
+    return button;
+  });
+  return [el("div", {class: "badges"}, buttons), evidence];
+}
+
+function roleCard(role, removedByListing) {
+  const url = safeUrl(role.url);
+  const locations = arr(role.locations).map(str).join(", ");
+  const facts = [locations, role.date_posted ? "posted " + str(role.date_posted) : "",
+                 "deadline: " + (str(role.deadline) || "not checked")].filter(Boolean).join(" · ");
+  const reqs = arr(role.key_requirements);
+  const removed = removedByListing.get(role.listing_id) || [];
+  return el("div", {class: "card"},
+    el("div", {class: "card-top"},
+      el("div", {class: "rank", text: role.rank !== undefined ? "#" + str(role.rank) : ""}),
+      el("div", {class: "card-title"},
+        el("div", {class: "company", text: str(role.company)}),
+        el("div", {class: "title", text: str(role.title)}),
+        el("div", {class: "facts", text: facts})),
+      url ? el("a", {class: "apply", href: url, target: "_blank", rel: "noopener noreferrer", text: "Apply"})
+          : el("span", {class: "no-link", text: "No valid link"})),
+    (() => {
+      const others = arr(role.other_urls).map(safeUrl).filter(Boolean);
+      return others.length ? el("div", {class: "facts"}, "Also posted at: ",
+        others.map((u, i) => [i ? ", " : "", el("a", {href: u, target: "_blank", rel: "noopener noreferrer",
+                                                    text: (() => { try { return new URL(u).hostname; } catch (e) { return "link"; } })()})])) : null;
+    })(),
+    badges(role),
+    role.fit_reason ? [el("div", {class: "section-label", text: "Why it fits"}),
+                       el("div", {text: str(role.fit_reason)})] : null,
+    reqs.length ? [el("div", {class: "section-label", text: "Key requirements"}),
+                   el("ul", {}, reqs.map((r) => el("li", {text: str(r)})))] : null,
+    removed.length ? [el("div", {class: "section-label", text: "Removed requirements (not found in the posting text)"}),
+                      el("ul", {class: "removed"}, removed.map((r) => el("li", {text: r})))] : null);
+}
+
+function block(title, ...content) { return el("div", {class: "block"}, el("h3", {text: title}), content); }
+
+function render() {
+  const record = state.record;
+  const view = $("view");
+  if (!record) { view.replaceChildren(); return; }
+  const result = obj(record.result);
+  const totals = obj(record.totals);
+  const trace = obj(record.trace);
+
+  // Removed requirements, grouped per listing (and the ones with no matching card).
+  const removedByListing = new Map();
+  const unsupported = arr(result.unsupported_requirements).map(obj);
+  for (const item of unsupported) {
+    const list = removedByListing.get(item.listing_id) || [];
+    const note = item.posting_read === false ? " (posting not read)" : "";
+    for (const r of arr(item.requirements)) list.push(str(r) + note);
+    removedByListing.set(item.listing_id, list);
+  }
+
+  let roles = arr(result.roles).map(obj);
+  const total = roles.length;
+  if (state.hideFails) roles = roles.filter((r) => !CHECKS.some(([k]) => statusOf(obj(r.constraints)[k]) === "fail"));
+  if (state.sortSponsor) roles = roles.map((r, i) => [r, i]).sort((a, b) =>
+      (STATUS_ORDER[statusOf(obj(a[0].constraints).sponsorship)] - STATUS_ORDER[statusOf(obj(b[0].constraints).sponsorship)]) || (a[1] - b[1]))
+    .map(([r]) => r);
+
+  const parts = [];
+  parts.push(el("div", {class: "run-head"},
+    el("div", {class: "req", text: str(record.request)}),
+    el("div", {class: "meta", text: [record.id ? runTime(record.id) : "", `${total} role${total === 1 ? "" : "s"}`,
+                                     state.hideFails && roles.length !== total ? `${total - roles.length} hidden` : ""]
+                                     .filter(Boolean).join(" · ")})));
+  for (const m of arr(record.messages)) parts.push(el("div", {class: "message", text: str(m)}));
+  if (record.listings_from && record.as_of && record.listings_from !== record.as_of && !arr(record.messages).length)
+    parts.push(el("div", {class: "message", text: `The listings are from ${record.listings_from}, but the run's date was ${record.as_of}.`}));
+
+  const hide = el("input", {type: "checkbox"}); hide.checked = state.hideFails;
+  hide.addEventListener("change", () => { state.hideFails = hide.checked; render(); });
+  const sort = el("input", {type: "checkbox"}); sort.checked = state.sortSponsor;
+  sort.addEventListener("change", () => { state.sortSponsor = sort.checked; render(); });
+  parts.push(el("div", {class: "filters"},
+    el("label", {}, hide, " Hide roles where any check fails"),
+    el("label", {}, sort, " Sort by sponsorship (pass, unknown, fail)")));
+
+  if (!total) parts.push(el("div", {class: "empty", text: "No roles returned."}));
+  else if (!roles.length) parts.push(el("div", {class: "empty", text: "Every role has a failing check. Untick the filter to see them."}));
+  for (const role of roles) parts.push(roleCard(role, removedByListing));
+
+  // Removed requirements for listings with no card.
+  const shown = new Set(arr(result.roles).map((r) => obj(r).listing_id));
+  const orphan = unsupported.filter((i) => !shown.has(i.listing_id) && arr(i.requirements).length);
+  if (orphan.length) parts.push(block("Requirements removed (not found in the posting text)",
+    el("ul", {}, orphan.map((i) => el("li", {text: `${str(i.company) || str(i.listing_id)}${i.posting_read === false ? " (posting not read)" : ""}: ${arr(i.requirements).map(str).join("; ")}`})))));
+
+  if (result.notes) parts.push(block("Notes", el("div", {class: "pre", text: str(result.notes)})));
+  const failed = arr(result.failed_sources);
+  if (failed.length) parts.push(block("Failed sources", el("ul", {}, failed.map((f) => el("li", {text: str(f)})))));
+  const dropped = arr(result.dropped);
+  if (dropped.length) parts.push(block("Dropped (not returned by any tool)", el("div", {text: dropped.map(str).join(", ")})));
+
+  // Outreach
+  const outreach = [];
+  if (result.outreach_summary) outreach.push(el("div", {text: str(result.outreach_summary)}));
+  for (const p of arr(result.talking_points).map(obj)) {
+    const src = safeUrl(p.source_url);
+    outreach.push(el("div", {}, "Talking point: ", str(p.text), " ",
+      src ? el("a", {href: src, target: "_blank", rel: "noopener noreferrer", text: "(source)"}) : (p.source_url ? `(source: ${str(p.source_url)})` : "")));
+  }
+  for (const c of arr(result.contacts).map(obj))
+    outreach.push(el("div", {text: `Contact: ${str(c.name)}${c.role ? ", " + str(c.role) : ""}${c.company ? " at " + str(c.company) : ""}${c.source ? " (source: " + str(c.source) + ")" : ""}`}));
+  for (const e of arr(result.events).map(obj))
+    outreach.push(el("div", {text: `Event (${str(e.status) || "?"}): ${str(e.title)}${e.date ? " on " + str(e.date) : ""}`}));
+  for (const d of arr(result.drafts).map(obj))
+    outreach.push(el("div", {class: "draft"},
+      el("div", {class: "company", text: str(d.subject) || "(no subject)"}),
+      el("div", {class: "facts", text: `Draft ${str(d.draft_id)} to ${str(d.to_name) || "(no name)"}${d.due_date ? ", follow up " + str(d.due_date) : ""} · saved only, not sent`}),
+      el("div", {class: "pre", text: str(d.body)})));
+  if (outreach.length) parts.push(block("Outreach", outreach));
+
+  // Tool calls
+  const calls = arr(trace.tool_calls).map(obj);
+  if (calls.length) parts.push(el("details", {class: "block"},
+    el("summary", {text: `Tool calls (${calls.length})`}),
+    calls.map((t) => {
+      const n = Array.isArray(t.results) ? t.results.length : null;
+      return el("div", {class: "tool"},
+        el("div", {}, el("strong", {text: `${str(t.step)}. ${str(t.tool)}`}), " ",
+           t.error ? el("span", {class: "err", text: "error: " + str(t.error)}) : el("span", {class: "ok", text: "ok"}),
+           ` · ${str(t.latency_s)}s${n !== null ? ` · ${n} result${n === 1 ? "" : "s"}` : ""}`),
+        el("code", {text: JSON.stringify(t.arguments ?? {})}),
+        t.thought ? el("div", {class: "facts", text: str(t.thought)}) : null);
+    })));
+
+  // Footer
+  const u = state.usage;
+  const foot = [
+    record.model ? "Model: " + str(record.model) : null,
+    record.listings_from ? "List date: " + str(record.listings_from) : null,
+    "Run cost: " + money(totals.cost_usd),
+    totals.llm_calls !== undefined ? `${str(totals.llm_calls)} model / ${str(totals.tool_calls)} tool calls` : null,
+    totals.wall_s !== undefined ? `${str(totals.wall_s)} s` : null,
+    u ? `This month: ${money(u.spent_usd)}${typeof u.budget_usd === "number" ? ` of ${money(u.budget_usd)} budget (${Math.round(100 * u.spent_usd / u.budget_usd)}%)` : " (no budget set)"}` : null,
+  ].filter(Boolean);
+  parts.push(el("footer", {}, foot.map((f) => el("span", {text: f}))));
+  view.replaceChildren(...parts);
+}
+
+// ---- start ---------------------------------------------------------------
+(async () => {
+  await Promise.all([loadUsage(), loadRuns()]);
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (/^[0-9-]+$/.test(id)) openRun(id);
+})();
+</script>
+</body>
+</html>

@@ -104,6 +104,22 @@ is not committed.
 - `LLM_CACHE=0` skips saved model answers. `GEMINI_MODEL` picks another model (default
   `gemini-3.1-flash-lite`). `LLM_MIN_GAP=4.2` spaces out calls if you are on the free tier.
 
+## Web page
+
+A local page for the same runs: type a request, click Run, and see the ranked roles
+as cards (apply link, deadline, the three checks with their evidence, fit reason,
+requirements), plus the notes, outreach, tool calls, and cost. Past runs are listed on
+the left and open with a click.
+
+```bash
+uv run python web.py                 # then open http://127.0.0.1:8000
+uv run python web.py --port 8001     # another port
+```
+
+It listens only on 127.0.0.1 and refuses requests from other sites, runs one request
+at a time, and uses the same profile, refresh, and budget check as `run_agent.py`.
+Runs started there are saved in `runs/` like any other.
+
 ## Usage and cost
 
 Every billed Gemini call is recorded in `data/usage.db` with its tokens and list-price
@@ -127,7 +143,8 @@ To look inside past runs: `uv run python trace_query.py runs` (see the file for 
 
 | File | Role |
 |---|---|
-| `run_agent.py` | Command-line runner: checks the budget, runs the agent, saves the report, prints the cost. |
+| `run_agent.py` | Command-line runner: checks the budget, runs the agent, saves the report, prints the cost. `run_request()` does the same for other callers. |
+| `web.py`, `web/index.html` | The local web page (standard library server, one HTML file). |
 | `graph.py` | The agent: a model ⇄ tools loop capped at 25 steps, the prompt, feature switches, and `_finalize`, which checks the model's answer against tool data. |
 | `tools.py` | `search_listings` (filters, merges duplicate listings), `get_job_detail` (full postings from Greenhouse, Lever, and Ashby), `search_documents`, `remember_fact`. Registers the outreach tools. |
 | `outreach.py` | `research_company` (sourced claims), `suggest_contacts`, `draft_followup` (saves only, never sends), `add_event` (writes only with `--confirm`). |
