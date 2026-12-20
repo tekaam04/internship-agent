@@ -27,3 +27,6 @@ runs/
 data/http_cache/
 data/snapshots/*
 !data/snapshots/2026-10-31/
+
+# Claude Code worktrees (local only)
+.claude/worktrees/
