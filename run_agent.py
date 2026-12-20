@@ -119,6 +119,8 @@ def main() -> None:
                         "(summarized once they get long)")
     parser.add_argument("--confirm", action="store_true",
                         help="I confirm: the agent may write calendar events in this run")
+    parser.add_argument("--no-refresh", action="store_true",
+                        help="use the listings already loaded, even if they are old")
     args = parser.parse_args()
 
     if not args.profile.exists():
@@ -135,6 +137,13 @@ def main() -> None:
         raise SystemExit(f"Profile error: {error}")
     for warning in warnings:
         print(f"Profile warning: {warning}")
+    import refresh
+    loaded = refresh.loaded_snapshot() if args.no_refresh else refresh.ensure_fresh()
+    if loaded is None:
+        raise SystemExit("No listings loaded. Run: uv run python refresh.py")
+    if loaded != AS_OF:
+        print(f"Note: the listings are from {loaded}, but today is {AS_OF}. "
+              "Roles posted since then are missing.")
     started = time.perf_counter()
     started_at = datetime.now().isoformat(timespec="seconds")
     config = {"student_confirmed": args.confirm, "session_id": args.session}
@@ -153,7 +162,7 @@ def main() -> None:
     RUNS.mkdir(exist_ok=True)
     stem = RUNS / datetime.now().strftime("%Y%m%d-%H%M%S")
     record = {"request": args.request, "profile": str(args.profile), "model": MODEL,
-              "as_of": AS_OF, "result": result, "trace": trace, "totals": summary}
+              "as_of": AS_OF, "listings_from": loaded, "result": result, "trace": trace, "totals": summary}
     stem.with_suffix(".json").write_text(json.dumps(record, indent=2, ensure_ascii=False))
     report = format_report(args.request, result, trace, summary)
     stem.with_suffix(".md").write_text(report)

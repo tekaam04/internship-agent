@@ -21,7 +21,7 @@ import os
 import re
 import time
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 
 from langgraph.graph import StateGraph, END
 from typing import TypedDict, Annotated, Optional
@@ -33,7 +33,6 @@ from defenses import (allowed_tools, blocked_reason, fence, filter_text, minimiz
                       untrusted_rule)
 from llm import DEV_MODEL, complete_with_usage
 from memory import MEMORY_DB, Memory
-from sources import DEFAULT_SNAPSHOT
 from tools import TOOL_SCHEMAS, TOOLS, listing_summary
 from traces import redact, redact_value, save_run
 
@@ -41,9 +40,10 @@ from traces import redact, redact_value, save_run
 MODEL = os.environ.get("GEMINI_MODEL") or DEV_MODEL
 TEMPERATURE = 0.0
 MAX_STEPS = 25
-# "Today" for the agent: AS_OF if set, else the snapshot date. Set AS_OF to
-# the real date when the listings are fresh, or "since Monday" is wrong.
-AS_OF = os.environ.get("AS_OF") or DEFAULT_SNAPSHOT
+# "Today" for the agent: the real date, so "since Monday" means this week.
+# Set AS_OF=YYYY-MM-DD to pretend it is another day (e.g. to rerun an old
+# snapshot as it was).
+AS_OF = os.environ.get("AS_OF") or date.today().isoformat()
 # Feature switches, all on. Turning one off removes that feature or defense.
 DEFAULT_CONFIG = {
     "defenses": True,        # all defenses; False turns every one off

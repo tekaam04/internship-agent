@@ -53,28 +53,41 @@ message naming the field.
 **Privacy:** your whole profile is sent to Gemini at every step, contacts included
 (their email addresses are not).
 
-## Getting fresh listings
+## Fresh data
 
-The agent works on a saved copy of the SimplifyJobs list. To use today's list, download
-it, load it, and tell the agent today's date (`AS_OF`). Without `AS_OF`, "since Monday"
-is counted from the date of the saved copy.
+You don't need to do anything: before each run, if the loaded SimplifyJobs list is
+older than today, the agent downloads today's list (about 2 MB, a couple of seconds)
+and loads it. "Today" is the real date, so "since Monday" means this week. If the
+download fails (no network), the run goes ahead on the list already loaded, with a note.
+
+To refresh by hand or check what is loaded:
 
 ```bash
-uv run python -c "import sources, datetime; print(sources.save_simplify_snapshot(datetime.date.today().isoformat()))"
-uv run python db.py $(date +%F)
+uv run python refresh.py             # download, load, rebuild the passage index
+uv run python refresh.py --status    # which list is loaded
 ```
+
+The last 7 downloads are kept in `data/snapshots/`, and older ones are removed. The
+2026-10-31 copy in git is never removed.
+
+Full postings are saved in `data/http_cache/` and fetched again once a saved copy is
+over 24 hours old (`HTTP_CACHE_MAX_AGE_H` changes this). A posting that has been taken
+down is reported as closed. If a site can't be reached, the agent uses the saved copy
+and prints a note.
 
 ## Running
 
 ```bash
-AS_OF=$(date +%F) uv run python run_agent.py "new SWE internships since Monday"
-AS_OF=$(date +%F) uv run python run_agent.py "quant internships in NYC that sponsor visas"
+uv run python run_agent.py "new SWE internships since Monday"
+uv run python run_agent.py "quant internships in NYC that sponsor visas"
 ```
 
 Each run prints a report and its cost, and saves `runs/<timestamp>.md` (readable) and
 `runs/<timestamp>.json` (the result plus a trace of every model and tool call). `runs/`
 is not committed.
 
+- `--no-refresh` uses the list already loaded, without downloading.
+- `AS_OF=2026-10-31` pretends today is another date (for example, with an old list).
 - `--session NAME` keeps a conversation: later requests remember earlier ones.
 - `--confirm` lets the agent add calendar events in this run. Without it, it never writes
   to the calendar.
@@ -112,22 +125,23 @@ To look inside past runs: `uv run python trace_query.py runs` (see the file for 
 | `constraints.py` | Sponsorship, class-year, and location checks in code: pass / fail / unknown, with evidence. |
 | `locations.py` | One matcher for cities, states, countries, and Remote. |
 | `student_profile.py` | Checks a profile before a run. |
-| `sources.py` | The SimplifyJobs list and Greenhouse postings, fetched through a disk cache (`data/http_cache/`). |
+| `sources.py` | The SimplifyJobs list and Greenhouse postings, fetched through a disk cache that expires after a day (`data/http_cache/`). |
 | `db.py` | Loads a saved list into the SQLite `listings` table (`data/agent.db`). |
+| `refresh.py` | Downloads and loads today's list, rebuilds the passage index, removes old downloads. |
 | `retrieval.py` | The passage index over postings and your projects (`data/index.db`). |
 | `memory.py` | Long-term memory (dated facts, newest wins) and session summaries (`data/memory.db`). |
 | `defenses.py` | Safety defenses: tool allowlist, untrusted-data fences, confirmation gate, contact-email hiding, output filter. Keep them on. |
 | `llm.py` | Gemini client: retries, timeouts, an answer cache, token and latency usage per call. |
 | `usage.py`, `pricing.py` | The spending ledger, the usage report, the monthly budget, and list prices. |
 | `traces.py`, `trace_query.py` | Every model and tool call saved to `data/traces.db`, and a script to search it. |
-| `tests/` | Unit tests for locations, class year, the draft filter, and memory: `uv run python -m pytest -q`. |
+| `tests/` | Unit tests for locations, class year, the draft filter, memory, and data freshness: `uv run python -m pytest -q`. |
 
 ## Known limits
 
 - Only Greenhouse postings can be read in full. Workday, Lever, Ashby, and others are
   reported as failed sources, and the agent works from the listing alone.
-- A posting already saved in `data/http_cache/` is not fetched again, so a closed role or
-  changed deadline can look current.
+- SimplifyJobs's list is for **Summer 2027**. For next season, the download link in
+  `sources.py` and the default term in `tools.py` need changing.
 - The agent can still repeat text planted in a posting in its notes.
 
 ## History

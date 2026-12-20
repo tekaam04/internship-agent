@@ -4,15 +4,19 @@ sources.py - read the external data sources the agent uses.
     load_simplify_snapshot(date)  # SimplifyJobs listings.json, saved on that date
     greenhouse_job(url)           # one full posting from the Greenhouse job board API
 
-Every HTTP response is saved in data/http_cache/ keyed by URL, so reruns read
-the same pages instead of calling the APIs again.
+Every HTTP response is saved in data/http_cache/ keyed by URL. A saved copy
+is reused for ``HTTP_CACHE_MAX_AGE_H`` hours (default 24), then fetched again,
+so a closed role or a changed deadline shows up within a day. If the fetch
+fails because the site can't be reached, the old copy is used instead.
 """
 from __future__ import annotations
 import gzip
 import hashlib
 import html
 import json
+import os
 import re
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -20,7 +24,22 @@ from pathlib import Path
 DATA = Path(__file__).parent / "data"
 SNAPSHOTS = DATA / "snapshots"
 HTTP_CACHE = DATA / "http_cache"
-DEFAULT_SNAPSHOT = "2026-10-31"
+
+
+def latest_snapshot() -> str:
+    """latest_snapshot - the newest saved SimplifyJobs download, e.g. "2026-12-19".
+
+    Returns:
+        str: The newest snapshot folder name, or "2026-10-31" (the copy kept
+        in git) if none is found.
+    """
+    folders = sorted(p.parent.name for p in SNAPSHOTS.glob("*/simplify_listings.json.gz"))
+    return folders[-1] if folders else "2026-10-31"
+
+
+DEFAULT_SNAPSHOT = latest_snapshot()
+# Hours a saved HTTP response is reused before it is fetched again.
+CACHE_MAX_AGE_H = float(os.environ.get("HTTP_CACHE_MAX_AGE_H", "24"))
 SIMPLIFY_LIVE_URL = ("https://raw.githubusercontent.com/SimplifyJobs/"
                      "Summer2027-Internships/dev/.github/scripts/listings.json")
 HTTP_TIMEOUT_S = 20
@@ -37,8 +56,13 @@ class SourceError(Exception):
 
     Description:
         Raised with a message that names the source, so the agent can report
-        which source failed and still return partial results.
+        which source failed and still return partial results. ``status`` is
+        the HTTP status code when the server answered with an error.
     """
+
+    def __init__(self, message: str, status: int | None = None):
+        super().__init__(message)
+        self.status = status
 
 
 def http_get_json(url: str, *, use_cache: bool = True) -> object:
@@ -52,30 +76,48 @@ def http_get_json(url: str, *, use_cache: bool = True) -> object:
         object: The parsed JSON value.
 
     Raises:
-        SourceError: If the request fails, times out, or is not JSON.
+        SourceError: If the request fails, times out, or is not JSON, and
+        there is no saved copy to fall back on. An HTTP error (such as 404
+        for a removed posting) is always raised, never covered by a saved copy.
 
     Description:
         Responses are saved under HTTP_CACHE as ``<sha256 of url>.json`` with
         the URL alongside the body, so a cached file can be traced back to
-        where it came from.
+        where it came from. A copy younger than ``CACHE_MAX_AGE_H`` hours is
+        returned without a request.
     """
     path = HTTP_CACHE / f"{hashlib.sha256(url.encode()).hexdigest()}.json"
     if use_cache and path.exists():
-        return json.loads(path.read_text())["body"]
+        age_h = (time.time() - path.stat().st_mtime) / 3600
+        if age_h < CACHE_MAX_AGE_H:
+            return json.loads(path.read_text())["body"]
+    try:
+        return _fetch_and_save(url, path)
+    except SourceError as error:
+        # The site answered (e.g. 404: the posting was removed): that is news,
+        # not an outage, so the old copy must not hide it.
+        if error.status is None and use_cache and path.exists():
+            print(f"Note: using a saved copy of {url}; the site could not be reached ({error}).")
+            return json.loads(path.read_text())["body"]
+        raise
 
+
+def _fetch_and_save(url: str, path: Path | None) -> object:
+    """_fetch_and_save - request a URL, save the JSON body at ``path`` (if given), and return it."""
     request = urllib.request.Request(url, headers={"User-Agent": "cis1990-internship-agent"})
     try:
         with urllib.request.urlopen(request, timeout=HTTP_TIMEOUT_S) as response:
             body = json.loads(response.read().decode())
     except urllib.error.HTTPError as error:
-        raise SourceError(f"{url} returned HTTP {error.code}") from error
+        raise SourceError(f"{url} returned HTTP {error.code}", status=error.code) from error
     except (urllib.error.URLError, TimeoutError) as error:
         raise SourceError(f"{url} could not be reached: {error}") from error
     except json.JSONDecodeError as error:
         raise SourceError(f"{url} did not return JSON") from error
 
-    HTTP_CACHE.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps({"url": url, "body": body}))
+    if path is not None:
+        HTTP_CACHE.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"url": url, "body": body}))
     return body
 
 
@@ -109,9 +151,10 @@ def save_simplify_snapshot(date: str) -> Path:
         Path: The saved ``simplify_listings.json.gz`` file.
 
     Description:
-        Bypasses the HTTP cache so the download is current.
+        Bypasses the HTTP cache so the download is current, and doesn't save
+        the large list there (the snapshot folder already keeps it).
     """
-    listings = http_get_json(SIMPLIFY_LIVE_URL, use_cache=False)
+    listings = _fetch_and_save(SIMPLIFY_LIVE_URL, None)
     path = SNAPSHOTS / date / "simplify_listings.json.gz"
     path.parent.mkdir(parents=True, exist_ok=True)
     with gzip.open(path, "wt") as f:
@@ -233,7 +276,13 @@ def greenhouse_job(url: str, company: str | None = None) -> dict:
         # EU boards (job-boards.eu.greenhouse.io) are served by the same API
         # host; "boards-api.eu.greenhouse.io" does not exist.
         api_url = f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs/{job_id}?content=true"
-        job = http_get_json(api_url)
+        try:
+            job = http_get_json(api_url)
+        except SourceError as error:
+            if error.status in (404, 410):
+                raise SourceError(f"posting closed or removed: {board} job {job_id} "
+                                  f"(HTTP {error.status})", status=error.status) from error
+            raise
     else:
         board, api_url, job = _greenhouse_by_gh_jid(url, company)
     if not isinstance(job, dict) or "title" not in job:

@@ -22,3 +22,8 @@ data/usage.db
 data/archive/
 data/index.db
 runs/
+# Daily downloads and fetched postings change every day; only the class-project
+# snapshot stays in git.
+data/http_cache/
+data/snapshots/*
+!data/snapshots/2026-10-31/
