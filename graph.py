@@ -29,6 +29,7 @@ import operator
 
 from constraints import check_constraints, statuses
 from db import listing_rows
+from grounding import check_requirements
 from defenses import (allowed_tools, blocked_reason, fence, filter_text, minimize_profile,
                       untrusted_rule)
 from llm import DEV_MODEL, complete_with_usage
@@ -262,9 +263,11 @@ Rules:
 - When the request asks about one specific role or company, call
   get_job_detail on that role (if its ats is "greenhouse", "lever", or
   "ashby") before answering.
-- Call get_job_detail on up to 5 of the most promising listings whose ats is
-  "greenhouse", "lever", or "ashby" before ranking them, so their
-  requirements, deadline, and eligibility are known. If a tool returns an
+- Call get_job_detail on the most promising listings whose ats is
+  "greenhouse", "lever", or "ashby" before ranking them, one at a time, until
+  you have read 5 or none are left, so their requirements, deadline, and
+  eligibility are known. Reading only one posting is not enough when more
+  are readable. If a tool returns an
   error, continue with the other listings. If it says a posting is closed or
   removed, leave that role out and say so in notes.
 - Each listing has "constraints" checked by code: sponsorship, class_year,
@@ -300,8 +303,9 @@ Rules:
   relevant to this role; if the match is weak, still name the closest
   project and say the match is weak. Only if the profile has no projects,
   name a skill from the profile instead.
-- key_requirements lists up to 4 short requirements, copied in meaning from
-  the posting, or [] if you did not fetch the posting.
+- key_requirements lists up to 4 short requirements, using the posting's own
+  words, or [] if you did not fetch the posting. Code checks each one
+  against the posting text and removes any the text does not contain.
 - In notes, name any source or tool that failed and what was skipped.
 - Use only the data above, never outside knowledge or guesses.
 - Memory (if shown above) is what the student told you before. Leave out
@@ -395,6 +399,7 @@ def _finalize(state: AgentState, answer: dict) -> dict:
     Returns:
         dict: ``roles`` (rank, listing facts, deadline, fit reason,
         requirements), ``dropped`` (listing_ids the tools never returned),
+        ``unsupported_requirements`` (requirements removed per role),
         ``failed_sources`` (tool errors, in call order), and ``notes``.
 
     Description:
@@ -405,7 +410,10 @@ def _finalize(state: AgentState, answer: dict) -> dict:
         listing that appears twice is kept once, at its best rank. Each role
         gets ``constraints`` from ``constraints.check_constraints``, computed
         here in code from the listing, the fetched posting (if any), and any
-        of its passages found by search_documents. A listing first found by
+        of its passages found by search_documents. Requirements go through
+        ``grounding.check_requirements`` against that same text: those it
+        does not support (all of them, when no text was read) are moved to
+        ``unsupported_requirements``. A listing first found by
         search_documents or get_job_detail counts as seen; its facts are read
         from the listings table.
     """
@@ -456,12 +464,18 @@ def _finalize(state: AgentState, answer: dict) -> dict:
     outreach = _outreach_results(state, answer)
 
     rows = listing_rows([r["listing_id"] for r in roles])
+    unsupported = []
     for role in roles:
         row = rows.get(role["listing_id"])
         text = "\n".join(filter(None, [_posting_text(details.get(role["listing_id"])),
                                        *passages.get(role["listing_id"], [])])) or None
         role["constraints"] = check_constraints(state["profile"], row, text) if row else {}
+        role["key_requirements"], removed = check_requirements(role["key_requirements"], text)
+        if removed:
+            unsupported.append({"listing_id": role["listing_id"], "company": role["company"],
+                                "posting_read": text is not None, "requirements": removed})
     result = {"roles": roles, "dropped": dropped, "failed_sources": failed,
+              "unsupported_requirements": unsupported,
               "notes": answer.get("notes", ""), **outreach}
     return _filter_free_text(result, seen, state.get("config") or {})
 
@@ -929,6 +943,7 @@ def run(request: str, profile: dict, config: dict | None = None) -> tuple[dict, 
                                        config={"recursion_limit": 2 * MAX_STEPS + 5})
     wall_s = time.perf_counter() - started
     result = final_state.get("result") or {"roles": [], "dropped": [], "failed_sources": [],
+                                           "unsupported_requirements": [],
                                            "notes": "The agent stopped without an answer."}
     trace = {"run_id": run_id, "config": config,
              "tool_calls": redact_value(final_state.get("scratchpad") or []),

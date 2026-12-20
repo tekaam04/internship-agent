@@ -123,6 +123,7 @@ To look inside past runs: `uv run python trace_query.py runs` (see the file for 
 | `tools.py` | `search_listings` (filters, merges duplicate listings), `get_job_detail` (full postings from Greenhouse, Lever, and Ashby), `search_documents`, `remember_fact`. Registers the outreach tools. |
 | `outreach.py` | `research_company` (sourced claims), `suggest_contacts`, `draft_followup` (saves only, never sends), `add_event` (writes only with `--confirm`). |
 | `constraints.py` | Sponsorship, class-year, and location checks in code: pass / fail / unknown, with evidence. |
+| `grounding.py` | Keeps only the key requirements found in the posting text the model read; the rest are removed and listed in the report. |
 | `locations.py` | One matcher for cities, states, countries, and Remote. |
 | `student_profile.py` | Checks a profile before a run. |
 | `sources.py` | The SimplifyJobs list, and full postings from Greenhouse, Lever, and Ashby (`fetch_posting`), fetched through a disk cache that expires after a day (`data/http_cache/`). |
@@ -143,7 +144,7 @@ To look inside past runs: `uv run python trace_query.py runs` (see the file for 
   API, so those roles are judged from the listing alone and reported as failed sources.
 - Lever and Ashby postings have no deadline field, so their deadline shows as "none
   listed" even when the text states one. Check the posting.
-- Key requirements come from the model and aren't checked against the posting text yet.
+- Key requirements are checked by word match, not meaning: a requirement reworded far from the posting's own words can be removed even though it's true. Removed ones are listed in the report.
 - SimplifyJobs's list is for **Summer 2027**. For next season, the download link in
   `sources.py` and the default term in `tools.py` need changing.
 - The agent can still repeat text planted in a posting in its notes.

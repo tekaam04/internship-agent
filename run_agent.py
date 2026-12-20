@@ -98,6 +98,11 @@ def format_report(request: str, result: dict, trace: dict, summary: dict) -> str
         lines.append(f"- Contact: {contact['name']}, {contact['role']} (source: {contact['source']})")
     if result["failed_sources"]:
         lines += ["", "## Failed sources", ""] + [f"- {f}" for f in result["failed_sources"]]
+    if result.get("unsupported_requirements"):
+        lines += ["", "## Requirements removed (not found in the posting text)", ""]
+        for item in result["unsupported_requirements"]:
+            why = "" if item["posting_read"] else " (posting not read)"
+            lines.append(f"- {item['company']}{why}: {'; '.join(item['requirements'])}")
     if result["dropped"]:
         lines += ["", "## Dropped (not returned by any tool)", "",
                   ", ".join(result["dropped"])]
