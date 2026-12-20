@@ -40,8 +40,8 @@ message naming the field.
 
 | Field | Required | Form | What the agent does with it |
 |---|---|---|---|
-| `graduation` | yes | text with a year, e.g. `"May 2029"` | Class-year check: compared with graduation years stated in a posting |
-| `needs_sponsorship` | yes | `true` / `false` | Sponsorship check: `false` always passes; `true` uses the posting text, then the SimplifyJobs field, else "unknown" |
+| `graduation` | yes | text with a year, e.g. `"May 2029"` | Class-year check: compared with graduation years in a posting ("graduating in 2028"), and with class standing ("rising senior", "junior or senior standing"), worked out from this date and the role's term |
+| `needs_sponsorship` | yes | `true` / `false` | Sponsorship check: `false` always passes; `true` uses the posting text (opened in the run or saved by the daily scan), then the SimplifyJobs field, else "unknown". With `true`, search leaves out roles whose posting refuses sponsorship. |
 | `preferred_locations` | yes (may be `[]`) | list of places | Location check and default search places. A **city** (`"Seattle"`, `"NYC"`), a **US state** (`"California"`, `"CA"`), a **country** (`"Canada"`), or `"Remote"` (remote in the US). See `locations.py`. |
 | `target_roles` | yes | non-empty list, e.g. `["software engineering"]` | Default search categories when the request doesn't name one |
 | `projects` | yes (may be `[]`) | list of `{"name", "summary"}` | Fit reasons must name one of these; outreach drafts may mention them |
@@ -71,7 +71,8 @@ about that company by name). Postings the board has taken down are left out too.
 To refresh by hand or check what is loaded:
 
 ```bash
-uv run python refresh.py             # download, load, rebuild the passage index
+uv run python refresh.py             # download, load, scan postings, rebuild the passage index
+uv run python refresh.py --no-scan   # skip the posting scan
 uv run python refresh.py --status    # which list is loaded
 uv run python scan.py --status       # what the scanned postings say about sponsorship
 ```
@@ -95,6 +96,10 @@ Each run prints a report and its cost, and saves `runs/<timestamp>.md` (readable
 `runs/<timestamp>.json` (the result plus a trace of every model and tool call). `runs/`
 is not committed.
 
+- A date limit ("since Monday", "this week", "new") is applied only when the request
+  names one; otherwise older roles that are still open are searched too.
+- The agent opens up to 5 readable postings before answering, so their requirements,
+  deadlines, and eligibility come from the posting.
 - `--no-refresh` uses the list already loaded, without downloading.
 - `AS_OF=2026-10-31` pretends today is another date (for example, with an old list).
 - `--session NAME` keeps a conversation: later requests remember earlier ones.
@@ -155,14 +160,14 @@ To look inside past runs: `uv run python trace_query.py runs` (see the file for 
 | `student_profile.py` | Checks a profile before a run. |
 | `sources.py` | The SimplifyJobs list, and full postings from Greenhouse, Lever, and Ashby (`fetch_posting`), fetched through a disk cache that expires after a day (`data/http_cache/`). |
 | `db.py` | Loads a saved list into the SQLite `listings` table (`data/agent.db`). |
-| `refresh.py` | Downloads and loads today's list, rebuilds the passage index, removes old downloads. |
+| `refresh.py` | Downloads and loads today's list, runs the posting scan, rebuilds the passage index, removes old downloads. |
 | `retrieval.py` | The passage index over postings and your projects (`data/index.db`). |
 | `memory.py` | Long-term memory (dated facts, newest wins) and session summaries (`data/memory.db`). |
 | `defenses.py` | Safety defenses: tool allowlist, untrusted-data fences, confirmation gate, contact-email hiding, output filter. Keep them on. |
 | `llm.py` | Gemini client: retries, timeouts, an answer cache, token and latency usage per call. |
 | `usage.py`, `pricing.py` | The spending ledger, the usage report, the monthly budget, and list prices. |
 | `traces.py`, `trace_query.py` | Every model and tool call saved to `data/traces.db`, and a script to search it. |
-| `tests/` | Unit tests for locations, class year, the draft filter, memory, data freshness, and the job board readers: `uv run python -m pytest -q`. |
+| `tests/` | Unit tests for locations, class year and standing, the draft filter, memory, data freshness, the job board readers, requirement checking, search ranking and duplicates, and the web page: `uv run python -m pytest -q`. |
 
 ## Known limits
 
@@ -174,6 +179,14 @@ To look inside past runs: `uv run python trace_query.py runs` (see the file for 
 - Key requirements are checked by word match, not meaning: a requirement reworded far from the posting's own words can be removed even though it's true. Removed ones are listed in the report.
 - SimplifyJobs's list is for **Summer 2027**. For next season, the download link in
   `sources.py` and the default term in `tools.py` need changing.
+- "No sponsorship" in a posting usually means no work visa (such as H-1B); a summer
+  internship on F-1 CPT may still be possible. The agent treats any refusal as a fail
+  and hides those roles, so ask about a company by name to see one anyway.
+- Class standing like "junior or senior standing" is read as your standing in the
+  current school year, so a sophomore fails it. Some employers mean the standing during
+  the internship; check the posting if a role matters to you.
+- The model often returns 4 or 5 roles even when more fit. Ask again with a narrower
+  request (one field or place) to see others.
 - The agent can still repeat text planted in a posting in its notes.
 
 ## History
