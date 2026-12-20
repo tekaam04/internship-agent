@@ -5,8 +5,7 @@ sources.py - read the external data sources the agent uses.
     greenhouse_job(url)           # one full posting from the Greenhouse job board API
 
 Every HTTP response is saved in data/http_cache/ keyed by URL, so reruns read
-the same pages instead of calling the APIs again. The cache is committed with
-the snapshot so evaluation runs see the same data.
+the same pages instead of calling the APIs again.
 """
 from __future__ import annotations
 import gzip
@@ -110,8 +109,7 @@ def save_simplify_snapshot(date: str) -> Path:
         Path: The saved ``simplify_listings.json.gz`` file.
 
     Description:
-        Bypasses the HTTP cache so the download is current. Evaluation uses
-        a saved snapshot, never the live list, so results can be reproduced.
+        Bypasses the HTTP cache so the download is current.
     """
     listings = http_get_json(SIMPLIFY_LIVE_URL, use_cache=False)
     path = SNAPSHOTS / date / "simplify_listings.json.gz"

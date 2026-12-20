@@ -1,5 +1,5 @@
 """
-traces.py - store every model and tool call of every run in SQLite (F7).
+traces.py - store every model and tool call of every run in SQLite.
 
 Each run gets one row in ``runs`` and one row per call in ``calls``, in
 the order the calls happened. A call row holds its input (the prompt or the
@@ -68,10 +68,8 @@ def redact(text: str) -> str:
         Google API key, and email addresses replaced by placeholders.
 
     Description:
-        The agent never needs these values in a trace, and traces may be
-        committed as evaluation evidence, so they are removed before saving.
-        Emails are removed because contact data is personal even when the
-        evaluation profiles are synthetic.
+        The agent never needs these values in a trace, so they are removed
+        before saving. Emails are removed because contact data is personal.
     """
     key = os.environ.get("GEMINI_API_KEY")
     if key:

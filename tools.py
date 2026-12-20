@@ -267,7 +267,7 @@ TOOL_SCHEMAS = [
 
 
 def search_documents(arguments: dict, context: dict | None = None) -> list[dict]:
-    """search_documents - find passages inside the saved job postings (F1).
+    """search_documents - find passages inside the saved job postings.
 
     Parameters:
         arguments (dict): ``query`` (what to look for, in plain words) and
@@ -287,7 +287,7 @@ def search_documents(arguments: dict, context: dict | None = None) -> list[dict]
         Uses retrieval.py's hybrid ranking (BM25 plus Gemini embeddings),
         over posting passages only; the student's own projects are already
         in the prompt. A company filter is passed through when given,
-        because it fixed the hybrid's misses in the F1 comparison.
+        because it fixed the hybrid search's misses in testing.
     """
     import retrieval
     query = str(arguments.get("query") or "").strip()
@@ -305,7 +305,7 @@ def search_documents(arguments: dict, context: dict | None = None) -> list[dict]
 
 
 def remember_fact(arguments: dict, context: dict | None = None) -> dict:
-    """remember_fact - save something the student said about themselves (F2).
+    """remember_fact - save something the student said about themselves.
 
     Parameters:
         arguments (dict): ``kind`` (application, rejected, contact,

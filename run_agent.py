@@ -2,10 +2,13 @@
 run_agent.py - run the agent on one request and save the result and trace.
 
     uv run python run_agent.py "new software or ML internships posted since Monday that fit me"
-    uv run python run_agent.py "quant internships in NYC" --profile profiles/sample_student.json
+    uv run python run_agent.py "quant internships in NYC" --profile profiles/other.json
+
+The default profile is profiles/me.json, your own (copy profiles/template.json).
 
 Writes runs/<timestamp>.json (result plus full trace) and runs/<timestamp>.md
-(a readable report), and prints the ranked list with run totals.
+(a readable report), and prints the ranked list with run totals and what the
+run cost (see usage.py).
 """
 import argparse
 import json
@@ -13,11 +16,13 @@ import time
 from datetime import datetime
 from pathlib import Path
 
+import usage
 from graph import AS_OF, MAX_STEPS, MODEL, run
 from student_profile import ProfileError, load_profile
 
 RUNS = Path(__file__).parent / "runs"
-DEFAULT_PROFILE = Path(__file__).parent / "profiles" / "sample_student.json"
+# Your own profile.
+DEFAULT_PROFILE = Path(__file__).parent / "profiles" / "me.json"
 
 
 def totals(trace: dict, wall_s: float) -> dict:
@@ -116,6 +121,14 @@ def main() -> None:
                         help="I confirm: the agent may write calendar events in this run")
     args = parser.parse_args()
 
+    if not args.profile.exists():
+        hint = (" Make yours: cp profiles/template.json profiles/me.json, then fill it in."
+                if args.profile == DEFAULT_PROFILE else "")
+        raise SystemExit(f"Profile not found: {args.profile}.{hint}")
+    spent, budget = usage.budget_status()
+    if budget is not None and spent >= budget:
+        raise SystemExit(f"Monthly budget reached: ${spent:.4f} of ${budget:.2f} spent this month. "
+                         "Raise USAGE_MONTHLY_BUDGET in .env to keep going.")
     try:
         profile, warnings = load_profile(args.profile)
     except ProfileError as error:
@@ -123,6 +136,7 @@ def main() -> None:
     for warning in warnings:
         print(f"Profile warning: {warning}")
     started = time.perf_counter()
+    started_at = datetime.now().isoformat(timespec="seconds")
     config = {"student_confirmed": args.confirm, "session_id": args.session}
     result, trace = run(args.request, profile, config)
     if args.session:
@@ -133,6 +147,8 @@ def main() -> None:
             memory.add_turn(args.session, "assistant", result["notes"] or
                             f"Returned {len(result['roles'])} role(s).")
     summary = totals(trace, time.perf_counter() - started)
+    run_usage = usage.totals(since=started_at)
+    summary["cost_usd"] = round(run_usage["cost_usd"], 6)
 
     RUNS.mkdir(exist_ok=True)
     stem = RUNS / datetime.now().strftime("%Y%m%d-%H%M%S")
@@ -143,6 +159,14 @@ def main() -> None:
     stem.with_suffix(".md").write_text(report)
     print(report)
     print(f"Saved {stem.with_suffix('.md').name} and {stem.with_suffix('.json').name} in runs/")
+    spent, budget = usage.budget_status()
+    line = (f"Cost: ${run_usage['cost_usd']:.4f} this run ({run_usage['calls']} billed calls), "
+            f"${spent:.4f} this month")
+    if budget is not None:
+        line += f" of ${budget:.2f} budget ({spent / budget:.0%})"
+    print(line + ". Details: uv run python usage.py")
+    if budget is not None and spent >= 0.8 * budget:
+        print(f"Warning: {spent / budget:.0%} of this month's budget is used.")
 
 
 if __name__ == "__main__":

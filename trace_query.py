@@ -1,5 +1,5 @@
 """
-trace_query.py - search the saved traces in data/traces.db (F7).
+trace_query.py - search the saved traces in data/traces.db.
 
     uv run python trace_query.py runs                  # recent runs
     uv run python trace_query.py run <run_id>          # every call in one run

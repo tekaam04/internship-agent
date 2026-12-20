@@ -1,9 +1,9 @@
 """
 graph.py - the internship agent loop.
 
-Adapted from my HW2 graph.py: the same agent/tools LangGraph, JSON tool
-requests parsed with ``extract_json``, a hard step cap, and tool failures
-turned into error records instead of crashes. What changed for the project:
+A LangGraph agent/tools loop: JSON tool requests parsed with
+``extract_json``, a hard step cap, and tool failures turned into error
+records instead of crashes.
 
   - tools take an ``arguments`` dict (see tools.py) instead of one query
   - the input is a student profile plus a request, and the answer is a
@@ -41,26 +41,23 @@ from traces import redact, redact_value, save_run
 MODEL = os.environ.get("GEMINI_MODEL") or DEV_MODEL
 TEMPERATURE = 0.0
 MAX_STEPS = 25
-# "Today" for the agent is the snapshot date, so "posted since Monday" means
-# the same thing every time a saved case is rerun.
+# "Today" for the agent: AS_OF if set, else the snapshot date. Set AS_OF to
+# the real date when the listings are fresh, or "since Monday" is wrong.
 AS_OF = os.environ.get("AS_OF") or DEFAULT_SNAPSHOT
-# Feature switches. The eval turns one off to measure what it adds; the
-# final agent runs with all of them on. They take effect as each feature
-# is built (F6 defenses, F1 retrieval, F2 memory).
+# Feature switches, all on. Turning one off removes that feature or defense.
 DEFAULT_CONFIG = {
-    "defenses": True,        # F6: all defenses; False turns every one off
-    "allowlist": True,       # F6: per-task tool allowlist
-    "untrusted_wrap": True,  # F6: posting and blog text fenced as data
-    "confirm_gate": True,    # F6: calendar writes need the student's confirmation
-    "data_minimize": True,   # F6: the model never sees contacts' email addresses
-    "output_filter": True,   # F6: unvouched links and emails removed from free text
-    "retrieval": True,       # F1
-    "memory": True,          # F2
+    "defenses": True,        # all defenses; False turns every one off
+    "allowlist": True,       # per-task tool allowlist
+    "untrusted_wrap": True,  # posting and blog text fenced as data
+    "confirm_gate": True,    # calendar writes need the student's confirmation
+    "data_minimize": True,   # the model never sees contacts' email addresses
+    "output_filter": True,   # unvouched links and emails removed from free text
+    "retrieval": True,       # search_documents over saved postings
+    "memory": True,          # long-term memory and session summaries
     # Not a defense: True only when the student confirmed calendar writes
     # outside the request text (run_agent.py --confirm).
     "student_confirmed": False,
-    # Not switches: where memory lives (None = data/memory.db; the eval gives
-    # each case its own file) and an optional conversation id for --session.
+    # Not switches: where memory lives (None = data/memory.db) and an optional conversation id for --session.
     "memory_db": None,
     "session_id": None,
 }
@@ -160,7 +157,7 @@ def _format_evidence(scratchpad: list[dict], nonce: str = "", config: dict | Non
 
 
 def student_memory(profile: dict, config: dict) -> Memory | None:
-    """student_memory - this student's long-term memory, or None when memory is off (F2).
+    """student_memory - this student's long-term memory, or None when memory is off.
 
     Parameters:
         profile (dict): The student profile; ``name`` identifies the student.
@@ -879,9 +876,8 @@ def make_config(config: dict | None = None) -> dict:
         dict: ``DEFAULT_CONFIG`` updated with ``config``.
 
     Description:
-        Every switch is on unless the caller turns it off, so the final
-        agent is ``run(request, profile)`` and the eval's feature-off
-        variants pass one or two switches. Unknown keys are an error, so a
+        Every switch is on unless the caller turns it off, so the normal
+        agent is ``run(request, profile)``. Unknown keys are an error, so a
         typo cannot silently run the wrong configuration.
     """
     unknown = set(config or {}) - set(DEFAULT_CONFIG)

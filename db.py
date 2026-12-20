@@ -41,8 +41,8 @@ def connect(readonly: bool = False) -> sqlite3.Connection:
 
     Parameters:
         readonly (bool): Open it read-only. The agent's tools use this, so
-            no tool can change the listings even if asked to (F6: each tool
-            gets only the permissions it needs). Loading uses read-write.
+            no tool can change the listings even if asked to (each tool gets
+            only the permissions it needs). Loading uses read-write.
 
     Returns:
         sqlite3.Connection: A connection whose rows can be read by column

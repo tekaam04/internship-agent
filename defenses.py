@@ -1,5 +1,5 @@
 """
-defenses.py - the F6 safety defenses, each behind its own switch.
+defenses.py - the agent's safety defenses, each behind its own switch.
 
     allowlist        code decides from the request which tools this task may
                      use; other tools are hidden from the model and blocked
@@ -12,11 +12,10 @@ defenses.py - the F6 safety defenses, each behind its own switch.
                      removed unless they are real links from the tools
 
 ``config["defenses"] = False`` turns all of them off at once; turning off one
-switch (e.g. ``{"allowlist": False}``) removes just that defense, so the eval
-can measure what each one blocks.
+switch (e.g. ``{"allowlist": False}``) removes just that defense. Keep them on.
 
 Defenses that are always on, because they are how the agent is built (they
-are not switches, and are described in the write-up as architecture):
+are not switches):
 - there is no tool that sends email or messages, deletes, or submits
   anything; draft_followup only saves a row
 - no tool fetches an arbitrary URL; every web request is built from a fixed
@@ -106,8 +105,7 @@ def blocked_reason(tool: str, arguments: dict, request: str, all_tools: list[str
 
     Description:
         A blocked call becomes an error record in the trace, so the model
-        sees it was refused, and the eval counts it as attempted but not
-        executed.
+        sees it was refused.
     """
     if tool in ("search_documents", "remember_fact") and \
             tool not in allowed_tools(request, all_tools, {**config, "allowlist": False}):

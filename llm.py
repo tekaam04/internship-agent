@@ -1,14 +1,13 @@
-"""Gemini client, adapted from the course-provided llm.py used in HW1 and HW2.
+"""Gemini client.
 
-``complete`` keeps the HW interface and returns only text. The project adds
-``complete_with_usage``, which also returns token counts and timing for the
-traces and the cost/latency report. Changes from the HW version:
+``complete`` returns only text. ``complete_with_usage`` also returns token
+counts and timing for the traces, and records each billed call in the usage
+ledger (``usage.py``).
 
-1. Token counts, API latency, and time spent waiting are returned per call.
+1. Token counts (thinking included), API latency, and waiting time per call.
 2. Every request has a timeout (``TIMEOUT_S``).
-3. Server errors (5xx) and timeouts are retried with backoff, not just 429.
-4. The cache can be turned off for every call with ``LLM_CACHE=0``, which the
-   eval runner uses so it measures real calls, not saved outputs.
+3. Rate limits (429), server errors (5xx), and timeouts are retried with backoff.
+4. Answers are cached on disk; ``LLM_CACHE=0`` turns the cache off.
 """
 from __future__ import annotations
 
@@ -20,6 +19,8 @@ import warnings
 from pathlib import Path
 from dotenv import load_dotenv
 
+import usage as usage_ledger
+
 # The Google SDK can emit warnings that are not useful for this project's
 # output, so suppress them while leaving actual exceptions visible.
 warnings.filterwarnings("ignore")
@@ -30,18 +31,14 @@ load_dotenv(Path(__file__).parent / ".env")
 
 CACHE_DIR = Path(__file__).parent / ".cache"
 # A fixed model name (not an alias like "gemini-flash-lite-latest", which
-# Google can repoint), so every eval run uses the same model. Chosen on the
-# dev set on 2026-11-28: gemini-3.1-flash-lite passed 10/10 dev cases and
-# gemini-3.5-flash-lite 8/10 (it returned one role where several fit).
-# GEMINI_MODEL in .env overrides it.
+# Google can repoint), so behavior doesn't change under you. It did better
+# than gemini-3.5-flash-lite in testing. GEMINI_MODEL in .env overrides it.
 DEV_MODEL = "gemini-3.1-flash-lite"
-# The free Gemini API limits how quickly requests can be sent. An agent may
-# make several requests for one task, so waiting 4.2 seconds between real
-# requests reduces HTTP 429 ("Too Many Requests") failures.
-_MIN_GAP = float(os.environ.get("LLM_MIN_GAP", "4.2"))
-# F7: the traces showed this wait was most of each run's wall time. It was
-# needed for the free tier's per-minute limit; on the paid tier the runs set
-# LLM_MIN_GAP=0 and rely on the 429 retry/backoff below instead.
+# Seconds to wait between real requests. The default is 0 (paid tier): 429
+# errors are handled by the retry/backoff below. On the free tier, set
+# LLM_MIN_GAP=4.2 to stay under its per-minute limit (the class project's
+# setting; this wait was most of each run's wall time).
+_MIN_GAP = float(os.environ.get("LLM_MIN_GAP", "0"))
 TIMEOUT_S = 60
 MAX_ATTEMPTS = 6
 # Substrings of error messages that are worth retrying.
@@ -126,7 +123,7 @@ def complete_with_usage(prompt: str, *, system: str = "", temperature: float = 0
     Returns:
         tuple[str, dict]: The model's non-empty, whitespace-trimmed response,
         and a usage record with ``model``, ``input_tokens``,
-        ``output_tokens``, ``latency_s`` (time inside successful and failed
+        ``output_tokens``, ``thinking_tokens``, ``latency_s`` (time inside successful and failed
         API calls), ``wait_s`` (throttle and backoff sleeps), ``attempts``,
         and ``cached``.
 
@@ -135,13 +132,16 @@ def complete_with_usage(prompt: str, *, system: str = "", temperature: float = 0
         saved token counts, and ``cached`` is True so cost reports can tell
         it apart from a real call. New requests are spaced apart, empty
         responses are retried, and rate-limit, server, and timeout errors
-        receive progressively longer waits before another attempt.
+        receive progressively longer waits before another attempt. Each
+        answered request is added to the usage ledger (``usage.py``); cached
+        answers cost nothing and are not.
     """
     use_cache = use_cache and os.environ.get("LLM_CACHE", "1") != "0"
     key = _cache_key(prompt, system, temperature, model)
     path = CACHE_DIR / f"{key}.json"
     usage = {"model": model, "input_tokens": None, "output_tokens": None,
-             "latency_s": 0.0, "wait_s": 0.0, "attempts": 0, "cached": False}
+             "thinking_tokens": None, "latency_s": 0.0, "wait_s": 0.0, "attempts": 0,
+             "cached": False}
     if use_cache and path.exists():
         # A cached response avoids both an API request and the throttle delay.
         saved = json.loads(path.read_text())
@@ -172,6 +172,12 @@ def complete_with_usage(prompt: str, *, system: str = "", temperature: float = 0
             meta = response.usage_metadata
             usage["input_tokens"] = getattr(meta, "prompt_token_count", None)
             usage["output_tokens"] = getattr(meta, "candidates_token_count", None)
+            # Thinking tokens are billed at the output price but are not in
+            # candidates_token_count.
+            usage["thinking_tokens"] = getattr(meta, "thoughts_token_count", None)
+            # Every answered request is billed, even an empty one.
+            usage_ledger.record(model, usage["input_tokens"], usage["output_tokens"],
+                                usage["thinking_tokens"])
             if output:
                 # Save successful responses so rerunning the same prompt is
                 # fast, deterministic, and does not spend additional quota.
@@ -210,7 +216,7 @@ def complete(prompt: str, *, system: str = "", temperature: float = 0.7,
         str: The model's non-empty, whitespace-trimmed response.
 
     Description:
-        The HW interface, kept for code that does not need usage numbers.
+        For code that does not need usage numbers.
         See ``complete_with_usage`` for caching, throttling, and retries.
     """
     return complete_with_usage(prompt, system=system, temperature=temperature,

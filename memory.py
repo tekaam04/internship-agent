@@ -1,5 +1,5 @@
 """
-memory.py - long-term memory for one student, kept in SQLite (F2).
+memory.py - long-term memory for one student, kept in SQLite.
 
     from memory import Memory
     mem = Memory()                                    # data/memory.db

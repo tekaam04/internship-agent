@@ -1,5 +1,5 @@
 """
-retrieval.py - passage retrieval over postings, profile projects, and blog pages (F1).
+retrieval.py - passage retrieval over postings, profile projects, and blog pages.
 
     uv run python retrieval.py build                 # split, embed, and save the index
     uv run python retrieval.py build --extra DIR     # also index cached blog pages in DIR
@@ -16,7 +16,7 @@ Four ways to rank passages for a query:
     hybrid  0.5 * bm25 + 0.5 * embed, each min-max scaled to 0..1 over the
             passages being searched
 
-The saved index is one SQLite file, eval/retrieval/index.db: a ``passages``
+The saved index is one SQLite file, data/index.db: a ``passages``
 table (text plus the fields used for filtering) and an ``embeddings`` table
 keyed by a hash of the text, so passages and queries are embedded once and
 never paid for again. TF-IDF and BM25 statistics are recomputed from the
@@ -28,6 +28,7 @@ import array
 import hashlib
 import json
 import math
+import os
 import re
 import sqlite3
 import time
@@ -38,12 +39,12 @@ from db import connect
 from sources import HTTP_CACHE, _GREENHOUSE_URL
 
 ROOT = Path(__file__).parent
-INDEX_PATH = ROOT / "eval" / "retrieval" / "index.db"
+INDEX_PATH = ROOT / "data" / "index.db"
 PROFILES = ROOT / "profiles"
 EMBED_MODEL = "gemini-embedding-001"
 EMBED_DIMS = 768
 EMBED_BATCH = 100
-EMBED_GAP_S = 4.2   # same spacing as llm.py's free-tier throttle
+EMBED_GAP_S = float(os.environ.get("LLM_MIN_GAP", "0"))  # same spacing as llm.py
 METHODS = ("tfidf", "bm25", "embed", "hybrid")
 # Passage size limits, in words (see split_posting).
 MAX_WORDS = 120
@@ -227,6 +228,8 @@ def profile_docs() -> list[dict]:
     """
     docs = []
     for path in sorted(PROFILES.glob("*.json")):
+        if path.name == "template.json":   # placeholders, not a real student
+            continue
         profile = json.loads(path.read_text())
         for project in profile.get("projects") or []:
             docs.append({"doc_id": f"project:{path.stem}:{project['name']}", "doc_type": "project",
@@ -343,6 +346,11 @@ def embed_texts(texts: list[str], task: str, conn: sqlite3.Connection) -> list[l
                 time.sleep(EMBED_GAP_S if start or attempt else 0)
                 response = _get_client().models.embed_content(
                     model=EMBED_MODEL, contents=[t for _, t in batch], config=config)
+                # The embedding API reports no token counts: about 4
+                # characters per token, marked as an estimate.
+                from usage import record
+                record(EMBED_MODEL, sum(len(t) for _, t in batch) // 4, 0,
+                       kind="embed", estimated=True)
                 break
             except Exception as error:
                 if attempt == 3:
@@ -545,7 +553,7 @@ def search(query: str, method: str = "hybrid", k: int = 5, **filters) -> list[di
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build or search the F1 retrieval index.")
+    parser = argparse.ArgumentParser(description="Build or search the passage index.")
     sub = parser.add_subparsers(dest="command", required=True)
     build = sub.add_parser("build")
     build.add_argument("--extra", type=Path, nargs="*", default=[],

@@ -15,3 +15,10 @@ docs/notes/
 data/outreach.db
 data/calendar/
 data/memory.db
+
+# Real-use data (not committed): your profile, spending ledger, archived class data
+profiles/me.json
+data/usage.db
+data/archive/
+data/index.db
+runs/

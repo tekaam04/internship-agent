@@ -1,6 +1,6 @@
 {
   "name": "Your Name",
-  "note": "Copy this file, fill it in, and pass it with --profile. See README, 'Set up your profile'.",
+  "note": "Copy this file to profiles/me.json and fill it in. See README, 'Your profile'.",
   "class_year": "sophomore",
   "degree": "Bachelor's",
   "graduation": "May 2029",

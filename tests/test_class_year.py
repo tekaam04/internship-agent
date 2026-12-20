@@ -15,9 +15,9 @@ ROW = {"degrees": '["Bachelor\'s"]'}
 
 # (posting sentence, student graduation, expected status)
 CASES = [
-    ("with a graduation date of December 2027 or later", "May 2030", "pass"),      # dev_012
+    ("with a graduation date of December 2027 or later", "May 2030", "pass"),
     ("with a graduation date of December 2027 or later", "May 2027", "fail"),
-    ("are graduating between Fall 2027 to Summer 2028.", "May 2027", "fail"),       # dev_016
+    ("are graduating between Fall 2027 to Summer 2028.", "May 2027", "fail"),
     ("are graduating between Fall 2027 to Summer 2028.", "May 2028", "pass"),
     ("are graduating between Fall 2027 to Summer 2028.", "December 2027", "pass"),
     ("Candidates graduating between December 2027 and June 2028.", "May 2029", "fail"),
