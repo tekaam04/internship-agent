@@ -219,7 +219,15 @@ def main() -> None:
     parser.add_argument("--port", type=int, default=8000)
     args = parser.parse_args()
     sys.stdout.reconfigure(line_buffering=True)   # show the log live even when piped
-    server = Server((HOST, args.port), Handler)
+    try:
+        server = Server((HOST, args.port), Handler)
+    except OSError as error:
+        if error.errno in (48, 98):   # address in use (macOS, Linux)
+            raise SystemExit(
+                f"Port {args.port} is already in use: the page may already be running "
+                f"(open http://{HOST}:{args.port}), or another program has the port. "
+                f"Stop it, or start this one with --port {args.port + 1}.")
+        raise
     print(f"Serving on http://{HOST}:{args.port} (Ctrl+C to stop)")
     try:
         server.serve_forever()
