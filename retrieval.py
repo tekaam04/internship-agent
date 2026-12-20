@@ -36,7 +36,7 @@ from collections import Counter
 from pathlib import Path
 
 from db import connect
-from sources import HTTP_CACHE, _GREENHOUSE_URL
+from sources import READABLE_ATS, SourceError, fetch_posting
 
 ROOT = Path(__file__).parent
 INDEX_PATH = ROOT / "data" / "index.db"
@@ -180,7 +180,7 @@ def split_posting(text: str) -> list[tuple[str, str]]:
 # ---------- documents ----------
 
 def posting_docs() -> list[dict]:
-    """posting_docs - every Greenhouse posting already in the HTTP cache, as documents.
+    """posting_docs - every posting already in the HTTP cache, as documents.
 
     Returns:
         list[dict]: One dict per cached posting of an active listing, with
@@ -188,32 +188,24 @@ def posting_docs() -> list[dict]:
         ``title``, ``url``, and plain ``text``.
 
     Description:
-        No network calls: for each Greenhouse listing, the API URL that
-        ``sources.greenhouse_job`` would fetch is rebuilt and the cache file
-        is read only if it exists. So the corpus is exactly the postings the
-        tools have already read (and that are committed with the snapshot).
+        No network calls: each active Greenhouse, Lever, or Ashby listing is
+        read with ``sources.fetch_posting(..., cache_only=True)``, so the
+        corpus is exactly the postings the tools have already read. An
+        Ashby board saved for one job also covers that company's other jobs.
     """
-    from sources import html_to_text
     docs = []
     with connect() as conn:
-        rows = conn.execute("SELECT id, company, url FROM listings "
-                            "WHERE ats = 'greenhouse' AND active = 1").fetchall()
+        rows = conn.execute("SELECT id, company, url, ats FROM listings WHERE active = 1 AND "
+                            f"ats IN ({','.join('?' * len(READABLE_ATS))})",
+                            READABLE_ATS).fetchall()
     for row in rows:
-        match = _GREENHOUSE_URL.match(row["url"] or "")
-        if not match:
-            continue
-        eu, board, job_id = match.groups()
-        api_url = (f"https://boards-api{eu or ''}.greenhouse.io/v1/boards/"
-                   f"{board}/jobs/{job_id}?content=true")
-        path = HTTP_CACHE / f"{hashlib.sha256(api_url.encode()).hexdigest()}.json"
-        if not path.exists():
-            continue
-        job = json.loads(path.read_text())["body"]
-        if not isinstance(job, dict) or "title" not in job:
+        try:
+            job = fetch_posting(row["url"] or "", row["company"], row["ats"], cache_only=True)
+        except SourceError:
             continue
         docs.append({"doc_id": f"posting:{row['id']}", "doc_type": "posting",
                      "company": row["company"], "listing_id": row["id"], "title": job["title"],
-                     "url": row["url"], "text": html_to_text(job.get("content", ""))})
+                     "url": row["url"], "text": job["description"]})
     return docs
 
 

@@ -20,7 +20,7 @@ from constraints import sentences
 from locations import location_matches
 from db import connect
 from outreach import OUTREACH_SCHEMAS, OUTREACH_TOOLS
-from sources import SourceError, greenhouse_job
+from sources import READABLE_ATS, SourceError, fetch_posting
 
 DEFAULT_TERM = "Summer 2027"
 SEARCH_LIMIT = 20
@@ -188,9 +188,10 @@ def get_job_detail(arguments: dict, context: dict | None = None) -> dict:
         board's API fails.
 
     Description:
-        Only Greenhouse boards are supported so far. Lever and Ashby are
-        planned; Workday has no public API, so those listings stay
-        search-only.
+        Greenhouse, Lever, and Ashby boards are supported (see
+        ``sources.fetch_posting``). Workday and most company career sites
+        have no public API, so those listings stay search-only. Lever and
+        Ashby have no deadline field, so their ``deadline`` is always None.
     """
     listing_id = str(arguments.get("listing_id") or "").strip()
     if not listing_id:
@@ -199,10 +200,10 @@ def get_job_detail(arguments: dict, context: dict | None = None) -> dict:
         row = conn.execute("SELECT * FROM listings WHERE id = ?", (listing_id,)).fetchone()
     if row is None:
         raise ValueError(f"unknown listing_id {listing_id}")
-    if row["ats"] != "greenhouse":
-        raise SourceError(f"full posting not available: {row['ats']} job boards are not supported yet")
+    if row["ats"] not in READABLE_ATS:
+        raise SourceError(f"full posting not available: {row['ats']} job boards are not supported")
 
-    job = greenhouse_job(row["url"], row["company"])
+    job = fetch_posting(row["url"], row["company"], row["ats"])
     description = job["description"]
     if len(description) > DESCRIPTION_CHARS:
         description = description[:DESCRIPTION_CHARS] + " [...]"
@@ -256,9 +257,10 @@ TOOL_SCHEMAS = [
     {
         "name": "get_job_detail",
         "description": ("Fetch the full job description for one listing_id, including "
-                        "the stated deadline if any. Only Greenhouse postings "
-                        "(ats = 'greenhouse') are supported; other job boards return "
-                        "an error."),
+                        "the deadline field if the board has one. Works when ats is "
+                        "'greenhouse', 'lever', or 'ashby'; other job boards return "
+                        "an error. A posting that was taken down returns an error "
+                        "saying it is closed or removed."),
         "parameters": {"type": "object",
                        "properties": {"listing_id": {"type": "string"}},
                        "required": ["listing_id"]},

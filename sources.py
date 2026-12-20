@@ -2,7 +2,7 @@
 sources.py - read the external data sources the agent uses.
 
     load_simplify_snapshot(date)  # SimplifyJobs listings.json, saved on that date
-    greenhouse_job(url)           # one full posting from the Greenhouse job board API
+    fetch_posting(url, company)   # one full posting from Greenhouse, Lever, or Ashby
 
 Every HTTP response is saved in data/http_cache/ keyed by URL. A saved copy
 is reused for ``HTTP_CACHE_MAX_AGE_H`` hours (default 24), then fetched again,
@@ -19,6 +19,7 @@ import re
 import time
 import urllib.error
 import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 
 DATA = Path(__file__).parent / "data"
@@ -45,6 +46,12 @@ SIMPLIFY_LIVE_URL = ("https://raw.githubusercontent.com/SimplifyJobs/"
 HTTP_TIMEOUT_S = 20
 # Greenhouse posting URLs look like https://job-boards.greenhouse.io/<board>/jobs/<id>.
 _GREENHOUSE_URL = re.compile(r"https?://(?:job-)?boards(\.eu)?\.greenhouse\.io/([^/?#]+)/jobs/(\d+)")
+# Lever: https://jobs.lever.co/<company>/<uuid>[/apply]; EU boards use jobs.eu.lever.co.
+_LEVER_URL = re.compile(r"https?://jobs\.(eu\.)?lever\.co/([^/?#]+)/([0-9a-f-]{36})")
+# Ashby: https://jobs.ashbyhq.com/<board>/<uuid>[/application]
+_ASHBY_URL = re.compile(r"https?://jobs\.ashbyhq\.com/([^/?#]+)/([0-9a-f-]{36})")
+# Job boards whose full postings can be read.
+READABLE_ATS = ("greenhouse", "lever", "ashby")
 # Trailing words in a listing's company name that are not part of the
 # Greenhouse board name ("Akuna Capital University" -> "akunacapital").
 _COMPANY_SUFFIXES = {"university", "inc", "llc", "ltd", "corp", "corporation", "co",
@@ -65,12 +72,14 @@ class SourceError(Exception):
         self.status = status
 
 
-def http_get_json(url: str, *, use_cache: bool = True) -> object:
+def http_get_json(url: str, *, use_cache: bool = True, cache_only: bool = False) -> object:
     """http_get_json - fetch a URL and parse its JSON body.
 
     Parameters:
         url (str): The URL to fetch.
         use_cache (bool): Whether to reuse a saved response for this URL.
+        cache_only (bool): Return the saved copy whatever its age, and never
+            make a request (raises SourceError if there is none).
 
     Returns:
         object: The parsed JSON value.
@@ -87,6 +96,10 @@ def http_get_json(url: str, *, use_cache: bool = True) -> object:
         returned without a request.
     """
     path = HTTP_CACHE / f"{hashlib.sha256(url.encode()).hexdigest()}.json"
+    if cache_only:
+        if not path.exists():
+            raise SourceError(f"{url} is not saved")
+        return json.loads(path.read_text())["body"]
     if use_cache and path.exists():
         age_h = (time.time() - path.stat().st_mtime) / 3600
         if age_h < CACHE_MAX_AGE_H:
@@ -224,7 +237,8 @@ def board_guesses(company: str) -> list[str]:
     return [g for g in dict.fromkeys(guesses) if g]
 
 
-def _greenhouse_by_gh_jid(url: str, company: str | None) -> tuple[str, str, dict]:
+def _greenhouse_by_gh_jid(url: str, company: str | None,
+                          cache_only: bool = False) -> tuple[str, str, dict]:
     """_greenhouse_by_gh_jid - fetch a posting linked from a company site.
 
     Parameters:
@@ -246,13 +260,13 @@ def _greenhouse_by_gh_jid(url: str, company: str | None) -> tuple[str, str, dict
     for board in board_guesses(company):
         api_url = f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs/{job_id}?content=true"
         try:
-            return board, api_url, http_get_json(api_url)
+            return board, api_url, http_get_json(api_url, cache_only=cache_only)
         except SourceError:
             continue
     raise SourceError(f"could not find the Greenhouse board for {company} (job {job_id})")
 
 
-def greenhouse_job(url: str, company: str | None = None) -> dict:
+def greenhouse_job(url: str, company: str | None = None, cache_only: bool = False) -> dict:
     """greenhouse_job - fetch the full posting behind a Greenhouse apply link.
 
     Parameters:
@@ -276,15 +290,9 @@ def greenhouse_job(url: str, company: str | None = None) -> dict:
         # EU boards (job-boards.eu.greenhouse.io) are served by the same API
         # host; "boards-api.eu.greenhouse.io" does not exist.
         api_url = f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs/{job_id}?content=true"
-        try:
-            job = http_get_json(api_url)
-        except SourceError as error:
-            if error.status in (404, 410):
-                raise SourceError(f"posting closed or removed: {board} job {job_id} "
-                                  f"(HTTP {error.status})", status=error.status) from error
-            raise
+        job = _get_posting_json(api_url, f"{board} job {job_id}", cache_only)
     else:
-        board, api_url, job = _greenhouse_by_gh_jid(url, company)
+        board, api_url, job = _greenhouse_by_gh_jid(url, company, cache_only)
     if not isinstance(job, dict) or "title" not in job:
         raise SourceError(f"Greenhouse returned no posting for {board}/{api_url}")
     return {
@@ -296,3 +304,144 @@ def greenhouse_job(url: str, company: str | None = None) -> dict:
         "description": html_to_text(job.get("content", "")),
         "api_url": api_url,
     }
+
+
+def _get_posting_json(api_url: str, label: str, cache_only: bool = False) -> object:
+    """_get_posting_json - fetch a posting's JSON, turning 404/410 into "closed or removed".
+
+    Parameters:
+        api_url (str): The job board API URL.
+        label (str): How to name the posting in an error, e.g. "acme job 12".
+        cache_only (bool): See ``http_get_json``.
+
+    Returns:
+        object: The parsed JSON.
+
+    Raises:
+        SourceError: With status 404 and "posting closed or removed" when the
+        board says the posting is gone; otherwise as ``http_get_json``.
+    """
+    try:
+        return http_get_json(api_url, cache_only=cache_only)
+    except SourceError as error:
+        if error.status in (404, 410):
+            raise SourceError(f"posting closed or removed: {label} (HTTP {error.status})",
+                              status=404) from error
+        raise
+
+
+def lever_job(url: str, cache_only: bool = False) -> dict:
+    """lever_job - fetch the full posting behind a Lever apply link.
+
+    Parameters:
+        url (str): A ``jobs.lever.co/<company>/<id>`` link (``/apply`` is fine).
+        cache_only (bool): See ``http_get_json``.
+
+    Returns:
+        dict: The same fields as ``greenhouse_job``. ``deadline`` is always
+        None: Lever postings have no deadline field (a deadline written in the
+        text is still in ``description``).
+
+    Raises:
+        SourceError: If the URL is not a Lever posting, the posting was
+        removed, or the API call fails.
+    """
+    match = _LEVER_URL.match(url)
+    if not match:
+        raise SourceError(f"not a Lever posting URL: {url}")
+    eu, company, job_id = match.groups()
+    api_url = f"https://api.{eu or ''}lever.co/v0/postings/{company}/{job_id}?mode=json"
+    job = _get_posting_json(api_url, f"{company} job {job_id}", cache_only)
+    if not isinstance(job, dict) or "text" not in job:
+        raise SourceError(f"Lever returned no posting for {company}/{job_id}")
+    # Lever splits a posting into an opening, titled lists (responsibilities,
+    # requirements), and a closing; join them in page order.
+    parts = [job.get("descriptionPlain") or html_to_text(job.get("description", ""))]
+    for section in job.get("lists") or []:
+        items = html_to_text(section.get("content", ""))
+        parts.append(f"{section.get('text', '')}\n{items}".strip())
+    parts.append(job.get("additionalPlain") or html_to_text(job.get("additional", "")))
+    categories = job.get("categories") or {}
+    created = job.get("createdAt")
+    return {
+        "title": job.get("text"),
+        "company": company,
+        "location": categories.get("location"),
+        "deadline": None,
+        "updated_at": (datetime.fromtimestamp(created / 1000, timezone.utc).isoformat()
+                       if isinstance(created, (int, float)) else None),
+        "description": "\n".join(p for p in parts if p).strip(),
+        "api_url": api_url,
+    }
+
+
+def ashby_job(url: str, cache_only: bool = False) -> dict:
+    """ashby_job - fetch the full posting behind an Ashby apply link.
+
+    Parameters:
+        url (str): A ``jobs.ashbyhq.com/<board>/<id>`` link (``/application`` is fine).
+        cache_only (bool): See ``http_get_json``.
+
+    Returns:
+        dict: The same fields as ``greenhouse_job``. ``deadline`` is always
+        None: Ashby postings have no deadline field.
+
+    Raises:
+        SourceError: If the URL is not an Ashby posting, the job is no longer
+        on the company's board (closed), or the API call fails.
+
+    Description:
+        Ashby's public API serves a company's whole board, not one job, so the
+        board is fetched (and saved, so other jobs at that company are free)
+        and the job is found in it by id.
+    """
+    match = _ASHBY_URL.match(url)
+    if not match:
+        raise SourceError(f"not an Ashby posting URL: {url}")
+    board, job_id = match.groups()
+    api_url = f"https://api.ashbyhq.com/posting-api/job-board/{board}"
+    data = _get_posting_json(api_url, f"{board} job board", cache_only)
+    jobs = data.get("jobs") if isinstance(data, dict) else None
+    if jobs is None:
+        raise SourceError(f"Ashby returned no job board for {board}")
+    job = next((j for j in jobs if j.get("id") == job_id), None)
+    if job is None or job.get("isListed") is False:
+        raise SourceError(f"posting closed or removed: {board} job {job_id} "
+                          "(no longer on the company's Ashby board)", status=404)
+    return {
+        "title": job.get("title"),
+        "company": board,
+        "location": job.get("location"),
+        "deadline": None,
+        "updated_at": job.get("publishedAt"),
+        "description": job.get("descriptionPlain") or html_to_text(job.get("descriptionHtml", "")),
+        "api_url": api_url,
+    }
+
+
+def fetch_posting(url: str, company: str | None = None, ats: str | None = None,
+                  cache_only: bool = False) -> dict:
+    """fetch_posting - fetch a full posting from whichever job board serves it.
+
+    Parameters:
+        url (str): The listing's apply link.
+        company (str | None): The listing's company (Greenhouse ``gh_jid`` links need it).
+        ats (str | None): The board name from ``ats_of``; worked out from the URL if None.
+        cache_only (bool): Read saved copies only, never the network.
+
+    Returns:
+        dict: ``title``, ``company``, ``location``, ``deadline``,
+        ``updated_at``, ``description`` (plain text), and ``api_url``.
+
+    Raises:
+        SourceError: If the board is not one of ``READABLE_ATS``, the posting
+        was removed, or the fetch fails.
+    """
+    ats = ats or ats_of(url)
+    if ats == "greenhouse":
+        return greenhouse_job(url, company, cache_only)
+    if ats == "lever":
+        return lever_job(url, cache_only)
+    if ats == "ashby":
+        return ashby_job(url, cache_only)
+    raise SourceError(f"full posting not available: {ats} job boards are not supported")

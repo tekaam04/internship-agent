@@ -260,11 +260,13 @@ Rules:
   words (a company name, or a word like "quant"), and prefer the category
   filter for a field of work.
 - When the request asks about one specific role or company, call
-  get_job_detail on that role (if its ats is "greenhouse") before answering.
+  get_job_detail on that role (if its ats is "greenhouse", "lever", or
+  "ashby") before answering.
 - Call get_job_detail on up to 5 of the most promising listings whose ats is
-  "greenhouse" before ranking them, so their requirements, deadline, and
-  eligibility are known. If a tool returns an error, continue with the
-  other listings.
+  "greenhouse", "lever", or "ashby" before ranking them, so their
+  requirements, deadline, and eligibility are known. If a tool returns an
+  error, continue with the other listings. If it says a posting is closed or
+  removed, leave that role out and say so in notes.
 - Each listing has "constraints" checked by code: sponsorship, class_year,
   and location, each "pass", "fail", or "unknown". Rank "pass" above
   "unknown" above "fail". Never claim a constraint is met when it says
@@ -399,7 +401,7 @@ def _finalize(state: AgentState, answer: dict) -> dict:
         Company, title, location, and link come from the search results, not
         from the model, so the answer cannot contain an invented link. The
         deadline is the posting's own field when get_job_detail ran, "none
-        stated" when the posting has none, and "not checked" otherwise. A
+        listed" when the posting has none, and "not checked" otherwise. A
         listing that appears twice is kept once, at its best rank. Each role
         gets ``constraints`` from ``constraints.check_constraints``, computed
         here in code from the listing, the fetched posting (if any), and any
@@ -441,7 +443,7 @@ def _finalize(state: AgentState, answer: dict) -> dict:
             continue
         listing = seen[listing_id]
         if listing_id in details:
-            deadline = details[listing_id]["deadline"] or "none stated"
+            deadline = details[listing_id]["deadline"] or "none listed"
         else:
             deadline = "not checked"
         roles.append({"rank": len(roles) + 1, "listing_id": listing_id,

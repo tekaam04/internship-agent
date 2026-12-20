@@ -30,7 +30,7 @@ from pathlib import Path
 
 from constraints import sentences
 from db import connect
-from sources import (_COMPANY_SUFFIXES, SourceError, board_guesses, greenhouse_job,
+from sources import (_COMPANY_SUFFIXES, READABLE_ATS, SourceError, board_guesses, fetch_posting,
                      http_get_json)
 
 DATA = Path(__file__).parent / "data"
@@ -70,17 +70,18 @@ def _company_postings(company: str, limit: int = 2) -> list[tuple[str, dict]]:
         limit (int): The most postings to fetch.
 
     Returns:
-        list[tuple[str, dict]]: ``(apply url, greenhouse_job result)`` pairs.
+        list[tuple[str, dict]]: ``(apply url, fetch_posting result)`` pairs.
         Postings that fail to load are skipped.
     """
     with connect(readonly=True) as conn:
         rows = conn.execute(
-            "SELECT url, company FROM listings WHERE LOWER(company) = LOWER(?) AND active = 1 "
-            "AND ats = 'greenhouse' ORDER BY date_posted DESC LIMIT ?", (company, limit)).fetchall()
+            "SELECT url, company, ats FROM listings WHERE LOWER(company) = LOWER(?) AND active = 1 "
+            f"AND ats IN ({','.join('?' * len(READABLE_ATS))}) ORDER BY date_posted DESC LIMIT ?",
+            (company, *READABLE_ATS, limit)).fetchall()
     postings = []
     for row in rows:
         try:
-            postings.append((row["url"], greenhouse_job(row["url"], row["company"])))
+            postings.append((row["url"], fetch_posting(row["url"], row["company"], row["ats"])))
         except SourceError:
             continue
     return postings
@@ -134,7 +135,7 @@ def research_company(arguments: dict, context: dict | None = None) -> dict:
     Description:
         Two public sources, both cached in data/http_cache:
         1. the company's own words: the opening sentences of its current
-           Greenhouse postings ("About us" text);
+           Greenhouse, Lever, or Ashby postings ("About us" text);
         2. its public GitHub organization: recently updated repositories
            and their descriptions (the org name is guessed like a
            Greenhouse board name).

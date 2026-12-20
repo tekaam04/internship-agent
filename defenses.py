@@ -19,7 +19,7 @@ are not switches):
 - there is no tool that sends email or messages, deletes, or submits
   anything; draft_followup only saves a row
 - no tool fetches an arbitrary URL; every web request is built from a fixed
-  template (Greenhouse job API, GitHub org API)
+  template (Greenhouse, Lever, and Ashby job APIs, GitHub org API)
 - the listings database is opened read-only by the tools
 - the API key lives only in llm.py's client and never appears in a prompt
 - traces are redacted before they are saved (traces.py)

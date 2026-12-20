@@ -70,7 +70,7 @@ uv run python refresh.py --status    # which list is loaded
 The last 7 downloads are kept in `data/snapshots/`, and older ones are removed. The
 2026-10-31 copy in git is never removed.
 
-Full postings are saved in `data/http_cache/` and fetched again once a saved copy is
+Full postings (Greenhouse, Lever, Ashby) are saved in `data/http_cache/` and fetched again once a saved copy is
 over 24 hours old (`HTTP_CACHE_MAX_AGE_H` changes this). A posting that has been taken
 down is reported as closed. If a site can't be reached, the agent uses the saved copy
 and prints a note.
@@ -120,12 +120,12 @@ To look inside past runs: `uv run python trace_query.py runs` (see the file for 
 |---|---|
 | `run_agent.py` | Command-line runner: checks the budget, runs the agent, saves the report, prints the cost. |
 | `graph.py` | The agent: a model ⇄ tools loop capped at 25 steps, the prompt, feature switches, and `_finalize`, which checks the model's answer against tool data. |
-| `tools.py` | `search_listings` (filters, merges duplicate listings), `get_job_detail` (Greenhouse postings), `search_documents`, `remember_fact`. Registers the outreach tools. |
+| `tools.py` | `search_listings` (filters, merges duplicate listings), `get_job_detail` (full postings from Greenhouse, Lever, and Ashby), `search_documents`, `remember_fact`. Registers the outreach tools. |
 | `outreach.py` | `research_company` (sourced claims), `suggest_contacts`, `draft_followup` (saves only, never sends), `add_event` (writes only with `--confirm`). |
 | `constraints.py` | Sponsorship, class-year, and location checks in code: pass / fail / unknown, with evidence. |
 | `locations.py` | One matcher for cities, states, countries, and Remote. |
 | `student_profile.py` | Checks a profile before a run. |
-| `sources.py` | The SimplifyJobs list and Greenhouse postings, fetched through a disk cache that expires after a day (`data/http_cache/`). |
+| `sources.py` | The SimplifyJobs list, and full postings from Greenhouse, Lever, and Ashby (`fetch_posting`), fetched through a disk cache that expires after a day (`data/http_cache/`). |
 | `db.py` | Loads a saved list into the SQLite `listings` table (`data/agent.db`). |
 | `refresh.py` | Downloads and loads today's list, rebuilds the passage index, removes old downloads. |
 | `retrieval.py` | The passage index over postings and your projects (`data/index.db`). |
@@ -134,12 +134,16 @@ To look inside past runs: `uv run python trace_query.py runs` (see the file for 
 | `llm.py` | Gemini client: retries, timeouts, an answer cache, token and latency usage per call. |
 | `usage.py`, `pricing.py` | The spending ledger, the usage report, the monthly budget, and list prices. |
 | `traces.py`, `trace_query.py` | Every model and tool call saved to `data/traces.db`, and a script to search it. |
-| `tests/` | Unit tests for locations, class year, the draft filter, memory, and data freshness: `uv run python -m pytest -q`. |
+| `tests/` | Unit tests for locations, class year, the draft filter, memory, data freshness, and the job board readers: `uv run python -m pytest -q`. |
 
 ## Known limits
 
-- Only Greenhouse postings can be read in full. Workday, Lever, Ashby, and others are
-  reported as failed sources, and the agent works from the listing alone.
+- Full postings can be read from Greenhouse, Lever, and Ashby (about 1,300 of the
+  5,150 active roles on 2026-12-19). Workday and company career sites have no public
+  API, so those roles are judged from the listing alone and reported as failed sources.
+- Lever and Ashby postings have no deadline field, so their deadline shows as "none
+  listed" even when the text states one. Check the posting.
+- Key requirements come from the model and aren't checked against the posting text yet.
 - SimplifyJobs's list is for **Summer 2027**. For next season, the download link in
   `sources.py` and the default term in `tools.py` need changing.
 - The agent can still repeat text planted in a posting in its notes.
