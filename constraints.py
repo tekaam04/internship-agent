@@ -203,6 +203,97 @@ def _grad_window_verdict(sentence: str, grad: int) -> str | None:
     return PASS if low <= grad <= high else FAIL
 
 
+# Class standing: "rising senior", "junior or senior standing", "entering their
+# final year", "penultimate-year student", "at least a rising junior".
+# Each standing maps to how many academic years the student still has after
+# the current one: a senior has 0, a junior 1, a sophomore 2, a freshman 3.
+_STANDING_YEARS = [
+    (re.compile(r"freshm[ae]n|first|1st", re.I), 3),
+    (re.compile(r"sophomore|second|2nd", re.I), 2),
+    (re.compile(r"junior|third|3rd|penultimate", re.I), 1),
+    (re.compile(r"senior|fourth|4th|final", re.I), 0),
+]
+_STAND = (r"(?:freshm[ae]n|sophomores?|juniors?|seniors?|penultimate(?:[- ]year)?|"
+          r"(?:first|second|third|fourth|final|1st|2nd|3rd|4th)[- ]year)")
+_SEP = r"(?:\s*(?:,|/|&|\bor\b|\band\b|as well as)\s*)+"
+_STAND_LIST = rf"{_STAND}(?:{_SEP}(?:an?\s+)?{_STAND})*"
+_STANDING = re.compile(
+    rf"(?P<least>at least (?:an?\s+)?)?"
+    rf"(?P<rising>\brising\s+|\bentering\s+(?:into\s+)?(?:their|your|the|his|her)?\s*|"
+    rf"\bgoing into\s+(?:their|your|the)?\s*)?"
+    rf"\b(?P<list>{_STAND_LIST})\b(?P<after>\s*\w+(?:\s+\w+)?)?", re.I)
+# A standing counts only when the sentence is clearly about students: after
+# "rising"/"entering", or followed by one of these words, or preceded by
+# "a"/"are"/"currently"... This keeps "a senior engineer" out.
+_STANDING_AFTER = re.compile(r"^\s*(years?|standing|students?|undergrad\w*|in college|class|"
+                             r"by credit|or (graduate|recent|master)|\(|,)", re.I)
+_STANDING_BEFORE = re.compile(r"(\b(an?|are|is|be|currently|current|as|for|to|open to|"
+                              r"their|your)\s+)$", re.I)
+_NOT_STUDENT = re.compile(r"^\s*(engineers?|developers?|scientists?|analysts?|managers?|"
+                          r"leaders?|leadership|staff|level|role|position|software|"
+                          r"researchers?|associates?|members?|team|data|designers?|executives?)\b", re.I)
+# Sentences that only state a preference do not decide eligibility.
+_PREFERENCE = re.compile(r"prefer|ideal|\bplus\b|bonus|encouraged|welcome", re.I)
+# Words that make a sentence worth keeping as eligibility text (tools.py).
+STANDING_HINT = re.compile(r"rising\s+(freshm|sophomore|junior|senior)|penultimate|final[- ]year|"
+                           r"\b(freshm[ae]n|sophomores?|juniors?|seniors?)\s+(year|standing|students?|"
+                           r"undergrad|in college|or (senior|junior))|"
+                           r"(first|second|third|fourth)[- ]year\s+(student|undergrad)", re.I)
+
+
+def _years_left_now(profile: dict, row: dict) -> int | None:
+    """_years_left_now - academic years the student has left after the one before the internship.
+
+    For a Summer 2027 internship and a May 2029 graduation, the student is a
+    sophomore in 2026-27 (2 years left after it), and a rising junior.
+    """
+    found = _DATE.search(str(profile.get("graduation") or ""))
+    if not found:
+        return None
+    month = _MONTHS.get((found.group(1) or "may").lower().rstrip("."), 5)
+    if (found.group(1) or "").lower() in _SEASONS:
+        month = _SEASONS[found.group(1).lower()][0]
+    grad_year_end = int(found.group(2)) + (1 if month > 8 else 0)
+    terms = json.loads(row.get("terms") or "[]") if isinstance(row.get("terms"), str) else []
+    # "N/A" or no term: assume the Summer 2027 search term (tools.DEFAULT_TERM).
+    term = _DATE.search(" ".join(terms)) or _DATE.search("Summer 2027")
+    term_year = int(term.group(2))
+    season = (term.group(1) or "summer").lower()
+    term_year_end = term_year + (1 if season in ("fall", "autumn", "winter") else 0)
+    return grad_year_end - term_year_end
+
+
+def _standing_allowed(sentence: str) -> set[int] | None:
+    """_standing_allowed - the years-left values a sentence admits, or None if it names no standing.
+
+    "Rising senior" means a junior now (1 year left after this one), so
+    "rising"/"entering" adds one. "At least a rising junior" admits that
+    standing and every later one, as does "junior year or later".
+    """
+    allowed: set[int] = set()
+    for match in _STANDING.finditer(sentence):
+        after = match.group("after") or ""
+        before = sentence[:match.start()]
+        if _NOT_STUDENT.match(after):
+            continue
+        if not (match.group("rising") or _STANDING_AFTER.match(after)
+                or _STANDING_BEFORE.search(before)):
+            continue
+        shift = 1 if match.group("rising") else 0
+        values = set()
+        for word in re.split(_SEP, match.group("list")):
+            for pattern, years in _STANDING_YEARS:
+                if pattern.search(word):
+                    values.add(years + shift)
+                    break
+        or_later = re.match(r"\s*(?:year|standing)?\s*(?:,\s*)?or\s+(?:later|above|higher|beyond)",
+                            sentence[match.end("list"):], re.I)
+        if (match.group("least") or or_later) and values:
+            values = set(range(0, max(values) + 1))
+        allowed |= values
+    return allowed or None
+
+
 def check_class_year(profile: dict, row: dict, description: str | None) -> dict:
     """check_class_year - is the role open to an undergraduate graduating when this student does?
 
@@ -220,11 +311,15 @@ def check_class_year(profile: dict, row: dict, description: str | None) -> dict:
            graduation month must fit them (see ``_grad_window_verdict``:
            months and seasons count, and "or later" / "before" / "between"
            are read correctly).
-        2. If SimplifyJobs lists degrees and none is undergraduate (e.g.
+        2. If posting sentences name a class standing ("rising senior",
+           "junior or senior standing", "entering their final year"), the
+           student's standing at the internship must be one of them (see
+           ``_standing_allowed``). Preference-only sentences are ignored.
+        3. If SimplifyJobs lists degrees and none is undergraduate (e.g.
            only PhD), the role fails.
-        3. If the posting asks for current PhD students and never mentions
+        4. If the posting asks for current PhD students and never mentions
            undergraduates, the role fails.
-        4. If an undergraduate degree is listed, the role passes on degree
+        5. If an undergraduate degree is listed, the role passes on degree
            level, and the evidence says no graduation year was stated.
         Otherwise it is unknown.
     """
@@ -236,6 +331,21 @@ def check_class_year(profile: dict, row: dict, description: str | None) -> dict:
         if verdict:
             return {"status": verdict, "evidence": f"posting: {sentence[:200]} (student "
                                                    f"graduates {profile.get('graduation')})"}
+
+    years_left = _years_left_now(profile, row)
+    if years_left is not None:
+        allowed, said = set(), []
+        for sentence in sentences(description):
+            if _PREFERENCE.search(sentence):
+                continue
+            found = _standing_allowed(sentence)
+            if found:
+                allowed |= found
+                said.append(sentence[:200])
+        if allowed:
+            status = PASS if years_left in allowed else FAIL
+            return {"status": status, "evidence": f"posting: {' / '.join(said[:2])} (student "
+                                                  f"graduates {profile.get('graduation')})"}
 
     degrees = json.loads(row.get("degrees") or "[]")
     if degrees and not set(degrees) & _UNDERGRAD:

@@ -16,7 +16,7 @@ import re
 import sqlite3
 from datetime import date, datetime, timezone
 
-from constraints import sentences
+from constraints import STANDING_HINT, sentences
 from locations import location_matches
 from db import connect
 from outreach import OUTREACH_SCHEMAS, OUTREACH_TOOLS
@@ -272,7 +272,8 @@ def eligibility_sentences(text: str, limit: int = 8) -> list[str]:
 
     Returns:
         list[str]: Sentences that mention sponsorship, visas, citizenship,
-        work authorization, security clearance, graduation, or degree level,
+        work authorization, security clearance, graduation, degree level, or
+        class standing ("rising senior"),
         in posting order.
 
     Description:
@@ -280,7 +281,8 @@ def eligibility_sentences(text: str, limit: int = 8) -> list[str]:
         these sentences are taken from the full text. ``constraints.py``
         reads them, and the model sees them too.
     """
-    return [s[:300] for s in sentences(text) if _ELIGIBILITY.search(s)][:limit]
+    return [s[:300] for s in sentences(text)
+            if _ELIGIBILITY.search(s) or STANDING_HINT.search(s)][:limit]
 
 
 TOOL_SCHEMAS = [
