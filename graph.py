@@ -27,6 +27,7 @@ from langgraph.graph import StateGraph, END
 from typing import TypedDict, Annotated, Optional
 import operator
 
+from applications import HIDDEN, statuses_by_id
 from constraints import check_constraints, statuses
 from db import listing_rows
 from grounding import check_requirements
@@ -325,6 +326,8 @@ Rules:
   request is narrow (one company or keyword) or fewer fit. A listing whose
   posting could not be opened still counts: include it and leave its
   key_requirements empty.
+- "saved": true marks a role the student saved; still include it. Roles they
+  marked as applied or not interested are left out of the searches.
 - If the request asks about one specific role or company, include that
   role in "roles" even when a constraint fails, and explain the failure in
   notes.
@@ -443,7 +446,8 @@ def _finalize(state: AgentState, answer: dict) -> dict:
 
     Returns:
         dict: ``roles`` (rank, listing facts, deadline, fit reason,
-        requirements), ``dropped`` (listing_ids the tools never returned),
+        requirements, and ``application``: the saved status and date, or
+        None), ``dropped`` (listing_ids the tools never returned),
         ``unsupported_requirements`` (requirements removed per role),
         ``failed_sources`` (tool errors, in call order), and ``notes``.
 
@@ -466,7 +470,8 @@ def _finalize(state: AgentState, answer: dict) -> dict:
         does not support (all of them, when no text was read) are moved to
         ``unsupported_requirements``. A listing first found by
         search_documents or get_job_detail counts as seen; its facts are read
-        from the listings table.
+        from the listings table. Roles the student marked applied or not
+        interested are left out, and a line in ``notes`` names them.
     """
     seen, details = {}, {}
     found_elsewhere: set[str] = set()
@@ -499,6 +504,7 @@ def _finalize(state: AgentState, answer: dict) -> dict:
     wanted = [alias.get(i, i) if alias.get(i, i) in seen else i for i in wanted]
     rows = listing_rows([i for i in wanted if i in seen])
     stored = stored_postings(list(rows))
+    marked, hidden = statuses_by_id(list(rows)), []
     roles, dropped, by_key = [], [], {}
     for role, listing_id in zip(answer["roles"], wanted):
         if listing_id not in seen:
@@ -506,6 +512,11 @@ def _finalize(state: AgentState, answer: dict) -> dict:
             continue
         listing = seen[listing_id]
         row = rows.get(listing_id)
+        mark = marked.get(listing_id)
+        if mark and mark["status"] in HIDDEN:   # e.g. found by search_documents
+            hidden.append(f"{listing['company']} - {listing['title']} "
+                          f"({mark['status'].replace('_', ' ')} {mark['set_on']})")
+            continue
         key = duplicate_key(listing["company"], listing["title"], row["degrees"] if row else None)
         if key in by_key:   # the same role, found twice (e.g. by two searches)
             first = by_key[key]
@@ -520,7 +531,7 @@ def _finalize(state: AgentState, answer: dict) -> dict:
                       "company": listing["company"], "title": listing["title"],
                       "locations": list(listing["locations"]), "url": listing["url"],
                       "other_urls": list(listing.get("other_urls") or []),
-                      "date_posted": listing["date_posted"],
+                      "date_posted": listing["date_posted"], "application": mark,
                       "fit_reason": str(role.get("fit_reason") or ""),
                       "key_requirements": [str(x) for x in role.get("key_requirements") or []],
                       "_ids": [listing_id, *(listing.get("duplicate_ids") or [])]})
@@ -560,9 +571,12 @@ def _finalize(state: AgentState, answer: dict) -> dict:
     unsupported = [item for item in unsupported if item["listing_id"] in kept_ids]
     for rank, role in enumerate(roles, start=1):
         role["rank"] = rank
+    notes = answer.get("notes", "")
+    if hidden:
+        notes = f"{notes}\nLeft out because of the status you gave them: {'; '.join(hidden)}.".strip()
     result = {"roles": roles, "dropped": dropped, "failed_sources": failed,
               "unsupported_requirements": unsupported,
-              "notes": answer.get("notes", ""), **outreach}
+              "notes": notes, **outreach}
     return _filter_free_text(result, seen, state.get("config") or {})
 
 

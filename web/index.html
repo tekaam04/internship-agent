@@ -91,6 +91,16 @@
   .tool { border-top: 1px solid var(--line); padding: 8px 0; font-size: 13px; }
   .tool code { font-size: 12px; word-break: break-all; }
   .tool .ok { color: var(--pass); } .tool .err { color: var(--fail); }
+  .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 12px;
+             font-size: 13px; color: var(--muted); }
+  .actions button { border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit;
+                    border-radius: 6px; padding: 4px 12px; cursor: pointer; }
+  .actions button:hover { border-color: var(--accent); }
+  .actions button:disabled { opacity: .55; cursor: wait; }
+  .nav { width: 100%; text-align: left; border: 1px solid var(--line); background: var(--bg); color: inherit;
+         font: inherit; font-weight: 600; padding: 8px 10px; border-radius: 6px; cursor: pointer;
+         margin-bottom: 16px; }
+  .nav.active { background: var(--unk-bg); }
   footer { color: var(--muted); font-size: 13px; margin-top: 20px; border-top: 1px solid var(--line);
            padding-top: 10px; display: flex; flex-wrap: wrap; gap: 4px 18px; }
   .empty { color: var(--muted); }
@@ -105,6 +115,7 @@
 <body>
 <div class="layout">
   <aside>
+    <button class="nav" id="apps" type="button">My applications</button>
     <h2>Past runs</h2>
     <div id="runs"><div class="empty">Loading…</div></div>
   </aside>
@@ -169,7 +180,7 @@ async function api(path, options) {
   return data;
 }
 
-const state = { record: null, usage: null, hideFails: false, sortSponsor: false };
+const state = { record: null, view: "run", usage: null, hideFails: false, sortSponsor: false };
 const $ = (id) => document.getElementById(id);
 
 function showError(message) {
@@ -183,7 +194,7 @@ async function loadRuns() {
     const box = $("runs");
     if (!arr(runs).length) { box.replaceChildren(el("div", {class: "empty", text: "No runs yet."})); return; }
     box.replaceChildren(...runs.map((r) => el("button", {
-      class: "run-item" + (state.record && state.record.id === r.id ? " active" : ""),
+      class: "run-item" + (state.view === "run" && state.record && state.record.id === r.id ? " active" : ""),
       type: "button", "data-id": r.id, onclick: () => openRun(r.id)},
       el("div", {class: "req", text: r.request || "(no request)"}),
       el("div", {class: "meta", text: `${runTime(r.id)} · ${r.roles} role${r.roles === 1 ? "" : "s"} · ${money(r.cost_usd)}`}))));
@@ -199,6 +210,7 @@ async function openRun(id) {
   try {
     const record = await api("/api/runs/" + encodeURIComponent(id));
     state.record = record;
+    state.view = "run";
     history.replaceState(null, "", "#" + record.id);
     render();
     loadRuns();
@@ -226,6 +238,7 @@ $("form").addEventListener("submit", async (event) => {
       body: JSON.stringify({request, refresh: !$("skip-refresh").checked}),
     });
     state.record = record;
+    state.view = "run";
     history.replaceState(null, "", "#" + record.id);
     await loadUsage();
     render();
@@ -273,6 +286,76 @@ function badges(role) {
   return [el("div", {class: "badges"}, buttons), evidence];
 }
 
+// ---- statuses (saved / applied / not interested) --------------------------
+const STATUS_LABELS = {saved: "Saved", applied: "Applied", not_interested: "Not interested"};
+const STATUS_BUTTONS = {saved: "Save", applied: "Applied", not_interested: "Not interested"};
+
+function day(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+  return m ? new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString(undefined, {month: "short", day: "numeric", year: "numeric"})
+           : str(iso);
+}
+
+// The buttons for one role. `mark` is {status, set_on} or null; `after` runs once a change is saved.
+function statusActions(listingId, mark, after) {
+  const box = el("div", {class: "actions"});
+  async function change(status) {
+    for (const b of box.querySelectorAll("button")) b.disabled = true;
+    try {
+      const saved = await api("/api/status", {
+        method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({listing_id: listingId, status})});
+      showError("");
+      after(saved.application);
+    } catch (e) {
+      showError("Could not save that: " + e.message);
+      for (const b of box.querySelectorAll("button")) b.disabled = false;
+    }
+  }
+  const current = mark ? mark.status : null;
+  if (current) box.append(el("strong", {text: `${STATUS_LABELS[current] || str(current)} ${day(mark.set_on)}`}));
+  for (const [status, label] of Object.entries(STATUS_BUTTONS))
+    if (status !== current) box.append(el("button", {type: "button", text: label, onclick: () => change(status)}));
+  if (current) box.append(el("button", {type: "button", text: "Undo", onclick: () => change(null)}));
+  return box;
+}
+
+function applicationCard(item) {
+  const url = safeUrl(item.url);
+  const facts = [arr(item.locations).map(str).join(", "),
+                 item.open === false ? "closed on SimplifyJobs" : item.open === null ? "no longer in the list" : ""]
+                .filter(Boolean).join(" · ");
+  return el("div", {class: "card"},
+    el("div", {class: "card-top"},
+      el("div", {class: "card-title"},
+        el("div", {class: "company", text: str(item.company)}),
+        el("div", {class: "title", text: str(item.title)}),
+        el("div", {class: "facts", text: facts})),
+      url ? el("a", {class: "apply", href: url, target: "_blank", rel: "noopener noreferrer", text: "Open posting"})
+          : el("span", {class: "no-link", text: "No valid link"})),
+    statusActions(item.listing_id, item, showApplications));
+}
+
+async function showApplications() {
+  let items;
+  try { items = arr(await api("/api/applications")).map(obj); }
+  catch (e) { showError("Could not load your applications: " + e.message); return; }
+  state.view = "applications";
+  history.replaceState(null, "", "#applications");
+  $("apps").classList.add("active");
+  for (const b of document.querySelectorAll(".run-item.active")) b.classList.remove("active");
+  const having = (status) => items.filter((i) => i.status === status);
+  const section = (title, list, empty) => [el("div", {class: "run-head"}, el("div", {class: "req", text: `${title} (${list.length})`})),
+    list.length ? list.map(applicationCard) : el("div", {class: "empty", text: empty})];
+  const no = having("not_interested");
+  $("view").replaceChildren(...[
+    section("Applied", having("applied"), "Nothing yet. Press Applied on a role card."),
+    section("Saved", having("saved"), "Nothing yet. Press Save on a role card."),
+    no.length ? el("details", {class: "block"}, el("summary", {text: `Not interested (${no.length})`}), no.map(applicationCard)) : [],
+  ].flat(Infinity));
+}
+$("apps").addEventListener("click", () => { showError(""); showApplications(); });
+
 function roleCard(role, removedByListing) {
   const url = safeUrl(role.url);
   const locations = arr(role.locations).map(str).join(", ");
@@ -301,7 +384,8 @@ function roleCard(role, removedByListing) {
     reqs.length ? [el("div", {class: "section-label", text: "Key requirements"}),
                    el("ul", {}, reqs.map((r) => el("li", {text: str(r)})))] : null,
     removed.length ? [el("div", {class: "section-label", text: "Removed requirements (not found in the posting text)"}),
-                      el("ul", {class: "removed"}, removed.map((r) => el("li", {text: r})))] : null);
+                      el("ul", {class: "removed"}, removed.map((r) => el("li", {text: r})))] : null,
+    role.listing_id ? statusActions(role.listing_id, role.application, (mark) => { role.application = mark; render(); }) : null);
 }
 
 function block(title, ...content) { return el("div", {class: "block"}, el("h3", {text: title}), content); }
@@ -309,6 +393,7 @@ function block(title, ...content) { return el("div", {class: "block"}, el("h3", 
 function render() {
   const record = state.record;
   const view = $("view");
+  $("apps").classList.remove("active");
   if (!record) { view.replaceChildren(); return; }
   const result = obj(record.result);
   const totals = obj(record.totals);
@@ -416,7 +501,8 @@ function render() {
 (async () => {
   await Promise.all([loadUsage(), loadRuns()]);
   const id = decodeURIComponent(location.hash.slice(1));
-  if (/^[0-9-]+$/.test(id)) openRun(id);
+  if (id === "applications") showApplications();
+  else if (/^[0-9-]+$/.test(id)) openRun(id);
 })();
 </script>
 </body>

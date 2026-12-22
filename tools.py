@@ -16,6 +16,7 @@ import re
 import sqlite3
 from datetime import date, datetime, timezone
 
+from applications import HIDDEN, statuses_for
 from constraints import STANDING_HINT, sentences
 from locations import location_matches
 from db import connect
@@ -56,7 +57,9 @@ def search_listings(arguments: dict, context: dict | None = None) -> list[dict]:
         list[dict]: Matching listings, best fit for the student first, each with
         ``listing_id``, ``company``, ``title``, ``category``, ``locations``,
         ``date_posted``, ``url``, and ``ats``, plus ``duplicate_ids`` when
-        duplicate listings were merged into it (see ``merge_duplicates``).
+        duplicate listings were merged into it (see ``merge_duplicates``), and
+        ``saved`` (True) when the student saved the role. Roles marked applied
+        or not interested are left out (see applications.py).
 
     Raises:
         ValueError: If ``posted_after`` is not a date or ``limit`` is not a
@@ -117,6 +120,8 @@ def search_listings(arguments: dict, context: dict | None = None) -> list[dict]:
     if arguments.get("location"):
         place = str(arguments["location"])
         rows = [row for row in rows if location_matches(place, json.loads(row["locations"]))]
+    marked = statuses_for(rows)
+    rows = [row for row in rows if marked.get(row["id"], {}).get("status") not in HIDDEN]
     profile = (context or {}).get("profile")
     keywords = str(arguments.get("keywords") or "")
     rows = _rank_for_student(rows, profile,
@@ -124,7 +129,8 @@ def search_listings(arguments: dict, context: dict | None = None) -> list[dict]:
     # Extra rows are kept so the list still has ``limit`` entries after
     # merging duplicates.
     rows = rows[:limit * 3]
-    return merge_duplicates([{**listing_summary(row), "_degrees": row["degrees"]}
+    return merge_duplicates([{**listing_summary(row), "_degrees": row["degrees"],
+                              **({"saved": True} if row["id"] in marked else {})}
                              for row in rows])[:limit]
 
 

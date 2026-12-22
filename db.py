@@ -42,6 +42,18 @@ CREATE TABLE IF NOT EXISTS posting_facts (
     deadline TEXT,
     error TEXT
 );
+-- Your own decisions about roles (applications.py). load_listings and scan.py
+-- never touch this table, so it survives every refresh.
+CREATE TABLE IF NOT EXISTS applications (
+    listing_id TEXT PRIMARY KEY,
+    status TEXT NOT NULL,   -- saved, applied, or not_interested
+    set_on TEXT NOT NULL,   -- YYYY-MM-DD
+    company TEXT NOT NULL,  -- copied from the listing, which may disappear
+    title TEXT NOT NULL,
+    degrees TEXT,
+    locations TEXT,
+    url TEXT
+);
 """
 
 

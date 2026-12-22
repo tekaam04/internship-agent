@@ -14,6 +14,9 @@ Routes:
     GET  /api/runs/<id>    one saved run (runs/<id>.json)
     POST /api/run          {"request": "...", "refresh": true} -> runs the agent
     GET  /api/usage        this month's spend and the budget
+    GET  /api/applications roles you saved, applied to, or are not interested in
+    POST /api/status       {"listing_id": "...", "status": "saved"} -> sets it;
+                           status null clears it (undo)
 
 Only one run happens at a time; a second POST while one is running gets 409.
 """
@@ -30,6 +33,7 @@ from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+import applications
 import run_agent
 import usage
 
@@ -99,6 +103,17 @@ def usage_status() -> dict:
             "budget_usd": budget}
 
 
+def with_statuses(record: dict) -> dict:
+    """with_statuses - the record with each role's status as it is now, not as it was in the run."""
+    result = record.get("result") if isinstance(record.get("result"), dict) else {}
+    roles = result.get("roles") if isinstance(result.get("roles"), list) else []
+    roles = [role for role in roles if isinstance(role, dict)]
+    marked = applications.statuses_by_id([str(role.get("listing_id")) for role in roles])
+    for role in roles:
+        role["application"] = marked.get(str(role.get("listing_id")))
+    return record
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "InternshipAgent/1"
 
@@ -154,15 +169,19 @@ class Handler(BaseHTTPRequestHandler):
                 return self._error(500, f"Could not read {found.name}: {error}")
             if isinstance(record, dict):
                 record["id"] = found.stem
+                with_statuses(record)
             return self._json(200, record)
         if path == "/api/usage":
             return self._json(200, usage_status())
+        if path == "/api/applications":
+            return self._json(200, applications.all_applications())
         return self._error(404, "Not found.")
 
     def do_POST(self) -> None:
         if not self._local_origin():
             return self._error(403, "Only requests from this computer's own page are accepted.")
-        if self.path.split("?", 1)[0] != "/api/run":
+        path = self.path.split("?", 1)[0]
+        if path not in ("/api/run", "/api/status"):
             return self._error(404, "Not found.")
         if not self.headers.get("Content-Type", "").startswith("application/json"):
             return self._error(415, "Send JSON (Content-Type: application/json).")
@@ -176,6 +195,8 @@ class Handler(BaseHTTPRequestHandler):
             body = json.loads(self.rfile.read(length))
         except ValueError:
             return self._error(400, "The body is not valid JSON.")
+        if path == "/api/status":
+            return self._set_status(body if isinstance(body, dict) else {})
         request = body.get("request") if isinstance(body, dict) else None
         if not isinstance(request, str) or not request.strip():
             return self._error(400, "Type a request first.")
@@ -192,7 +213,7 @@ class Handler(BaseHTTPRequestHandler):
                 messages.append(message)
             record = run_agent.run_request(request.strip(), refresh=refresh, log=log)
             record["messages"] = messages
-            self._json(200, record)
+            self._json(200, with_statuses(record))
         except run_agent.RunError as error:
             self._error(400, str(error))
         except Exception as error:   # show it on the page; full traceback in the terminal
@@ -200,6 +221,22 @@ class Handler(BaseHTTPRequestHandler):
             self._error(500, f"The run failed: {type(error).__name__}: {error}")
         finally:
             RUN_LOCK.release()
+
+    def _set_status(self, body: dict) -> None:
+        """POST /api/status - set a role's status, or clear it when ``status`` is null."""
+        listing_id, status = body.get("listing_id"), body.get("status")
+        if not isinstance(listing_id, str) or not listing_id or "status" not in body:
+            return self._error(400, "Send listing_id and status.")
+        if status is None:
+            applications.clear_status(listing_id)
+            return self._json(200, {"listing_id": listing_id, "application": None})
+        try:
+            mark = applications.set_status(listing_id, status)
+        except ValueError as error:
+            return self._error(400, str(error))
+        except KeyError:
+            return self._error(404, "That role is no longer in the list.")
+        self._json(200, {"listing_id": listing_id, "application": mark})
 
     def log_message(self, fmt: str, *args) -> None:
         print(f"[web] {self.address_string()} {fmt % args}")
