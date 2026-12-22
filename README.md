@@ -43,7 +43,7 @@ message naming the field.
 | `graduation` | yes | text with a year, e.g. `"May 2029"` | Class-year check: compared with graduation years in a posting ("graduating in 2028"), and with class standing ("rising senior", "junior or senior standing"), worked out from this date and the role's term |
 | `needs_sponsorship` | yes | `true` / `false` | Sponsorship check: `false` always passes; `true` uses the posting text (opened in the run or saved by the daily scan), then the SimplifyJobs field, else "unknown". With `true`, search leaves out roles whose posting refuses sponsorship. |
 | `preferred_locations` | yes (may be `[]`) | list of places | Location check and default search places. A **city** (`"Seattle"`, `"NYC"`), a **US state** (`"California"`, `"CA"`), a **country** (`"Canada"`), or `"Remote"` (remote in the US). See `locations.py`. |
-| `target_roles` | yes | non-empty list, e.g. `["software engineering"]` | Default search categories when the request doesn't name one |
+| `target_roles` | yes | non-empty list, e.g. `["software engineering", "computer vision"]` | A general request searches each of these that fits it (see [Running](#running)) |
 | `projects` | yes (may be `[]`) | list of `{"name", "summary"}` | Fit reasons must name one of these; outreach drafts may mention them |
 | `skills` | no | list | Fit reasons and drafts |
 | `degree` | no | e.g. `"Bachelor's"` | Scope check (a graduate degree gives a warning) |
@@ -67,6 +67,8 @@ itself leaves sponsorship blank for almost every role, so this is where most
 "won't sponsor" answers come from. Search then puts roles you can take first and,
 since you need sponsorship, leaves out roles whose posting refuses it (unless you ask
 about that company by name). Postings the board has taken down are left out too.
+If a job board says "too many requests", the scan waits and tries again, then uses the
+copy saved earlier.
 
 To refresh by hand or check what is loaded:
 
@@ -85,6 +87,32 @@ over 24 hours old (`HTTP_CACHE_MAX_AGE_H` changes this). A posting that has been
 down is reported as closed. If a site can't be reached, the agent uses the saved copy
 and prints a note.
 
+### Every morning at 8:00 (macOS)
+
+Optional: a LaunchAgent can do the full refresh (download, scan, index) once a day, so
+the first run of the day doesn't wait for it. Runs later that day see that the loaded
+list is today's and don't refresh again. If the Mac is asleep at 8:00, it runs when the
+Mac wakes; if it is off, that day's first run refreshes as usual.
+
+```bash
+scripts/daily_refresh.sh print       # show the filled-in plist, change nothing
+scripts/daily_refresh.sh install     # write it to ~/Library/LaunchAgents and load it
+scripts/daily_refresh.sh run         # run it now, to test it
+scripts/daily_refresh.sh status      # is it loaded, and the end of data/refresh.log
+scripts/daily_refresh.sh uninstall   # unload it and delete the plist
+```
+
+- Install again after moving this folder or `uv`: the plist holds both paths.
+- macOS protects Downloads, Desktop, and Documents from background jobs. If this folder
+  is in one of them, test with `run`, then `status`. If the exit code is not 0 or it says
+  "Operation not permitted", move the folder elsewhere and install again.
+- The log is `data/refresh.log`. If the job can't even start, the reason is in
+  `~/Library/Logs/internship-agent-refresh.log`; `status` shows both.
+- The scan is free; indexing new passages costs a little (see `usage.py --by-model`).
+- To uninstall by hand:
+  `launchctl bootout gui/$(id -u)/local.internship-agent.refresh`, then delete
+  `~/Library/LaunchAgents/local.internship-agent.refresh.plist`.
+
 ## Running
 
 ```bash
@@ -98,8 +126,14 @@ is not committed.
 
 - A date limit ("since Monday", "this week", "new") is applied only when the request
   names one; otherwise older roles that are still open are searched too.
+- A general request ("software or AI internships in the US") searches each of your
+  `target_roles` that fits it, merges the results, and returns 10 to 15 roles when that
+  many fit. They are ordered by fewest failed checks, then sponsorship (pass, unknown,
+  fail), then newest. A request about one company or keyword stays narrow and can return
+  fewer.
 - The agent opens up to 5 readable postings before answering, so their requirements,
   deadlines, and eligibility come from the posting.
+- A run costs about $0.01 (measured 2026-12-21: $0.006 to $0.014).
 - `--no-refresh` uses the list already loaded, without downloading.
 - `AS_OF=2026-10-31` pretends today is another date (for example, with an old list).
 - `--session NAME` keeps a conversation: later requests remember earlier ones.
@@ -115,6 +149,15 @@ A local page for the same runs: type a request, click Run, and see the ranked ro
 as cards (apply link, deadline, the three checks with their evidence, fit reason,
 requirements), plus the notes, outreach, tool calls, and cost. Past runs are listed on
 the left and open with a click.
+
+- **Applications:** each card has Save, Applied, Not interested, and Undo. *My
+  applications* lists the roles you applied to and saved, with links and dates. Roles
+  marked applied or not interested no longer appear in searches; saved ones do, marked
+  as saved. A status covers every copy of a role (same company, title, and degrees), is
+  kept in `data/agent.db`, and survives refreshes, even if the role leaves the list.
+- **Closing soon:** open roles whose deadline is in the next 14 days: saved roles first,
+  then others that fail none of your checks, soonest first. Roles marked applied or not
+  interested are left out.
 
 ```bash
 uv run python web.py                 # then open http://127.0.0.1:8000
@@ -150,7 +193,7 @@ To look inside past runs: `uv run python trace_query.py runs` (see the file for 
 |---|---|
 | `run_agent.py` | Command-line runner: checks the budget, runs the agent, saves the report, prints the cost. `run_request()` does the same for other callers. |
 | `web.py`, `web/index.html` | The local web page (standard library server, one HTML file). |
-| `graph.py` | The agent: a model ⇄ tools loop capped at 25 steps, the prompt, feature switches, and `_finalize`, which checks the model's answer against tool data. |
+| `graph.py` | The agent: a model ⇄ tools loop capped at 25 steps, the prompt, feature switches, the extra searches and postings a run needs before its answer counts (`_next_call`), and `_finalize`, which checks the model's answer against tool data. |
 | `tools.py` | `search_listings` (filters, merges duplicate listings), `get_job_detail` (full postings from Greenhouse, Lever, and Ashby), `search_documents`, `remember_fact`. Registers the outreach tools. |
 | `outreach.py` | `research_company` (sourced claims), `suggest_contacts`, `draft_followup` (saves only, never sends), `add_event` (writes only with `--confirm`). |
 | `constraints.py` | Sponsorship, class-year, and location checks in code: pass / fail / unknown, with evidence. |
@@ -160,6 +203,9 @@ To look inside past runs: `uv run python trace_query.py runs` (see the file for 
 | `student_profile.py` | Checks a profile before a run. |
 | `sources.py` | The SimplifyJobs list, and full postings from Greenhouse, Lever, and Ashby (`fetch_posting`), fetched through a disk cache that expires after a day (`data/http_cache/`). |
 | `db.py` | Loads a saved list into the SQLite `listings` table (`data/agent.db`). |
+| `applications.py` | Roles you saved, applied to, or are not interested in (the `applications` table of `data/agent.db`). |
+| `deadlines.py` | Reads stored deadlines as dates (never guessed) and lists the roles closing soon. |
+| `scripts/` | `daily_refresh.sh` and its plist template: the 8:00 refresh on macOS. |
 | `refresh.py` | Downloads and loads today's list, runs the posting scan, rebuilds the passage index, removes old downloads. |
 | `retrieval.py` | The passage index over postings and your projects (`data/index.db`). |
 | `memory.py` | Long-term memory (dated facts, newest wins) and session summaries (`data/memory.db`). |
@@ -167,15 +213,19 @@ To look inside past runs: `uv run python trace_query.py runs` (see the file for 
 | `llm.py` | Gemini client: retries, timeouts, an answer cache, token and latency usage per call. |
 | `usage.py`, `pricing.py` | The spending ledger, the usage report, the monthly budget, and list prices. |
 | `traces.py`, `trace_query.py` | Every model and tool call saved to `data/traces.db`, and a script to search it. |
-| `tests/` | Unit tests for locations, class year and standing, the draft filter, memory, data freshness, the job board readers, requirement checking, search ranking and duplicates, and the web page: `uv run python -m pytest -q`. |
+| `tests/` | Unit tests for locations, class year and standing, the draft filter, memory, data freshness, the job board readers, requirement checking, search ranking and duplicates, searching several target roles, application statuses, deadlines, the 8:00 job, and the web page: `uv run python -m pytest -q`. |
 
 ## Known limits
 
 - Full postings can be read from Greenhouse, Lever, and Ashby (about 1,300 of the
   5,150 active roles on 2026-12-19). Workday and company career sites have no public
   API, so those roles are judged from the listing alone and reported as failed sources.
-- Lever and Ashby postings have no deadline field, so their deadline shows as "none
-  listed" even when the text states one. Check the posting.
+- Only Greenhouse has a deadline field, and few postings fill it in (20 on 2026-12-21),
+  so *Closing soon* is short. Other deadlines show as "none listed" even when the
+  posting's text states one. Check the posting.
+- Roles marked applied or not interested are hidden even when you ask about them by name.
+  Press Undo first to search for one again. Telling the agent "I applied to X" in a
+  request saves a memory, not a status: use the button.
 - Key requirements are checked by word match, not meaning: a requirement reworded far from the posting's own words can be removed even though it's true. Removed ones are listed in the report.
 - SimplifyJobs's list is for **Summer 2027**. For next season, the download link in
   `sources.py` and the default term in `tools.py` need changing.
@@ -185,8 +235,8 @@ To look inside past runs: `uv run python trace_query.py runs` (see the file for 
 - Class standing like "junior or senior standing" is read as your standing in the
   current school year, so a sophomore fails it. Some employers mean the standing during
   the internship; check the posting if a role matters to you.
-- The model often returns 4 or 5 roles even when more fit. Ask again with a narrower
-  request (one field or place) to see others.
+- A run returns at most 15 roles even when more fit. Mark the ones you have dealt with,
+  or ask for one field or place, to see others.
 - The agent can still repeat text planted in a posting in its notes.
 
 ## History

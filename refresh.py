@@ -5,6 +5,7 @@ refresh.py - get today's SimplifyJobs list into the agent in one step.
     uv run python refresh.py --no-index   # skip the index rebuild
     uv run python refresh.py --no-scan    # skip reading every posting (scan.py)
     uv run python refresh.py --status     # say which list is loaded, change nothing
+    uv run python refresh.py --log FILE   # add the output to FILE (the 8:00 job uses this)
 
 run_agent.py calls ``ensure_fresh`` before every run, so you rarely need this
 by hand: if the loaded list is older than today, it is refreshed first.
@@ -15,9 +16,11 @@ Downloads are kept in data/snapshots/<date>/ (about 2 MB each). Only the newest
 from __future__ import annotations
 
 import argparse
+import os
 import shutil
 import sqlite3
-from datetime import date
+import sys
+from datetime import date, datetime
 
 import db
 import sources
@@ -116,12 +119,30 @@ def ensure_fresh() -> str | None:
     return today
 
 
+def _log_to(path: str) -> None:
+    """_log_to - send everything printed from now on, errors included, to the end of a file.
+
+    launchd may not open files in protected folders such as Downloads, but
+    this process may, so the 8:00 job's log is opened here.
+    """
+    log = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o644)
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os.dup2(log, 1)
+    os.dup2(log, 2)
+    os.close(log)
+    print(f"--- {datetime.now().isoformat(sep=' ', timespec='seconds')}", flush=True)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Load today's SimplifyJobs list.")
     parser.add_argument("--no-index", action="store_true", help="skip the passage index rebuild")
     parser.add_argument("--no-scan", action="store_true", help="skip the posting scan")
     parser.add_argument("--status", action="store_true", help="show the loaded list and stop")
+    parser.add_argument("--log", metavar="FILE", help="add the output to this file instead of showing it")
     args = parser.parse_args()
+    if args.log:
+        _log_to(args.log)
     if args.status:
         print(f"Loaded list: {loaded_snapshot() or 'none'} (today is {date.today().isoformat()})")
         return

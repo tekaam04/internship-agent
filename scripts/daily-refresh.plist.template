@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Refreshes the listings every day at 8:00 (macOS LaunchAgent). Do not copy this
+     file by hand: scripts/daily_refresh.sh replaces the __PLACEHOLDERS__. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>local.internship-agent.refresh</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>__UV__</string>
+    <string>run</string>
+    <string>python</string>
+    <string>refresh.py</string>
+    <string>--log</string>
+    <string>data/refresh.log</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>__REPO__</string>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>8</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <!-- Postings saved at yesterday's 8:00 refresh are a few seconds under 24
+         hours old, so the usual 24-hour limit would reuse them. -->
+    <key>HTTP_CACHE_MAX_AGE_H</key>
+    <string>12</string>
+    <key>PYTHONUNBUFFERED</key>
+    <string>1</string>
+  </dict>
+  <!-- Only for failures before refresh.py opens its own log: launchd may not
+       open files in Downloads, Desktop, or Documents. -->
+  <key>StandardOutPath</key>
+  <string>__STARTUP_LOG__</string>
+  <key>StandardErrorPath</key>
+  <string>__STARTUP_LOG__</string>
+</dict>
+</plist>

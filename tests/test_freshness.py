@@ -83,3 +83,62 @@ def test_latest_snapshot_and_prune(tmp_path, monkeypatch):
     left = sorted(p.name for p in tmp_path.iterdir())
     assert removed == ["2026-12-01", "2026-12-02", "2026-12-03"]
     assert left[0] == "2026-10-31" and len(left) == 1 + refresh.KEEP_SNAPSHOTS
+
+
+@pytest.mark.parametrize("loaded, refreshes", [("today", 0), ("2026-10-31", 1), (None, 1)])
+def test_a_run_refreshes_only_when_the_list_is_older_than_today(monkeypatch, loaded, refreshes):
+    """After the 8:00 refresh (scripts/daily_refresh.sh), the day's runs use its list."""
+    from datetime import date
+    today = date.today().isoformat()
+    calls = []
+    monkeypatch.setattr(refresh, "loaded_snapshot", lambda: today if loaded == "today" else loaded)
+    monkeypatch.setattr(refresh, "refresh", lambda day: calls.append(day) or {
+        "listings": 1, "scanned": None})
+    assert refresh.ensure_fresh() == today
+    assert calls == [today] * refreshes
+
+
+def test_daily_job_reads_postings_again_each_morning():
+    """Copies saved by yesterday's 8:00 refresh must count as old at 8:00 today."""
+    import plistlib
+    template = Path(__file__).resolve().parent.parent / "scripts" / "daily-refresh.plist.template"
+    job = plistlib.loads(template.read_bytes())
+    assert job["ProgramArguments"][1:] == ["run", "python", "refresh.py", "--log", "data/refresh.log"]
+    assert job["StartCalendarInterval"] == {"Hour": 8, "Minute": 0}
+    assert float(job["EnvironmentVariables"]["HTTP_CACHE_MAX_AGE_H"]) < 23
+
+
+@pytest.mark.skipif(sys.platform != "darwin", reason="uses plutil (macOS)")
+def test_daily_job_script_fills_in_the_paths(tmp_path):
+    import plistlib
+    import shutil
+    import subprocess
+    repo = tmp_path / "my <repo> & co"
+    (repo / "scripts").mkdir(parents=True)
+    for source in (Path(__file__).resolve().parent.parent / "scripts").iterdir():
+        shutil.copy(source, repo / "scripts")
+    uv = tmp_path / "bin" / "uv"
+    uv.parent.mkdir()
+    uv.write_text("#!/bin/sh\n")
+    uv.chmod(0o755)
+    out = subprocess.run([str(repo / "scripts" / "daily_refresh.sh"), "print"], check=True,
+                         capture_output=True, env={"PATH": f"{uv.parent}:/usr/bin:/bin", "HOME": str(tmp_path)})
+    job = plistlib.loads(out.stdout)
+    assert job["ProgramArguments"] [:4] == [str(uv), "run", "python", "refresh.py"]
+    assert job["WorkingDirectory"] == str(repo.resolve())
+    # launchd may not open files in Downloads, where the project can be.
+    assert job["StandardOutPath"] == job["StandardErrorPath"] == \
+        str(tmp_path / "Library/Logs/internship-agent-refresh.log")
+    assert not (tmp_path / "Library").exists()   # print installs nothing
+
+
+def test_log_option_appends_output_and_errors(tmp_path):
+    import subprocess
+    log = tmp_path / "refresh.log"
+    log.write_text("earlier\n")
+    code = f"import refresh, sys; refresh._log_to({str(log)!r}); print('out'); sys.exit('failed')"
+    done = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True,
+                          cwd=Path(refresh.__file__).parent)
+    assert done.returncode == 1 and done.stdout == done.stderr == ""
+    text = log.read_text()
+    assert text.startswith("earlier\n--- 20") and "out\n" in text and "failed\n" in text

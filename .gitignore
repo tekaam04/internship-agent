@@ -21,6 +21,7 @@ profiles/me.json
 data/usage.db
 data/archive/
 data/index.db
+data/refresh.log
 runs/
 # Daily downloads and fetched postings change every day; only the class-project
 # snapshot stays in git.
