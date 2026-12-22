@@ -44,6 +44,10 @@ CACHE_MAX_AGE_H = float(os.environ.get("HTTP_CACHE_MAX_AGE_H", "24"))
 SIMPLIFY_LIVE_URL = ("https://raw.githubusercontent.com/SimplifyJobs/"
                      "Summer2027-Internships/dev/.github/scripts/listings.json")
 HTTP_TIMEOUT_S = 20
+# Answers that mean "try again later", not that the posting changed. The daily
+# scan reads over a thousand postings, enough for Greenhouse to answer 429.
+_TRY_LATER = (429, 500, 502, 503, 504)
+_RETRY_WAITS_S = (3, 10, 25)
 # Greenhouse posting URLs look like https://job-boards.greenhouse.io/<board>/jobs/<id>.
 _GREENHOUSE_URL = re.compile(r"https?://(?:job-)?boards(\.eu)?\.greenhouse\.io/([^/?#]+)/jobs/(\d+)")
 # Lever: https://jobs.lever.co/<company>/<uuid>[/apply]; EU boards use jobs.eu.lever.co.
@@ -86,8 +90,9 @@ def http_get_json(url: str, *, use_cache: bool = True, cache_only: bool = False)
 
     Raises:
         SourceError: If the request fails, times out, or is not JSON, and
-        there is no saved copy to fall back on. An HTTP error (such as 404
-        for a removed posting) is always raised, never covered by a saved copy.
+        there is no saved copy to fall back on. An HTTP error about the
+        posting (such as 404 for a removed one) is always raised, never
+        covered by a saved copy; "try again later" errors (``_TRY_LATER``) are.
 
     Description:
         Responses are saved under HTTP_CACHE as ``<sha256 of url>.json`` with
@@ -109,29 +114,43 @@ def http_get_json(url: str, *, use_cache: bool = True, cache_only: bool = False)
     except SourceError as error:
         # The site answered (e.g. 404: the posting was removed): that is news,
         # not an outage, so the old copy must not hide it.
-        if error.status is None and use_cache and path.exists():
+        if error.status in (None, *_TRY_LATER) and use_cache and path.exists():
             print(f"Note: using a saved copy of {url}; the site could not be reached ({error}).")
             return json.loads(path.read_text())["body"]
         raise
 
 
 def _fetch_and_save(url: str, path: Path | None) -> object:
-    """_fetch_and_save - request a URL, save the JSON body at ``path`` (if given), and return it."""
+    """_fetch_and_save - request a URL, save the JSON body at ``path`` (if given), and return it.
+
+    A "try again later" answer is retried after each of ``_RETRY_WAITS_S``.
+    """
+    for wait in (*_RETRY_WAITS_S, None):
+        try:
+            body = _request_json(url)
+            break
+        except SourceError as error:
+            if error.status not in _TRY_LATER or wait is None:
+                raise
+            time.sleep(wait)
+    if path is not None:
+        HTTP_CACHE.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"url": url, "body": body}))
+    return body
+
+
+def _request_json(url: str) -> object:
+    """_request_json - one request for a URL, parsed as JSON; SourceError if it fails."""
     request = urllib.request.Request(url, headers={"User-Agent": "cis1990-internship-agent"})
     try:
         with urllib.request.urlopen(request, timeout=HTTP_TIMEOUT_S) as response:
-            body = json.loads(response.read().decode())
+            return json.loads(response.read().decode())
     except urllib.error.HTTPError as error:
         raise SourceError(f"{url} returned HTTP {error.code}", status=error.code) from error
     except (urllib.error.URLError, TimeoutError) as error:
         raise SourceError(f"{url} could not be reached: {error}") from error
     except json.JSONDecodeError as error:
         raise SourceError(f"{url} did not return JSON") from error
-
-    if path is not None:
-        HTTP_CACHE.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps({"url": url, "body": body}))
-    return body
 
 
 def load_simplify_snapshot(date: str = DEFAULT_SNAPSHOT) -> list[dict]:

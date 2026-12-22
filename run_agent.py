@@ -17,6 +17,7 @@ from datetime import datetime
 from pathlib import Path
 
 import usage
+from deadlines import label, parse_deadline
 from graph import AS_OF, MAX_STEPS, MODEL, run
 from student_profile import ProfileError, load_profile
 
@@ -77,9 +78,10 @@ def format_report(request: str, result: dict, trace: dict, summary: dict) -> str
     if not result["roles"]:
         lines.append("No roles returned.")
     for role in result["roles"]:
+        deadline = parse_deadline(role["deadline"])
         lines += [f"{role['rank']}. **{role['company']} - {role['title']}** "
                   f"({', '.join(role['locations'])}; posted {role['date_posted']}; "
-                  f"deadline: {role['deadline']})"
+                  f"deadline: {label(deadline) if deadline else role['deadline']})"
                   + (f" [saved {role['application']['set_on']}]" if role.get("application") else ""),
                   f"   - Apply: {role['url']}"
                   + (f" (also: {', '.join(role['other_urls'])})" if role.get("other_urls") else ""),

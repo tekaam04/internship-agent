@@ -130,6 +130,7 @@
       </div>
     </form>
     <div id="error"></div>
+    <div id="closing"></div>
     <div id="view"></div>
   </main>
 </div>
@@ -243,6 +244,7 @@ $("form").addEventListener("submit", async (event) => {
     await loadUsage();
     render();
     loadRuns();
+    loadClosing();   // the run may have refreshed the list
     $("status").textContent = `Done in ${Math.round((Date.now() - started) / 1000)}s.`;
   } catch (e) {
     $("status").textContent = "";
@@ -320,9 +322,31 @@ function statusActions(listingId, mark, after) {
   return box;
 }
 
+// ---- closing soon --------------------------------------------------------
+let closingOpen = null;   // null until you open or close the section yourself
+async function loadClosing() {
+  let data;
+  try { data = obj(await api("/api/closing")); }
+  catch (e) { $("closing").replaceChildren(el("div", {class: "message", text: "Closing soon could not be loaded: " + e.message})); return; }
+  const roles = arr(data.roles).map(obj);
+  const summary = el("summary", {text: `Closing soon (${roles.length})`});
+  const box = el("details", {class: "block"}, summary,
+    el("div", {class: "facts", text: `Deadlines in the next ${str(data.days)} days: roles you saved first, then others that fail none of your checks. Only Greenhouse postings state a deadline.`}),
+    roles.length ? roles.map((r) => roleCard(r, new Map(), loadClosing)) : el("div", {class: "empty", text: "Nothing is closing soon."}));
+  box.open = closingOpen === null ? !state.record && state.view === "run" : closingOpen;
+  summary.addEventListener("click", () => { closingOpen = !box.open; });
+  $("closing").replaceChildren(box);
+}
+
+function daysLeft(n) { return n === 0 ? "today" : n === 1 ? "tomorrow" : `in ${n} days`; }
+function deadlineText(role) {
+  const text = str(role.deadline_label) || str(role.deadline) || "not checked";
+  return "deadline: " + text + (typeof role.days_left === "number" ? ` (closes ${daysLeft(role.days_left)})` : "");
+}
+
 function applicationCard(item) {
   const url = safeUrl(item.url);
-  const facts = [arr(item.locations).map(str).join(", "),
+  const facts = [arr(item.locations).map(str).join(", "), item.deadline ? deadlineText(item) : "",
                  item.open === false ? "closed on SimplifyJobs" : item.open === null ? "no longer in the list" : ""]
                 .filter(Boolean).join(" · ");
   return el("div", {class: "card"},
@@ -333,7 +357,7 @@ function applicationCard(item) {
         el("div", {class: "facts", text: facts})),
       url ? el("a", {class: "apply", href: url, target: "_blank", rel: "noopener noreferrer", text: "Open posting"})
           : el("span", {class: "no-link", text: "No valid link"})),
-    statusActions(item.listing_id, item, showApplications));
+    statusActions(item.listing_id, item, () => { showApplications(); loadClosing(); }));
 }
 
 async function showApplications() {
@@ -356,11 +380,12 @@ async function showApplications() {
 }
 $("apps").addEventListener("click", () => { showError(""); showApplications(); });
 
-function roleCard(role, removedByListing) {
+// `changed` runs after the role's status changes.
+function roleCard(role, removedByListing, changed) {
   const url = safeUrl(role.url);
   const locations = arr(role.locations).map(str).join(", ");
   const facts = [locations, role.date_posted ? "posted " + str(role.date_posted) : "",
-                 "deadline: " + (str(role.deadline) || "not checked")].filter(Boolean).join(" · ");
+                 deadlineText(role)].filter(Boolean).join(" · ");
   const reqs = arr(role.key_requirements);
   const removed = removedByListing.get(role.listing_id) || [];
   return el("div", {class: "card"},
@@ -385,7 +410,7 @@ function roleCard(role, removedByListing) {
                    el("ul", {}, reqs.map((r) => el("li", {text: str(r)})))] : null,
     removed.length ? [el("div", {class: "section-label", text: "Removed requirements (not found in the posting text)"}),
                       el("ul", {class: "removed"}, removed.map((r) => el("li", {text: r})))] : null,
-    role.listing_id ? statusActions(role.listing_id, role.application, (mark) => { role.application = mark; render(); }) : null);
+    role.listing_id ? statusActions(role.listing_id, role.application, (mark) => { role.application = mark; changed(); }) : null);
 }
 
 function block(title, ...content) { return el("div", {class: "block"}, el("h3", {text: title}), content); }
@@ -436,7 +461,7 @@ function render() {
 
   if (!total) parts.push(el("div", {class: "empty", text: "No roles returned."}));
   else if (!roles.length) parts.push(el("div", {class: "empty", text: "Every role has a failing check. Untick the filter to see them."}));
-  for (const role of roles) parts.push(roleCard(role, removedByListing));
+  for (const role of roles) parts.push(roleCard(role, removedByListing, () => { render(); loadClosing(); }));
 
   // Removed requirements for listings with no card.
   const shown = new Set(arr(result.roles).map((r) => obj(r).listing_id));
@@ -502,7 +527,8 @@ function render() {
   await Promise.all([loadUsage(), loadRuns()]);
   const id = decodeURIComponent(location.hash.slice(1));
   if (id === "applications") showApplications();
-  else if (/^[0-9-]+$/.test(id)) openRun(id);
+  else if (/^[0-9-]+$/.test(id)) await openRun(id);
+  loadClosing();
 })();
 </script>
 </body>

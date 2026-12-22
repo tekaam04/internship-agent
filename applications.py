@@ -132,13 +132,17 @@ def all_applications() -> list[dict]:
 
     Returns:
         list[dict]: ``listing_id``, ``status``, ``set_on``, ``company``,
-        ``title``, ``locations`` (a list), ``url``, and ``open``: True or
-        False from the loaded list, None when the listing is no longer in it.
+        ``title``, ``locations`` (a list), ``url``, ``deadline`` (as the last
+        scan stored it, or None), and ``open``: True or False from the loaded
+        list, None when the listing is no longer in it.
     """
+    from scan import stored_postings
 
     rows = _rows()
-    listed = db.listing_rows([r["listing_id"] for r in rows])
+    ids = [r["listing_id"] for r in rows]
+    listed, scanned = db.listing_rows(ids), stored_postings(ids)
     return [{**{k: r[k] for k in ("listing_id", "status", "set_on", "company", "title", "url")},
              "locations": json.loads(r["locations"] or "[]"),
+             "deadline": scanned.get(r["listing_id"], {}).get("deadline"),
              "open": bool(listed[r["listing_id"]]["active"]) if r["listing_id"] in listed else None}
             for r in rows]

@@ -70,7 +70,7 @@ def test_a_role_that_left_the_list_is_still_shown(listings_db, monkeypatch):
     [item] = applications.all_applications()
     assert item == {"listing_id": "sponsors", "status": "applied", "set_on": "2026-12-20",
                     "company": "Goodco", "title": "Software Intern", "locations": ["Austin, TX"],
-                    "url": "https://jobs.example/sponsors", "open": None}
+                    "url": "https://jobs.example/sponsors", "deadline": "2027-01-15", "open": None}
     assert applications.set_status("sponsors", "saved")["status"] == "saved"
     assert applications.clear_status("sponsors") and applications.all_applications() == []
 

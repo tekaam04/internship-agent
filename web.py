@@ -15,6 +15,7 @@ Routes:
     POST /api/run          {"request": "...", "refresh": true} -> runs the agent
     GET  /api/usage        this month's spend and the budget
     GET  /api/applications roles you saved, applied to, or are not interested in
+    GET  /api/closing      open roles whose deadline is in the next 14 days
     POST /api/status       {"listing_id": "...", "status": "saved"} -> sets it;
                            status null clears it (undo)
 
@@ -34,8 +35,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import applications
+import deadlines
 import run_agent
 import usage
+from student_profile import ProfileError, load_profile
 
 HOST = "127.0.0.1"
 PAGE = Path(__file__).parent / "web" / "index.html"
@@ -103,14 +106,23 @@ def usage_status() -> dict:
             "budget_usd": budget}
 
 
+def with_deadline_label(role: dict) -> dict:
+    """with_deadline_label - add ``deadline_label`` when the role's deadline is a real date."""
+    deadline = deadlines.parse_deadline(role.get("deadline"))
+    role["deadline_label"] = deadlines.label(deadline) if deadline else None
+    return role
+
+
 def with_statuses(record: dict) -> dict:
-    """with_statuses - the record with each role's status as it is now, not as it was in the run."""
+    """with_statuses - the record ready to show: each role's status as it is now
+    (not as it was in the run), and its deadline written as a date."""
     result = record.get("result") if isinstance(record.get("result"), dict) else {}
     roles = result.get("roles") if isinstance(result.get("roles"), list) else []
     roles = [role for role in roles if isinstance(role, dict)]
     marked = applications.statuses_by_id([str(role.get("listing_id")) for role in roles])
     for role in roles:
         role["application"] = marked.get(str(role.get("listing_id")))
+        with_deadline_label(role)
     return record
 
 
@@ -174,7 +186,14 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/usage":
             return self._json(200, usage_status())
         if path == "/api/applications":
-            return self._json(200, applications.all_applications())
+            return self._json(200, [with_deadline_label(a) for a in applications.all_applications()])
+        if path == "/api/closing":
+            try:
+                profile, _ = load_profile(run_agent.DEFAULT_PROFILE)
+            except (OSError, ProfileError) as error:
+                return self._error(400, f"Profile error: {error}")
+            return self._json(200, {"days": deadlines.CLOSING_DAYS,
+                                    "roles": deadlines.closing_soon(profile)})
         return self._error(404, "Not found.")
 
     def do_POST(self) -> None:
