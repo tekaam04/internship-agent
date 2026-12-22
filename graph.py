@@ -36,7 +36,9 @@ from defenses import (allowed_tools, blocked_reason, fence, filter_text, minimiz
 from llm import DEV_MODEL, complete_with_usage
 from memory import MEMORY_DB, Memory
 from sources import READABLE_ATS
-from tools import TOOL_SCHEMAS, TOOLS, duplicate_key, listing_summary
+from outreach import OUTREACH_TOOLS
+from tools import (TOOL_SCHEMAS, TOOLS, _normal_title, duplicate_key, fit_key, is_target_role,
+                   listing_summary)
 from traces import redact, redact_value, save_run
 
 
@@ -111,7 +113,9 @@ class AgentState(TypedDict):
         Every node reads the state and returns a dict of updates. Fields
         marked ``Annotated[..., operator.add]`` are appended to; the others
         are overwritten. ``run`` starts with the request, profile, and
-        feature switches, empty lists, ``steps`` 0, and no result.
+        feature switches, empty lists, ``steps`` 0, and no result. ``draft``
+        holds an answer that was sent back until more has been gathered (see
+        ``_next_call``), or None.
     """
 
     request: str
@@ -122,6 +126,7 @@ class AgentState(TypedDict):
     scratchpad: Annotated[list, operator.add]
     llm_calls: Annotated[list, operator.add]
     steps: int
+    draft: Optional[dict]
     result: Optional[dict]
 
 
@@ -141,11 +146,12 @@ def _format_evidence(scratchpad: list[dict], nonce: str = "", config: dict | Non
     Returns:
         str: One block per call, with its tool, arguments, and either the
         error or the returned data as JSON; "- none yet" before the first
-        call. With untrusted wrapping on, the data is fenced.
+        call. With untrusted wrapping on, the data is fenced. A listing found
+        by several searches is shown once (see ``_short_listings``).
     """
     if not scratchpad:
         return "- none yet"
-    blocks = []
+    blocks, shown = [], set()
     for record in scratchpad:
         lines = [f"Step {record['step']}: {record['tool']}({json.dumps(record['arguments'])})"]
         if record.get("error"):
@@ -153,10 +159,46 @@ def _format_evidence(scratchpad: list[dict], nonce: str = "", config: dict | Non
         elif not record["results"]:
             lines.append("  No results.")
         else:
-            lines.append(fence(json.dumps(record["results"], ensure_ascii=False), nonce,
-                               config or {}))
+            results = record["results"]
+            if record["tool"] == "search_listings":
+                results = _short_listings(results, shown)
+            lines.append(fence(json.dumps(results, ensure_ascii=False), nonce, config or {}))
         blocks.append("\n".join(lines))
     return "\n\n".join(blocks)
+
+
+# Fields of a search result the model has no use for: the final answer takes
+# links and merged duplicates from the tool records, not from the model.
+_NOT_SHOWN = ("url", "other_urls", "duplicate_ids")
+_LOCATIONS_SHOWN = 6
+
+
+def _short_listings(listings: list[dict], shown: set[str]) -> list[dict]:
+    """_short_listings - search results as the prompt shows them.
+
+    Parameters:
+        listings (list[dict]): One search's results.
+        shown (set[str]): Ids already in the prompt from earlier searches;
+            this search's ids are added to it.
+
+    Returns:
+        list[dict]: The listings not shown yet, without links and merged
+        duplicates, and with long location lists cut. Several searches find
+        the same roles, and every step resends the prompt, so this keeps a
+        run that searches many ways cheap.
+    """
+    short = []
+    for listing in listings:
+        if listing["listing_id"] in shown:
+            continue
+        shown.add(listing["listing_id"])
+        entry = {k: v for k, v in listing.items() if k not in _NOT_SHOWN}
+        places = entry.get("locations") or []
+        if len(places) > _LOCATIONS_SHOWN:
+            entry["locations"] = [*places[:_LOCATIONS_SHOWN],
+                                  f"and {len(places) - _LOCATIONS_SHOWN} more"]
+        short.append(entry)
+    return short
 
 
 def student_memory(profile: dict, config: dict) -> Memory | None:
@@ -256,9 +298,10 @@ Rules:
 - When the request names a category or a place, use exactly that one; the
   profile's target roles and preferred locations fill in only what the
   request leaves open. Search more than once when more than one value is
-  allowed: one search per category ("software or ML" means both Software
-  and AI/ML/Data), or per preferred place (including Remote) when the
-  request names no place.
+  allowed: one search per category ("software or quant" means both Software
+  and Quant), or per preferred place (including Remote) when the request
+  names no place. For a general request, more searches for the student's
+  target roles are run for you after your first one, in the same place.
 - Use posted_after only when the request mentions a time ("since Monday",
   "this week", "new"); otherwise leave it out so older open roles are found.
 - keywords must ALL appear in a title or company name, so use one or two
@@ -267,22 +310,19 @@ Rules:
 - When the request asks about one specific role or company, call
   get_job_detail on that role (if its ats is "greenhouse", "lever", or
   "ashby") before answering.
-- Call get_job_detail on the most promising listings whose ats is
-  "greenhouse", "lever", or "ashby" before ranking them, one at a time, until
-  you have read 5 or none are left, so their requirements, deadline, and
-  eligibility are known. Reading only one posting is not enough when more
-  are readable. If a tool returns an
+- Otherwise do not open postings yourself: up to 5 of the best readable ones
+  are opened for you before your answer is final. If a tool returns an
   error, continue with the other listings. If it says a posting is closed or
   removed, leave that role out and say so in notes.
 - Each listing has "constraints" checked by code: sponsorship, class_year,
   and location, each "pass", "fail", or "unknown". Rank "pass" above
   "unknown" above "fail". Never claim a constraint is met when it says
   "unknown"; say it is unknown. When the request asks about sponsorship,
-  visas, or eligibility, state each returned role's result in notes in
-  plain words, e.g. "Sponsorship is unknown for X: the posting does not
-  say."
+  visas, or eligibility, say in notes in plain words which returned roles
+  offer it and that it is unknown for the others.
 - Return every listing in the tool data that fits the request, best fit
-  first, up to 10. Do not stop at one role when more fit. A listing whose
+  first: {MIN_ROLES} to {MAX_ROLES} roles when that many fit, fewer only when the
+  request is narrow (one company or keyword) or fewer fit. A listing whose
   posting could not be opened still counts: include it and leave its
   key_requirements empty.
 - If the request asks about one specific role or company, include that
@@ -310,7 +350,8 @@ Rules:
 - key_requirements lists up to 4 short requirements, using the posting's own
   words, or [] if you did not fetch the posting. Code checks each one
   against the posting text and removes any the text does not contain.
-- In notes, name any source or tool that failed and what was skipped.
+- In notes, name any source or tool that failed and what was skipped. Name
+  roles by company and title, never by listing_id.
 - Use only the data above, never outside knowledge or guesses.
 - Memory (if shown above) is what the student told you before. Leave out
   roles they already applied to or were rejected from, unless the request
@@ -413,8 +454,10 @@ def _finalize(state: AgentState, answer: dict) -> dict:
         listed" when the posting has none, the scan's (scan.py) when the
         posting was not opened in this run, and "not checked" otherwise. A
         listing that appears twice, or a duplicate of it (same company,
-        title, and degrees; see ``tools.merge_duplicates``), is kept once, at
-        its best rank, with every location and apply link (``other_urls``). Each role
+        title, and degrees; see ``tools.merge_duplicates``), is kept once,
+        with every location and apply link (``other_urls``). The roles are
+        then put in the order searches use (see ``_rank_key``), and at most
+        ``MAX_ROLES`` are returned. Each role
         gets ``constraints`` from ``constraints.check_constraints``, computed
         here in code from the listing, the fetched posting (if any), the
         eligibility sentences scan.py saved (if any), and any
@@ -511,6 +554,12 @@ def _finalize(state: AgentState, answer: dict) -> dict:
         if removed:
             unsupported.append({"listing_id": role["listing_id"], "company": role["company"],
                                 "posting_read": text is not None, "requirements": removed})
+    roles.sort(key=_rank_key)
+    roles = roles[:MAX_ROLES]
+    kept_ids = {role["listing_id"] for role in roles}
+    unsupported = [item for item in unsupported if item["listing_id"] in kept_ids]
+    for rank, role in enumerate(roles, start=1):
+        role["rank"] = rank
     result = {"roles": roles, "dropped": dropped, "failed_sources": failed,
               "unsupported_requirements": unsupported,
               "notes": answer.get("notes", ""), **outreach}
@@ -758,10 +807,18 @@ def _agent_step(state: AgentState) -> dict:
         An answer is not accepted before any tool has run; the model is told
         to call a tool, and if it still answers, the search runs with no
         filters. Once ``MAX_STEPS`` tool calls have run, no tool is allowed:
-        the model is asked for its best answer from the data collected. An
-        answer given while readable postings are still unopened is sent back
-        until enough are read (see ``_unread_postings``). This
-        node never changes ``steps``; only ``tools_node`` does.
+        the model is asked for its best answer from the data collected.
+
+        An answer given before enough was gathered is sent back: it is kept as
+        ``draft`` while the missing tool calls run (see ``_next_call``), and
+        then the model is asked again. Those calls are already decided, so
+        they are issued without a model call. For a general request
+        (``_is_broad``) it is known after the first search that more is
+        needed, so the model is not asked for an answer it would have to redo.
+        If the answer to a general request is still short of ``MIN_ROLES``,
+        the model is asked once about the roles it left out.
+
+        This node never changes ``steps``; only ``tools_node`` does.
     """
     scratchpad = state.get("scratchpad") or []
 
@@ -777,7 +834,17 @@ Return one JSON object with only the final answer, using the data above.
         return {"result": result, "llm_calls": [usage],
                 "messages": [f"Final answer: {len(result['roles'])} role(s)"]}
 
-    parsed, usage = _ask_model(_build_agent_prompt(state), "agent", state["steps"])
+    broad = _is_broad(state)
+    draft = state.get("draft") or ({"roles": []} if broad else None)
+    if draft is not None:
+        request = _next_call(state, draft)
+        if request:
+            return {"messages": [json.dumps(request)], "draft": draft}
+
+    prompt = _build_agent_prompt(state)
+    if broad:
+        prompt += _candidates_note(state)
+    parsed, usage = _ask_model(prompt, "agent", state["steps"])
     usages = [usage]
     if "answer" in parsed and not scratchpad:
         prompt = _build_agent_prompt(state) + """
@@ -792,34 +859,310 @@ No data has been gathered yet. Do not answer yet. Return only a tool call.
     if "tool" in parsed:
         request = {"tool": parsed["tool"], "arguments": parsed["arguments"],
                    "thought": parsed.get("thought", "")}
-        return {"messages": [json.dumps(request)], "llm_calls": usages}
+        return {"messages": [json.dumps(request)], "llm_calls": usages, "draft": None}
 
-    unread = _unread_postings(state, parsed["answer"])
-    asked = sum(c.get("node") == "agent (read postings)" for c in state.get("llm_calls") or [])
-    if unread and asked < POSTINGS_TO_READ:
-        listed = "\n".join(f"- {listing['listing_id']}: {listing['company']} - {listing['title']}"
-                           for listing in unread)
-        prompt = _build_agent_prompt(state) + f"""
-Do not answer yet. You opened {_postings_read(state)} posting(s), but these
-readable listings from your searches are still unopened:
-{listed}
-Call get_job_detail on the first of them now (you will open the others
-next). Return only a tool call.
-"""
-        parsed, usage = _ask_model(prompt, "agent (read postings)", state["steps"])
-        usages.append(usage)
-        if "tool" in parsed:
-            request = {"tool": parsed["tool"], "arguments": parsed["arguments"],
-                       "thought": parsed.get("thought", "")}
-            return {"messages": [json.dumps(request)], "llm_calls": usages}
+    answer = parsed["answer"]
+    request = _next_call(state, answer)
+    if request:
+        return {"messages": [json.dumps(request)], "llm_calls": usages, "draft": answer}
 
-    result = _finalize(state, parsed["answer"])
+    if broad:
+        left_out = _left_out(state, answer)
+        if left_out:
+            prompt = _left_out_prompt(state, left_out)
+            more, usage = _ask_model(prompt, "agent (more roles)", state["steps"])
+            usages.append(usage)
+            answer = {**answer, "roles": answer["roles"] + [
+                role for role in (more.get("answer") or {}).get("roles", [])
+                if role.get("listing_id") in {listing["listing_id"] for listing in left_out}]}
+
+    result = _finalize(state, answer)
     return {"result": result, "llm_calls": usages,
             "messages": [f"Final answer: {len(result['roles'])} role(s)"]}
 
 
 # How many postings the agent should open before answering, when it can.
 POSTINGS_TO_READ = 5
+# How many roles a general request should return, when that many fit.
+MIN_ROLES, MAX_ROLES = 10, 15
+# Results asked for by each extra search, and the most searches a run makes
+# before no more are added. Both keep the prompt, and so the cost, small.
+ANGLE_LIMIT = 10
+MAX_SEARCHES = 8
+
+# Fields of work, as SimplifyJobs categories: words in the request that name the
+# field as a whole. A target role that is the whole field is searched by
+# category, any other ("full-stack") by keywords.
+_FIELDS = {
+    "Software": re.compile(r"\b(software|swe|sde|developers?|programm(?:er|ing))\b", re.I),
+    "AI/ML/Data": re.compile(r"\b(ai|ml|machine learning|artificial intelligence|deep learning|"
+                             r"data scien(?:ce|tist)|data)\b", re.I),
+    "Hardware": re.compile(r"\b(hardware|electrical|embedded)\b", re.I),
+    "Product": re.compile(r"\bproduct\b", re.I),
+    "Quant": re.compile(r"\b(quant\w*|trading|trader)\b", re.I),
+}
+# The field a more specific target role belongs to: a request for "software"
+# includes full-stack roles, and one for "AI" includes computer vision.
+_PART_OF = {
+    "Software": re.compile(r"stack|back[- ]?end|front[- ]?end|\bweb\b|mobile|\bios\b|android|"
+                           r"devops|cloud", re.I),
+    "AI/ML/Data": re.compile(r"vision|\bnlp\b|language|robot|perception|\bllms?\b", re.I),
+}
+# Words in a keyword search that do not make a request narrow.
+_GENERIC = {"intern", "interns", "internship", "internships", "summer", "engineer", "engineering",
+            "visa", "sponsor", "sponsorship"}
+
+
+def _field_of(text: str) -> str | None:
+    """_field_of - the SimplifyJobs category a role name belongs to, or None."""
+    for patterns in (_FIELDS, _PART_OF):
+        for field, pattern in patterns.items():
+            if pattern.search(text):
+                return field
+    return None
+
+
+def _searches(state: AgentState) -> list[dict]:
+    """_searches - the arguments of every search that worked, in order."""
+    return [r["arguments"] for r in state.get("scratchpad") or []
+            if r["tool"] == "search_listings" and not r.get("error")]
+
+
+def _is_broad(state: AgentState) -> bool:
+    """_is_broad - is this a general search for roles, rather than a narrow request?
+
+    Parameters:
+        state (AgentState): The current graph state.
+
+    Returns:
+        bool: True once a search has run, unless a search named a company or
+        another specific keyword, or the request is about outreach (research,
+        contacts, drafts, calendar). Fields of work and the student's own
+        target roles do not count as specific.
+    """
+    searches = _searches(state)
+    if not searches or set(allowed_tools(state["request"], list(OUTREACH_TOOLS), {})):
+        return False
+    for arguments in searches:
+        keywords = str(arguments.get("keywords") or "")
+        if is_target_role(keywords, state["profile"]):
+            continue
+        for pattern in _FIELDS.values():
+            keywords = pattern.sub(" ", keywords)
+        if set(_normal_title(keywords).split()) - _GENERIC:
+            return False
+    return True
+
+
+def _angles(state: AgentState) -> list[dict]:
+    """_angles - the ways to search that fit the profile's target roles and the request.
+
+    Returns:
+        list[dict]: One set of search arguments per target role, in profile
+        order: ``category`` for a role that is a whole field ("software
+        engineering"), else ``keywords``. "machine learning" and "AI" are
+        searched by keywords, because the AI/ML/Data category is mostly data
+        and business analytics.
+
+    Description:
+        When the request names a field ("software internships"), only target
+        roles in it are kept; when it names only a specific target role
+        ("computer vision internships"), only that one is. A request that names
+        a field no target role is in ("quant") gets no angles.
+    """
+    request = state["request"]
+    plain = _normal_title(request)
+    named_fields = {f for f, pattern in _FIELDS.items() if pattern.search(request)}
+    roles = [str(role) for role in state["profile"].get("target_roles") or []]
+    named_roles = {role for role in roles if f" {_normal_title(role)} " in f" {plain} "}
+    angles = []
+    for role in roles:
+        if (named_fields or named_roles) and role not in named_roles \
+                and _field_of(role) not in named_fields:
+            continue
+        software = _FIELDS["Software"].search(role)
+        angle = {"category": "Software"} if software else {"keywords": _normal_title(role)}
+        if angle not in angles:
+            angles.append(angle)
+    return angles
+
+
+def _missing_searches(state: AgentState) -> list[dict]:
+    """_missing_searches - searches a general request still needs.
+
+    Returns:
+        list[dict]: Search arguments: every angle (see ``_angles``) in every
+        place searched so far, keeping the date limit and term, without the
+        ones already made. Empty for a narrow request, or after
+        ``MAX_SEARCHES`` searches.
+    """
+    if not _is_broad(state):
+        return []
+    done = _searches(state)
+
+    def scope(arguments: dict) -> dict:
+        return {k: arguments[k] for k in ("location", "posted_after", "term") if arguments.get(k)}
+
+    def same(arguments: dict) -> tuple:
+        return (str(arguments.get("category") or "").lower(),
+                _normal_title(str(arguments.get("keywords") or "")),
+                str(arguments.get("location") or "").lower())
+
+    made = {same(arguments) for arguments in done}
+    scopes = []
+    for arguments in done:
+        if scope(arguments) not in scopes:
+            scopes.append(scope(arguments))
+    missing = [{**angle, **place, "limit": ANGLE_LIMIT}
+               for place in scopes for angle in _angles(state)
+               if same({**angle, **place}) not in made]
+    return missing[:max(0, MAX_SEARCHES - len(done))]
+
+
+def _next_call(state: AgentState, draft: dict) -> dict | None:
+    """_next_call - the next tool call an answer needs before it can be accepted.
+
+    Parameters:
+        state (AgentState): The current graph state.
+        draft (dict): The model's answer so far, or one with no roles.
+
+    Returns:
+        dict | None: A tool request: first any missing search
+        (``_missing_searches``), then the next unread posting
+        (``_unread_postings``), the draft's roles first or, when it has none,
+        the best candidates first. None when nothing is missing.
+    """
+    searches = _missing_searches(state)
+    if searches:
+        return {"tool": "search_listings", "arguments": searches[0],
+                "thought": "Search another of the student's target roles."}
+    if not draft.get("roles"):
+        draft = {"roles": _candidates(state)}
+    unread = _unread_postings(state, draft)
+    if unread:
+        return {"tool": "get_job_detail", "arguments": {"listing_id": unread[0]["listing_id"]},
+                "thought": "Read a top posting before the final answer."}
+    return None
+
+
+def _rank_key(role: dict) -> tuple:
+    """_rank_key - sort key matching tools._rank_for_student: checks, then newest, then company.
+
+    Works on search results (statuses only) and on final roles (with evidence).
+    """
+    checks = {name: c["status"] if isinstance(c, dict) else c
+              for name, c in (role.get("constraints") or {}).items()}
+    posted = str(role.get("date_posted") or "0000-00-00")
+    return (*fit_key(checks), tuple(-int(part) for part in posted.split("-")),
+            str(role.get("company") or ""))
+
+
+def _candidates(state: AgentState) -> list[dict]:
+    """_candidates - the listings a general request should return, best first.
+
+    Returns:
+        list[dict]: Up to ``MAX_ROLES`` search results, merged on
+        ``duplicate_key`` across searches, in ``_rank_key`` order. Roles that
+        fail the sponsorship or class-year check (by the posting's text, when
+        it was opened), or whose posting turned out to be closed, are left out.
+
+    Description:
+        The searches take turns, each giving its best role not picked yet.
+        Ranking all of them in one list would let the newest postings of the
+        biggest category fill it and hide the smaller target roles.
+    """
+    closed = {r["arguments"].get("listing_id") for r in state.get("scratchpad") or []
+              if r["tool"] == "get_job_detail" and "closed or removed" in (r.get("error") or "")}
+    found = [r["results"] for r in state.get("scratchpad") or []
+             if r["tool"] == "search_listings" and not r.get("error")]
+    opened = {r["results"]["listing_id"]: statuses(r["results"].get("constraints") or {})
+              for r in state.get("scratchpad") or []
+              if r["tool"] == "get_job_detail" and not r.get("error")}
+    rows = listing_rows([listing["listing_id"] for results in found for listing in results])
+    queues, picked = [], {}
+    for results in found:
+        queues.append([])
+        for listing in sorted(results, key=_rank_key):
+            checks = opened.get(listing["listing_id"]) or listing.get("constraints") or {}
+            if listing["listing_id"] in closed or \
+                    "fail" in (checks.get("sponsorship"), checks.get("class_year")):
+                continue
+            row = rows.get(listing["listing_id"])
+            key = duplicate_key(listing["company"], listing["title"], row["degrees"] if row else None)
+            queues[-1].append((key, {**listing, "constraints": checks}))
+    while any(queues) and len(picked) < MAX_ROLES:
+        for queue in queues:
+            while queue and queue[0][0] in picked:
+                queue.pop(0)
+            if queue and len(picked) < MAX_ROLES:
+                key, listing = queue.pop(0)
+                picked[key] = listing
+    return sorted(picked.values(), key=_rank_key)
+
+
+def _left_out(state: AgentState, answer: dict) -> list[dict]:
+    """_left_out - candidates missing from an answer with fewer than ``MIN_ROLES`` roles."""
+    chosen = {str(role.get("listing_id")) for role in answer["roles"]}
+    if len(chosen) >= MIN_ROLES:
+        return []
+    return [c for c in _candidates(state)
+            if not chosen & {c["listing_id"], *(c.get("duplicate_ids") or [])}]
+
+
+def _listed(state: AgentState, listings: list[dict]) -> str:
+    """_listed - listings with their id, company, title, and place, fenced as tool data."""
+    short = [{**{k: listing[k] for k in ("listing_id", "company", "title")},
+              "locations": listing["locations"][:3]} for listing in listings]
+    return fence("\n".join(json.dumps(item, ensure_ascii=False) for item in short),
+                 _nonce(state), state.get("config") or {})
+
+
+def _candidates_note(state: AgentState) -> str:
+    """_candidates_note - the prompt text naming the best listings, or "" if there are none."""
+    candidates = _candidates(state)
+    if not candidates:
+        return ""
+    return f"""
+The searches for the student's target roles are done, and the postings to read
+were read. These {len(candidates)} listings from the tool data above are the best
+matches, already ranked by the code checks:
+{_listed(state, candidates)}
+If the request needs a search that was not made (another field or place), make
+it now. Otherwise give the final answer, with one entry in "roles" for each of
+these {len(candidates)} listings, in this order. Most were not opened: include them all
+the same, with key_requirements []. Leave one out only if its title is clearly
+a different kind of work than the request asks for, or memory says to leave it
+out, and replace it with another listing from the tool data.
+"""
+
+
+def _left_out_prompt(state: AgentState, listings: list[dict]) -> str:
+    """_left_out_prompt - ask only about the roles an answer left out.
+
+    A short prompt of its own: shown all the tool data again, the model
+    repeats the postings it read in full instead of looking at these.
+    """
+    config = state.get("config") or {}
+    return f"""Student profile:
+{json.dumps(minimize_profile(state['profile'], config), indent=2)}
+
+{_memory_block(state)}Request:
+{state['request']}
+
+These {len(listings)} open listings match the search and pass the eligibility checks:
+{_listed(state, listings)}
+
+Return exactly one JSON object:
+{{"answer": {{"roles": [{{"listing_id": "...", "fit_reason": "..."}}], "notes": ""}}}}
+with one entry in "roles" for each of the {len(listings)} listings. Leave one out only
+if its title is clearly a different kind of work than the request asks for, or
+memory says to leave it out.
+- fit_reason is one sentence that contains the exact name of one of the
+  student's projects and says why it is relevant to this role; if the match is
+  weak, still name the closest project and say the match is weak. Only if the
+  profile has no projects, name a skill from the profile instead.
+- Use only the data above, never outside knowledge or guesses.
+{untrusted_rule(_nonce(state), config)}"""
 
 
 def _postings_read(state: AgentState) -> int:
@@ -841,10 +1184,10 @@ def _unread_postings(state: AgentState, answer: dict) -> list[dict]:
         rest in search order. Empty when enough were opened.
 
     Description:
-        The prompt asks for up to five postings to be read, but the model
-        often answers after one. ``_agent_step`` uses this to send it back
-        (at most ``POSTINGS_TO_READ`` times), naming the listings, so requirements, deadlines, and
-        sponsorship come from the posting instead of being unknown.
+        The model often answers after reading one posting or none.
+        ``_next_call`` uses this to open more first, so requirements,
+        deadlines, and sponsorship come from the posting instead of being
+        unknown.
     """
     budget = POSTINGS_TO_READ - _postings_read(state)
     if budget <= 0:
@@ -1070,6 +1413,7 @@ def run(request: str, profile: dict, config: dict | None = None) -> tuple[dict, 
         "scratchpad": [],
         "llm_calls": [],
         "steps": 0,
+        "draft": None,
         "result": None,
     }
     started = time.perf_counter()

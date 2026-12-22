@@ -73,7 +73,12 @@ def search_listings(arguments: dict, context: dict | None = None) -> list[dict]:
     clauses.append("terms LIKE ?")
     params.append(f'%"{term}"%')
 
+    # A short word such as "AI" or "ML" must match a whole word, checked below:
+    # as part of a word it would also match "Maintenance" and "Email".
+    whole_words = []
     for word in str(arguments.get("keywords") or "").split():
+        if len(word) <= 3:
+            whole_words.append(re.compile(rf"(?<![a-z0-9]){re.escape(word)}(?![a-z0-9])", re.I))
         clauses.append("(LOWER(title) LIKE ? OR LOWER(company) LIKE ?)")
         params += [f"%{word.lower()}%"] * 2
 
@@ -107,11 +112,15 @@ def search_listings(arguments: dict, context: dict | None = None) -> list[dict]:
            "ORDER BY date_posted DESC, company")
     with connect(readonly=True) as conn:
         rows = conn.execute(sql, params).fetchall()
+    for pattern in whole_words:
+        rows = [row for row in rows if pattern.search(f"{row['title']} {row['company']}")]
     if arguments.get("location"):
         place = str(arguments["location"])
         rows = [row for row in rows if location_matches(place, json.loads(row["locations"]))]
-    rows = _rank_for_student(rows, (context or {}).get("profile"),
-                             named=bool(arguments.get("keywords")))
+    profile = (context or {}).get("profile")
+    keywords = str(arguments.get("keywords") or "")
+    rows = _rank_for_student(rows, profile,
+                             named=bool(keywords) and not is_target_role(keywords, profile))
     # Extra rows are kept so the list still has ``limit`` entries after
     # merging duplicates.
     rows = rows[:limit * 3]
@@ -125,7 +134,8 @@ def _rank_for_student(rows: list, profile: dict | None, named: bool) -> list:
     Parameters:
         rows (list): Matching listings rows, newest first.
         profile (dict | None): The student profile, if the run has one.
-        named (bool): The search named a company or title word.
+        named (bool): The search named a company or title word (other than
+            one of the student's own target roles).
 
     Returns:
         list: Rows ordered by number of failed constraints, then sponsorship
@@ -138,22 +148,45 @@ def _rank_for_student(rows: list, profile: dict | None, named: bool) -> list:
         Uses the same checks as the final answer (constraints.py), with the
         eligibility sentences saved by scan.py as the posting text.
     """
-    from constraints import check_constraints
+    from constraints import check_constraints, statuses
     from scan import stored_postings
     stored = stored_postings([row["id"] for row in rows])
     rows = [row for row in rows if stored.get(row["id"], {}).get("status") != "closed"]
     if not profile:
         return rows
-    order = {"pass": 0, "unknown": 1, "fail": 2}
     keyed = []
     for position, row in enumerate(rows):
         checks = check_constraints(profile, row, stored.get(row["id"], {}).get("text"))
-        sponsorship = checks["sponsorship"]["status"]
-        if sponsorship == "fail" and profile.get("needs_sponsorship") and not named:
+        if checks["sponsorship"]["status"] == "fail" and profile.get("needs_sponsorship") and not named:
             continue
-        fails = sum(c["status"] == "fail" for c in checks.values())
-        keyed.append(((fails, order[sponsorship], position), row))
+        keyed.append(((*fit_key(statuses(checks)), position), row))
     return [row for _, row in sorted(keyed, key=lambda item: item[0])]
+
+
+def fit_key(checks: dict) -> tuple[int, int]:
+    """fit_key - how well a role's checks fit; smaller is better.
+
+    Parameters:
+        checks (dict): Each check's status (see ``constraints.statuses``).
+
+    Returns:
+        tuple[int, int]: The number of failed checks, then sponsorship (pass,
+        unknown, fail). Ties are broken by the newest posting. graph.py uses
+        the same key, so merged searches and the final list are in this order too.
+    """
+    order = {"pass": 0, "unknown": 1, "fail": 2}
+    return (sum(status == "fail" for status in checks.values()),
+            order.get(checks.get("sponsorship"), 1))
+
+
+def is_target_role(keywords: str, profile: dict | None) -> bool:
+    """is_target_role - are these search words one of the student's own target roles?
+
+    "full stack" matches a target role "full-stack". Such a search looks for a
+    kind of work, not for one company, so it is ranked like a category search.
+    """
+    return _normal_title(keywords) in {_normal_title(str(role)) for role in
+                                       (profile or {}).get("target_roles") or []}
 
 
 def listing_summary(row) -> dict:
@@ -290,7 +323,7 @@ TOOL_SCHEMAS = [
         "name": "search_listings",
         "description": ("Search active internship listings from the SimplifyJobs "
                         "list by structured fields. Returns short records with a "
-                        "listing_id, newest first. Use it first to build a pool of "
+                        "listing_id, best fit first. Use it first to build a pool of "
                         "candidate roles. Combine filters to keep the pool small."),
         "parameters": {"type": "object",
                        "properties": {
