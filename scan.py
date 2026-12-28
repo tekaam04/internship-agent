@@ -33,16 +33,23 @@ WORKERS = 8
 
 
 def _scan_one(row) -> tuple:
-    """_scan_one - fetch one posting and return its posting_facts row."""
+    """_scan_one - fetch one posting and return its posting_facts row.
+
+    Never raises: any failure becomes an "error" row, so one bad posting
+    cannot stop the scan of the others.
+    """
     from tools import eligibility_sentences   # tools imports db; avoid a cycle at load time
     today = date.today().isoformat()
     try:
         job = fetch_posting(row["url"], row["company"], row["ats"])
+        deadline = job.get("deadline")
+        return (row["id"], today, "ok", json.dumps(eligibility_sentences(job["description"])),
+                str(deadline) if deadline else None, None)
     except SourceError as error:
         status = "closed" if error.status == 404 else "error"
         return (row["id"], today, status, "[]", None, str(error)[:200])
-    return (row["id"], today, "ok", json.dumps(eligibility_sentences(job["description"])),
-            job.get("deadline"), None)
+    except Exception as error:   # e.g. a board answered in a shape we don't expect
+        return (row["id"], today, "error", "[]", None, f"{type(error).__name__}: {error}"[:200])
 
 
 def scan(workers: int = WORKERS) -> Counter:

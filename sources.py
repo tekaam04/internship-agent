@@ -13,9 +13,11 @@ from __future__ import annotations
 import gzip
 import hashlib
 import html
+import http.client
 import json
 import os
 import re
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -102,21 +104,50 @@ def http_get_json(url: str, *, use_cache: bool = True, cache_only: bool = False)
     """
     path = HTTP_CACHE / f"{hashlib.sha256(url.encode()).hexdigest()}.json"
     if cache_only:
-        if not path.exists():
+        saved = _read_saved(path)
+        if saved is None:
             raise SourceError(f"{url} is not saved")
-        return json.loads(path.read_text())["body"]
-    if use_cache and path.exists():
+        return saved["body"]
+    saved = _read_saved(path) if use_cache else None
+    if saved is not None:
         age_h = (time.time() - path.stat().st_mtime) / 3600
         if age_h < CACHE_MAX_AGE_H:
-            return json.loads(path.read_text())["body"]
+            return saved["body"]
     try:
         return _fetch_and_save(url, path)
     except SourceError as error:
         # The site answered (e.g. 404: the posting was removed): that is news,
         # not an outage, so the old copy must not hide it.
-        if error.status in (None, *_TRY_LATER) and use_cache and path.exists():
+        if error.status in (None, *_TRY_LATER) and saved is not None:
             print(f"Note: using a saved copy of {url}; the site could not be reached ({error}).")
-            return json.loads(path.read_text())["body"]
+            return saved["body"]
+        raise
+
+
+def _read_saved(path: Path) -> dict | None:
+    """_read_saved - a saved response (``url`` and ``body``), or None if missing or unreadable."""
+    try:
+        saved = json.loads(path.read_text())
+    except (OSError, ValueError):   # missing, or cut short by an interrupted write
+        return None
+    return saved if isinstance(saved, dict) and "body" in saved else None
+
+
+def _write_saved(path: Path, url: str, body: object) -> None:
+    """_write_saved - save a response in one step.
+
+    The scan's threads can save and read the same Ashby board at once, so the
+    file is written under a temporary name and then renamed: a reader sees the
+    old copy or the new one, never half of one.
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    handle, name = tempfile.mkstemp(dir=path.parent, suffix=".tmp")
+    try:
+        with os.fdopen(handle, "w") as f:
+            json.dump({"url": url, "body": body}, f)
+        os.replace(name, path)
+    except BaseException:
+        Path(name).unlink(missing_ok=True)
         raise
 
 
@@ -134,8 +165,7 @@ def _fetch_and_save(url: str, path: Path | None) -> object:
                 raise
             time.sleep(wait)
     if path is not None:
-        HTTP_CACHE.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps({"url": url, "body": body}))
+        _write_saved(path, url, body)
     return body
 
 
@@ -147,9 +177,11 @@ def _request_json(url: str) -> object:
             return json.loads(response.read().decode())
     except urllib.error.HTTPError as error:
         raise SourceError(f"{url} returned HTTP {error.code}", status=error.code) from error
-    except (urllib.error.URLError, TimeoutError) as error:
+    except (OSError, http.client.HTTPException) as error:
+        # OSError covers URLError, timeouts, and a connection dropped while the
+        # answer is being read, which urllib does not wrap in URLError.
         raise SourceError(f"{url} could not be reached: {error}") from error
-    except json.JSONDecodeError as error:
+    except ValueError as error:   # not JSON, or not text
         raise SourceError(f"{url} did not return JSON") from error
 
 
