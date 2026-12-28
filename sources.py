@@ -151,18 +151,23 @@ def _write_saved(path: Path, url: str, body: object) -> None:
         raise
 
 
-def _fetch_and_save(url: str, path: Path | None) -> object:
+def _fetch_and_save(url: str, path: Path | None, *, retry_unreachable: bool = False) -> object:
     """_fetch_and_save - request a URL, save the JSON body at ``path`` (if given), and return it.
 
     A "try again later" answer is retried after each of ``_RETRY_WAITS_S``.
+    With ``retry_unreachable``, so is no usable answer at all: a timeout, a
+    dropped connection, or a body cut short.
     """
+    retried = (None, *_TRY_LATER) if retry_unreachable else _TRY_LATER
     for wait in (*_RETRY_WAITS_S, None):
         try:
             body = _request_json(url)
             break
         except SourceError as error:
-            if error.status not in _TRY_LATER or wait is None:
+            if error.status not in retried or wait is None:
                 raise
+            if retry_unreachable:
+                print(f"Note: {error}. Trying again in {wait} s.")
             time.sleep(wait)
     if path is not None:
         _write_saved(path, url, body)
@@ -205,11 +210,13 @@ def load_simplify_snapshot(date: str = DEFAULT_SNAPSHOT) -> list[dict]:
         return json.load(f)
 
 
-def save_simplify_snapshot(date: str) -> Path:
+def save_simplify_snapshot(date: str, *, retry_unreachable: bool = False) -> Path:
     """save_simplify_snapshot - download today's SimplifyJobs list and save it.
 
     Parameters:
         date (str): The folder name to save under, normally today's date.
+        retry_unreachable (bool): Also retry when the site times out or drops
+            the connection (see ``_fetch_and_save``).
 
     Returns:
         Path: The saved ``simplify_listings.json.gz`` file.
@@ -218,7 +225,7 @@ def save_simplify_snapshot(date: str) -> Path:
         Bypasses the HTTP cache so the download is current, and doesn't save
         the large list there (the snapshot folder already keeps it).
     """
-    listings = _fetch_and_save(SIMPLIFY_LIVE_URL, None)
+    listings = _fetch_and_save(SIMPLIFY_LIVE_URL, None, retry_unreachable=retry_unreachable)
     path = SNAPSHOTS / date / "simplify_listings.json.gz"
     path.parent.mkdir(parents=True, exist_ok=True)
     with gzip.open(path, "wt") as f:

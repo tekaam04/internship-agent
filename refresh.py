@@ -53,7 +53,7 @@ def _prune() -> list[str]:
 
 
 def refresh(today: str | None = None, *, index: bool = True,
-            scan_postings: bool = True) -> dict:
+            scan_postings: bool = True, retry_unreachable: bool = False) -> dict:
     """refresh - download today's list, load it, and optionally rebuild the passage index.
 
     Parameters:
@@ -62,6 +62,9 @@ def refresh(today: str | None = None, *, index: bool = True,
             eligibility sentences (scan.py). Takes a minute or two; no model.
         index (bool): Also rebuild data/index.db. Only new passages are sent to
             Gemini for embedding, so this is cheap (a fraction of a cent).
+        retry_unreachable (bool): Retry the download after a timeout or a
+            dropped connection. The command line and the 8:00 job do; a run
+            (``ensure_fresh``) does not, so being offline doesn't hold it up.
 
     Returns:
         dict: ``snapshot``, ``listings`` (rows loaded), ``scanned`` (counts
@@ -74,7 +77,7 @@ def refresh(today: str | None = None, *, index: bool = True,
         as it was.
     """
     today = today or date.today().isoformat()
-    sources.save_simplify_snapshot(today)
+    sources.save_simplify_snapshot(today, retry_unreachable=retry_unreachable)
     count = db.load_listings(today)
     scanned = None
     if scan_postings:
@@ -147,7 +150,8 @@ def main() -> None:
         print(f"Loaded list: {loaded_snapshot() or 'none'} (today is {date.today().isoformat()})")
         return
     try:
-        result = refresh(index=not args.no_index, scan_postings=not args.no_scan)
+        result = refresh(index=not args.no_index, scan_postings=not args.no_scan,
+                         retry_unreachable=True)
     except sources.SourceError as error:
         raise SystemExit(f"Refresh failed: {error}")
     print(f"Loaded {result['listings']} listings from {result['snapshot']}.")

@@ -92,7 +92,8 @@ and prints a note.
 Optional: a LaunchAgent can do the full refresh (download, scan, index) once a day, so
 the first run of the day doesn't wait for it. Runs later that day see that the loaded
 list is today's and don't refresh again. If the Mac is asleep at 8:00, it runs when the
-Mac wakes; if it is off, that day's first run refreshes as usual.
+Mac wakes; if it is off, that day's first run refreshes as usual. If the list download
+times out, it is tried up to three more times.
 
 ```bash
 scripts/daily_refresh.sh print       # show the filled-in plist, change nothing

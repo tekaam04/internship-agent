@@ -142,3 +142,60 @@ def test_log_option_appends_output_and_errors(tmp_path):
     assert done.returncode == 1 and done.stdout == done.stderr == ""
     text = log.read_text()
     assert text.startswith("earlier\n--- 20") and "out\n" in text and "failed\n" in text
+
+
+# --- retrying the list download --------------------------------------------------
+@pytest.fixture
+def flaky_site(tmp_path, monkeypatch):
+    """A site that gives ``answers`` in turn (an exception is raised), then times out."""
+    monkeypatch.setattr(sources, "SNAPSHOTS", tmp_path)
+    waits, answers = [], []
+    monkeypatch.setattr(sources.time, "sleep", waits.append)
+
+    def request(url):
+        answer = answers.pop(0) if answers else sources.SourceError("timed out")
+        if isinstance(answer, Exception):
+            raise answer
+        return answer
+    monkeypatch.setattr(sources, "_request_json", request)
+    return waits, answers
+
+
+def test_list_download_is_retried_after_a_timeout(flaky_site):
+    waits, answers = flaky_site
+    answers += [sources.SourceError("timed out"), sources.SourceError("reset"), [{"id": "a"}]]
+    sources.save_simplify_snapshot("2026-12-28", retry_unreachable=True)
+    assert sources.load_simplify_snapshot("2026-12-28") == [{"id": "a"}]
+    assert waits == list(sources._RETRY_WAITS_S[:2])
+
+
+def test_list_download_gives_up_and_saves_nothing(flaky_site, tmp_path):
+    waits, _ = flaky_site
+    with pytest.raises(sources.SourceError, match="timed out"):
+        sources.save_simplify_snapshot("2026-12-28", retry_unreachable=True)
+    assert waits == list(sources._RETRY_WAITS_S)
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_missing_list_is_not_retried(flaky_site):
+    waits, answers = flaky_site
+    answers += [sources.SourceError("gone", status=404)]
+    with pytest.raises(sources.SourceError, match="gone"):
+        sources.save_simplify_snapshot("2026-12-28", retry_unreachable=True)
+    assert waits == []
+
+
+def test_a_run_does_not_wait_when_offline(flaky_site, monkeypatch):
+    waits, _ = flaky_site
+    monkeypatch.setattr(refresh, "loaded_snapshot", lambda: "2026-10-31")
+    assert refresh.ensure_fresh() == "2026-10-31"
+    assert waits == []
+
+
+def test_the_command_retries_the_download(flaky_site, monkeypatch):
+    """The 8:00 job runs this command."""
+    waits, _ = flaky_site
+    monkeypatch.setattr(sys, "argv", ["refresh.py"])
+    with pytest.raises(SystemExit, match="Refresh failed"):
+        refresh.main()
+    assert waits == list(sources._RETRY_WAITS_S)
