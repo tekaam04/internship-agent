@@ -11,7 +11,8 @@ __pycache__/
 BUILD_GUIDE.md
 data/traces.db
 # Private explain notes (not committed)
-docs/notes/
+# (specs, plans, and explainers too)
+docs/
 data/outreach.db
 data/calendar/
 data/memory.db

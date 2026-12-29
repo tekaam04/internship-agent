@@ -1,0 +1,2017 @@
+[
+ {
+  "sentence": "(To comply with U.S. Government space technology export regulations, applicant must be a U.S. citizen, lawful permanent resident of the United States, or other protected individual as defined by 8 U.S.C. 1324b(a)(3))",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "* Ability to obtain a S//SAR level security clearance desired.",
+  "labels": []
+ },
+ {
+  "sentence": "***Applicants must be authorized to work in the U.S.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "**Must be currently authorized to work in the United States for any employer.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "*Please note that we do not provide immigration sponsorship for this position.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "*We are unable to offer any type of employment-based immigration sponsorship for this program",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "- A $150 monthly medical opt-out credit if you choose to waive Upstart’s health plan",
+  "labels": []
+ },
+ {
+  "sentence": "- A US Citizen or permanent resident",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- Ability to lawfully access information and technology that is subject to US export controls",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "- Ability to maintain or obtain Government Security Clearance.",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- Ability to provide proof of legal right to work in the United States",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "- Able to work without visa sponsorship now and in the future",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "- Active U.S. government security clearance.",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- Active US Security clearance, or eligibility and willingness to obtain a US Security clearance prior to start of internship.",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- Active US Security clearance, or eligibility and willingness to obtain a US Security clearance, is beneficial but not required.",
+  "labels": []
+ },
+ {
+  "sentence": "- Active US Security clearance, or eligibility and willingness to obtain a US Security clearance.",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- Active or current security clearance",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- Any offer of employment will be contingent upon verification of your identity and authorization to work in the United States, as required by law",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "- Applicant for this intern position must be a (i) U.S. citizen or national, (ii) U.S. lawful permanent resident (e.g., green card holder), (iii) Refugee under 8 U.S.C. § 1157, or (iv) Asylee under 8 U.S.C. § 1158.",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- Applicants must be currently authorized to work in the United States on a full-time basis.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "- Applicants must hold an independent, valid right to work in the UK at the time of application.",
+  "labels": []
+ },
+ {
+  "sentence": "- Are able to obtain work authorization in the United States in 2027.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "- Are authorized to work for any employer in the United States.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "- Authorisation to work in the United States for the duration of the internship",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "- Authorization to work in the US (unable to sponsor current or future work authorization for this position)",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "- Authorization to work in the United Kingdom",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "- Authorization to work in the United States",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "- Authorization to work in the United States is required.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "- Authorized to work in the U.S. now and in the future",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "- Authorized to work in the US",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "- Authorized to work in the United States",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "- Based in London with right to work in the UK (no visa sponsorship available) happy to work hybrid 3 x per week in the London office",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "- Basic AI/ML skills including; Python libraries (NumPy, Pandas, TensorFlow, or PyTorch), Exposure to working with large language models (LLMs) and Retrieval-Augmented, Generation (RAG) techniques, Data preprocessing and analysis (cleaning, transforming, visualizing), Understanding of ML algorithms (regression, classification, clustering), Understanding of Model training and evaluation (accuracy, precision, recall, F1-score)",
+  "labels": []
+ },
+ {
+  "sentence": "- Candidates must be legally authorized to work in the United States for the duration of the program.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "- Candidates requiring visa sponsorship are welcome to apply",
+  "labels": [
+   "offers_sponsorship"
+  ]
+ },
+ {
+  "sentence": "- Close the Loop: Design and execute high-quality post-training runs (CPT, SFT, RL) to deliver frontier performance on open-source models using curated, high-signal data.",
+  "labels": []
+ },
+ {
+  "sentence": "- Continuing work: Potential to continue part time during the school year for strong performers, subject to business need and work authorization",
+  "labels": []
+ },
+ {
+  "sentence": "- Currently pursuing a Master’s degree in Computer Science, Data Science, Software Engineering, or related field OR recently completed a Master’s degree in Computer Science or a related field and eligible to work in the U.S. under Optional Practical Training (OPT)",
+  "labels": [
+   "mentions_cpt_opt"
+  ]
+ },
+ {
+  "sentence": "- Due to Contractual requirements, must be a U.S. Person. defined as, U.S. citizen permanent resident or green card holder, workers granted asylum or refugee status",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- Due to federal regulations (e.g., ITAR/EAR), applicants must be U.S. citizens or lawful permanent residents (e.g., current Green Card holders)",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- Eligibility for a TS/SCI security clearance (U.S. citizenship required.)",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- Eligibility to obtain and maintain a U.S. government security clearance.",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- Eligibility to study at the University of Cambridge (international students welcome; English language requirements apply).",
+  "labels": []
+ },
+ {
+  "sentence": "- Eligibility: You must be authorized to work in the US.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "- Eligible and able to obtain and maintain a government clearance",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- Eligible to obtain security clearance",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- Eligible to work in the U.S.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "- Eligible to work in the United States for any employer without future sponsorship",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "- Employer and employee Central Provident Fund contributions in accordance with the CPF Act (for Singapore Citizens and Permanent Residents)",
+  "labels": []
+ },
+ {
+  "sentence": "- Employment Authorization: You must hold an existing right to work in your given location for the full duration of the internship - visa sponsorship or support is unavailable for this role",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "- Export Control Requirement: To conform to U.S. Government space technology export regulations, including the International Traffic in Arms Regulations (ITAR), applicants must be a U.S. citizen, lawful permanent resident of the U.S., protected individual as defined by 8 U.S.C. 1324b(a)(3), or eligible to obtain the required authorizations from the U.S. Department of State.",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- Exposure to instrument-control protocols or libraries such as SCPI, VISA, REST, or gRPC.",
+  "labels": []
+ },
+ {
+  "sentence": "- For USG: An active U.S. security clearance, or eligibility and willingness to obtain one, is required",
+  "labels": [
+   "unclear"
+  ]
+ },
+ {
+  "sentence": "- For all other roles: An active U.S. security clearance, or eligibility and willingness to obtain one, is a plus but not required",
+  "labels": []
+ },
+ {
+  "sentence": "- Fully authorized to work in the U.S. now and in the future",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "- If you intend to work under Curricular Practical Training (CPT), Optional Practical Training (OPT) or another form of student employment authorization, you are responsible for obtaining the necessary approval before your start date",
+  "labels": [
+   "mentions_cpt_opt"
+  ]
+ },
+ {
+  "sentence": "- In accordance with Department of Defense requirements, applicants for this role must be a U.S. citizen, national, or resident pursuant to 8 U.S.C. 1101(a)(20) and 8 U.S.C. 1324b(a)(3).",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- Interns must be authorized to work in the United States for any employer",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "- Is authorized to work in the United States.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "- Legal authorization to work in the U.S. is required on the first day of employment including F-1 students using CPT, OPT or STEM",
+  "labels": [
+   "mentions_cpt_opt",
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "- Legal eligibility to work in the United States.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "- Legally authorized to do an internship in the United States for either 3 months or 6 months.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "- Many opt-in culture events across our diverse community",
+  "labels": []
+ },
+ {
+  "sentence": "- Must be a U.S. Person due to required access to U.S. export-controlled information or facilities; U.S. clearance eligibility may be required depending on program.",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- Must be a U.S. citizen or national, U.S. permanent resident (current Green Card holder), or lawfully admitted into the U.S. as a refugee or granted asylum.",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- Must be a U.S. citizen or permanent resident",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- Must be a U.S. citizen.",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- Must be a US Person due to the nature of the work",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- Must be a US person (citizen, permanent resident, asylee or refugee)",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- Must be authorized to work in the U.S. for the duration of the internship",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "- Must be legally authorized to work in the United States without sponsorship",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "- Must be legally authorized to work in the United States without the need for employment sponsorship, now or at any time in the future",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "- Must be legally eligible to work in the US on an ongoing basis.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "- Must have and maintain US work authorization.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "- Must meet applicable U.S. Government contract eligibility requirements, including any citizenship or security clearance requirements associated with assigned work.",
+  "labels": [
+   "unclear"
+  ]
+ },
+ {
+  "sentence": "- Must obtain work authorization in U.S. at the time of hire and maintain ongoing work authorization during employment.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "- Must secure work authorization in the United States and maintain ongoing work authorization beginning at the time of hire through the entirety of employment",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "- Opt in 5% employer contribution pension",
+  "labels": []
+ },
+ {
+  "sentence": "- Our pay is competitive, and visa sponsorship is available.",
+  "labels": [
+   "offers_sponsorship"
+  ]
+ },
+ {
+  "sentence": "- Please note we are unable to host international students",
+  "labels": [
+   "no_international_students"
+  ]
+ },
+ {
+  "sentence": "- Please note, Trillium will not sponsor applicants for work visas",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "- Relocation – you're ready to work onsite in San Francisco (we support visa)",
+  "labels": [
+   "offers_sponsorship"
+  ]
+ },
+ {
+  "sentence": "- Right to work in the UK",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "- Security clearance or the ability to obtain a clearance.",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- Sponsorship: Unfortunately, we are unable to sponsor new H1B employment visas at this time.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "- The right to work in the UK (we can't sponsor visas)",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "- This position is not eligible for visa sponsorship.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "- This position may require access to information, technology, software, or hardware that is subject to U.S. export control laws and regulations.",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "- This position requires access to information and technology subject to U.S. export controls (including DOE 10 CFR Part 810 and NRC requirements).",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "- To conform to U.S. Government export regulations, applicant must be a (i) U.S. citizen or national, (ii) U.S. lawful, permanent resident (aka green card holder).",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- To opt out of AI-assisted review of your application, please click the “Learn More” at the end of the application form below and follow the instructions before submitting your application.",
+  "labels": []
+ },
+ {
+  "sentence": "- U.S. Citizenship required",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- U.S. DoD Secret clearance is preferred, with the ability to obtain and maintain Top Secret, SCI, and/or SAP-level access (U.S. citizenship required).",
+  "labels": [
+   "unclear"
+  ]
+ },
+ {
+  "sentence": "- U.S. Person Required",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- U.S. Person eligible to work on Rivet’s programs and technology.",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- U.S. Person status is required as this position needs to access export-controlled data",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- U.S. Person status required (due to ITAR regulations)",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- U.S. citizenship is required.",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- U.S. permanent residency required",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- U.S. person required (ITAR).",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- US Citizen",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- US Citizen or permanent resident",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- US Citizen with the ability to obtain and maintain required security clearance up to Top Secret",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- US Citizenship or Green Card",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- US Citizenship or Green Card (This is a legal requirement; no exceptions)",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- US Person due to the nature of our work",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- US citizenship required; this role supports work subject to US government contract obligations and export control regulations (ITAR/EAR)",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- Visa Sponsorship",
+  "labels": [
+   "offers_sponsorship"
+  ]
+ },
+ {
+  "sentence": "- Visa Sponsorship - We know what it takes to make top talent thrive here.",
+  "labels": []
+ },
+ {
+  "sentence": "- Visa Sponsorship: Lucid may but is not obligated to sponsor foreign national employees requiring company sponsorship for U.S employment authorization.",
+  "labels": [
+   "unclear"
+  ]
+ },
+ {
+  "sentence": "- Visa sponsorship for eligible candidates",
+  "labels": [
+   "offers_sponsorship"
+  ]
+ },
+ {
+  "sentence": "- Visa sponsorship: H-1B and OPT/CPT support available, with immigration counsel.",
+  "labels": [
+   "offers_sponsorship",
+   "mentions_cpt_opt"
+  ]
+ },
+ {
+  "sentence": "- We do sponsor and take over sponsorship of employment visas for this role.",
+  "labels": [
+   "offers_sponsorship"
+  ]
+ },
+ {
+  "sentence": "- We sponsor US visas",
+  "labels": [
+   "offers_sponsorship"
+  ]
+ },
+ {
+  "sentence": "- We strongly encourage applications from U.S. veterans and candidates eligible for employment preference under applicable laws.",
+  "labels": []
+ },
+ {
+  "sentence": "- Work authorization: Applicants must be legally authorized to work in the US on an ongoing basis.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "- Work authorization: Must be authorized to work in the U.S. for the duration of the internship",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "- Work authorization: This internship is open to students who are legally authorized to work in the United States for the duration of the internship, including through CPT or OPT.",
+  "labels": [
+   "mentions_cpt_opt"
+  ]
+ },
+ {
+  "sentence": "- You hold a permanent right to work in the UK.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "- You must be eligible for a security clearance",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "- You must be legally authorized to work in the United States for the duration of the internship",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "- You’re authorised to work in the UK for the duration of the internship.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "- be a Canadian citizen, permanent resident, or person granted refugee protection in Canada;",
+  "labels": []
+ },
+ {
+  "sentence": "- be legally entitled to work in Canada.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "A drug screen and authorization to work in the U.S. indefinitely are preconditions of employment.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "ASI works with export controlled technology and restricted U.S. Government data, including on contracts mandating U.S. immigration status and location restrictions for performing personnel.",
+  "labels": [
+   "unclear"
+  ]
+ },
+ {
+  "sentence": "Accordingly, to be hired for this position, you must be a U.S. person since it is current company policy not to pursue export control authorizations for any employee position.",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "Additionally, our employees are exposed to and have access to certain export-controlled items.",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "All applicants are asked to provide documentation that legally establishes status as a U.S. person or non-U.S. person (and nationalities in the case of a non-U.S. person).",
+  "labels": []
+ },
+ {
+  "sentence": "All employment offers are contingent upon successful completion of employment authorization verification and applicable background checks, in accordance with local laws and company policies.",
+  "labels": []
+ },
+ {
+  "sentence": "All offers of employment are contingent upon an individual’s ability to secure and maintain the legal right to work at the company and in the specified work location, if applicable.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "An offer of employment will be contingent upon the applicant’s capacity to perform in compliance with U.S. export control laws.",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "Any job offer made will be contingent upon the applicant’s capacity to serve in compliance with U.S. export controls.",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "Any offer of employment will be contingent on the need for compliance with such Export Control Laws.",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "Any required employment authorization must be in place before employment begins.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "Apex's work is governed by U.S. export control laws, including the International Traffic in Arms Regulations (ITAR) and the Export Administration Regulations (EAR).",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "Applicants must already have the right to work in the UK for the full duration of the programme, without requiring visa sponsorship.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "Applicants must already possess work authorization in the country the job is located.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "Applicants must be authorized to work for any employer in the U.S.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "Applicants must be authorized to work in the U.S. to be considered for this position.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "Applicants must be authorized to work in the United States.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "Applicants must be eligible for employment in the United States and willing to work onsite at our HQ office in Palo Alto, CA.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "Applicants must be legally authorized to work in the United States for any employer without requiring current or future visa sponsorship (for example, employment-based visas such as H-1B, F-1/OPT, or similar), and must be authorized to begin work in the U.S. on their first day of employment.",
+  "labels": [
+   "no_sponsorship",
+   "mentions_cpt_opt"
+  ]
+ },
+ {
+  "sentence": "Applicants must be legally authorized to work in the United States.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "Applicants must be legally authorized to work in the posting location for the duration of the internship.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "Applicants must be legally eligible to work in the United States to be considered.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "Applicants must be permanently authorized to work in the US.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "Applicants must have legal authorization to work in the United States now and in the future.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "Applicants must have, and maintain, the right to work in the United Kingdom from the first day of employment.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "Applications will close on January 4th, 2027, and the successful candidate must have the right to work in the UK by the start of the placement.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "As a result, applicants must be based in the city associated with the role and have the full right to work in the relevant country for the duration of the internship.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "As such, US person status (including US citizens, U.S. permanent residents, individuals granted U.S. asylum status, or individuals admitted in U.S. refugee status) is a required qualification for this position.",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "As such, this position may be contingent upon Stack AV verifying a candidate’s residence, U.S. person status, and/or citizenship status.",
+  "labels": []
+ },
+ {
+  "sentence": "As the position offered will have direct and/or indirect access to information, systems, or technologies subject to these laws, the offer may be contingent upon your citizenship/permanent residency status or ability to obtain prior license approval from the U.S. Commerce Department or applicable federal agency.",
+  "labels": []
+ },
+ {
+  "sentence": "At this time, Appian will not sponsor a new applicant for employment authorization for this position.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "At this time, we are not sponsoring or providing assistance with obtaining work authorization.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "Authorized to work in Canada and available for 4 or more months.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "Bayesian Health does not provide visa sponsorship for this position.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "Because our employees are provided access to export-controlled items, our policy is to only hire “U.S. persons” who are permitted to have access to our technology without an export license.",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "CPT & Pre-Opt candidates invited to apply.",
+  "labels": [
+   "mentions_cpt_opt"
+  ]
+ },
+ {
+  "sentence": "Candidates for this role must be able to access technical data without a requirement for an export license.",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "Candidates must be a U.S. citizen, lawful permanent resident, protected individual as defined by 8 U.S.C. 1324b(a)(3), or eligible to obtain the required authorizations from the U.S. Department of State.",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "Candidates must be authorized to work in the U.S.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "Candidates must be authorized to work in the United States for the duration of the internship.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "Candidates must be authorized to work in the United States without sponsorship both now or in the future.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "Candidates must be authorized to work in the United States without the need for current or future company sponsorship.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "Candidates must have the authority to work in the US on a permanent basis, without requiring sponsorship.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "Candidates of any nationality or visa status may be considered when the internship can be employed legally.",
+  "labels": [
+   "unclear"
+  ]
+ },
+ {
+  "sentence": "Candidates requiring visa sponsorship, either now or in the future, are not eligible for hire.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "Candidates selected for an internship must have valid U.S. work authorization for the full duration of the internship.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "Candidates should have capacity to comply with the federally mandated requirements of U.S. export control laws.",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "Certain positions at The Nuclear Company may involve access to information and technology subject to export controls under U.S. law.",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "Certain roles may require U.S. Person status, security clearance eligibility, or other requirements imposed by law or government contract.",
+  "labels": [
+   "unclear"
+  ]
+ },
+ {
+  "sentence": "Clearance Requirements:",
+  "labels": []
+ },
+ {
+  "sentence": "Compeer is unable to sponsor or take over sponsorship of an employment visa at this time.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "Compliance with these export controls may result in The Nuclear Company limiting its consideration of certain applicants.",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "Delivered as a SaaS product, Acceldata's solutions have been embraced by global customers, such as HPE, HSBC, Visa, Freddie Mac, Manulife, Workday, Oracle, PubMatic, PhonePe (Walmart), Hersheys, Dun & Bradstreet, and many more.",
+  "labels": []
+ },
+ {
+  "sentence": "Depending on project requirements, the experience may also include the opportunity to pursue a U.S. Government security clearance in support of DSA’s customer portfolio.",
+  "labels": []
+ },
+ {
+  "sentence": "DoorDash does not support students on J-1 visas at this time.",
+  "labels": [
+   "mentions_cpt_opt"
+  ]
+ },
+ {
+  "sentence": "DoorDash does not support students on J-1 visas for internships at this time.",
+  "labels": [
+   "mentions_cpt_opt"
+  ]
+ },
+ {
+  "sentence": "Due to U.S. export laws, including those codified in the U.S. Export Administration Regulations (EAR), the Company is required to ensure compliance with these laws when transferring technology to nationals of certain countries (such as EAR Country Groups D:1, E1, and E2).",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "Due to contractual requirements, only U.S. citizens will be considered for this position.",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "Due to government program requirements, candidates must be authorized to work in the United States.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "Due to the technical nature of the role, we opt for applicants with strong mathematical, statistical, or computing skills e.g., Mathematics, Computer Science, Economics/Econometrics, Engineering or Physics from a reputable university.",
+  "labels": []
+ },
+ {
+  "sentence": "EAR/ITAR Requirements",
+  "labels": []
+ },
+ {
+  "sentence": "Echodyne’s technology is export controlled by the U.S. Government and we must evaluate an applicant’s eligibility to handle export-controlled information or obtain required Government authorizations.",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "Eligible to work in the United States",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "Employer does not sponsor applicants for employment visa status (e.g. H-1B visa status).",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "Export Control",
+  "labels": []
+ },
+ {
+  "sentence": "Export Control Analysis: This position involves access to technology that is subject to U.S. export controls.",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "Export Control Requirements",
+  "labels": []
+ },
+ {
+  "sentence": "Export control requirement: This position requires access to technical data subject to the International Traffic in Arms Regulations (ITAR).",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "Export control restrictions based upon applicable laws and regulations would prohibit candidates who are nationals of certain embargoed countries from working in this position without Cirrus Logic first obtaining an export license.",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "F-1 students are eligible if they are using Curricular Practical Training (CPT).",
+  "labels": [
+   "mentions_cpt_opt"
+  ]
+ },
+ {
+  "sentence": "F-1 students on CPT or OPT are welcome.",
+  "labels": [
+   "mentions_cpt_opt"
+  ]
+ },
+ {
+  "sentence": "For US based roles only, please note the Company may not be able to employ candidates for this role who have United States work authorization related to certain U.S. visa categories, or support future H-1B sponsorship at this time.",
+  "labels": [
+   "unclear"
+  ]
+ },
+ {
+  "sentence": "For candidates requiring visa sponsorship or additional immigration/right-to-work processing assistance, we encourage you to apply by end of March to allow sufficient time to complete the visa application and/or complete necessary checks before the internship start date.",
+  "labels": [
+   "unclear"
+  ]
+ },
+ {
+  "sentence": "For more information on these Regulations, click here ITAR Regulations.",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "For purposes of transparency, U.S. Citizenship may be required for some positions with a government clearance and certain other restricted positions.",
+  "labels": [
+   "unclear"
+  ]
+ },
+ {
+  "sentence": "For this role, applicants must be currently legally authorized to work in the United States on a full-time basis.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "H-1B sponsorship available; OPT/CPT candidates welcome.",
+  "labels": [
+   "offers_sponsorship",
+   "mentions_cpt_opt"
+  ]
+ },
+ {
+  "sentence": "However, we are not able to sponsor visas or take over sponsorship at this time.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "However, we can support H1B transfers and OPT.",
+  "labels": [
+   "mentions_cpt_opt"
+  ]
+ },
+ {
+  "sentence": "ITAR Compliance:",
+  "labels": []
+ },
+ {
+  "sentence": "ITAR REQUIREMENT",
+  "labels": []
+ },
+ {
+  "sentence": "ITAR Requirements",
+  "labels": []
+ },
+ {
+  "sentence": "ITAR Requirements To conform to U.S. Government space technology export regulations, including the International Traffic in Arms Regulations (ITAR) you must be a U.S. citizen, lawful permanent resident of the U.S., protected individual as defined by 8 U.S.C. 1324b(a)(3), or eligible to obtain the required authorizations from the U.S. Department of State.",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "ITAR/EAR Requirements",
+  "labels": []
+ },
+ {
+  "sentence": "If Stack AV determines that a candidate’s residence, U.S. person status, and/or citizenship status will require a license, prohibit the candidate from working in this position, or otherwise be subject to national security-related restrictions, Stack AV expressly reserves the right to either consider the candidate for a different position that is not subject to such restrictions, on whatever terms and conditions Stack AV shall establish in its sole discretion, or, in the alternative, decline to move forward with the candidate’s application.",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "If an intern is later considered for a full-time position, any need for future immigration sponsorship will be evaluated separately under Illumio’s immigration policy and the requirements of the position.",
+  "labels": []
+ },
+ {
+  "sentence": "If an interview will be recorded, you will be notified in advance and may opt out at any time with no impact on your candidacy.",
+  "labels": []
+ },
+ {
+  "sentence": "If employment is not possible due to U.S. export laws, any offer of employment will be rescinded.",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "If the position is so designated, your employment in the role may be contingent upon your ability to obtain and maintain the required U.S. Government security clearance or other government authorization, and to satisfy any citizenship or other eligibility requirements imposed by applicable law, regulation, executive order, or government contract requirements.",
+  "labels": [
+   "unclear"
+  ]
+ },
+ {
+  "sentence": "If this role is based in the United States, it requires access to export-controlled information or items that require “U.S. Person” status.",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "If we make you an offer, we will make every reasonable effort to get you a visa.",
+  "labels": []
+ },
+ {
+  "sentence": "Illumio does not provide immigration sponsorship for internship positions; however, candidates who are independently eligible for employment authorization, including eligible F-1 students who obtain appropriate CPT or OPT authorization, may be considered.",
+  "labels": [
+   "no_sponsorship",
+   "mentions_cpt_opt"
+  ]
+ },
+ {
+  "sentence": "In order to comply with the export regulations of the United States Government, it is required that the applicant must fall under one of the following categories: (i) U.S. citizen or national, (ii) U.S. lawful permanent resident (i.e. current green card holder), (iii) Refugee under 8 U.S.C. § 1157, or (iv) Asylee under 8 U.S.C. § 1158.",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "International students are not eligible for SWPP-funded placements.",
+  "labels": [
+   "no_international_students"
+  ]
+ },
+ {
+  "sentence": "Interns will be expected to follow applicable confidentiality, information-security, and export-control requirements.",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "KBRA does not provide immigration-related sponsorship for this role.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "Location & work authorization: This internship is available only in France or the UK.",
+  "labels": []
+ },
+ {
+  "sentence": "Location, visa sponsorship & benefits",
+  "labels": []
+ },
+ {
+  "sentence": "Must be authorized to work for any employer in the United States.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "Must be authorized to work in the United States.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "Opt-In Again: To resume receiving messages, reply START or YES.",
+  "labels": []
+ },
+ {
+  "sentence": "Opt-Out: You can cancel this service at any time by replying STOP.",
+  "labels": []
+ },
+ {
+  "sentence": "Originally backed by a U.S. National Science Foundation SBIR Award, we’ve bootstrapped to a live product now deployed in multiple countries and are scaling aggressively.",
+  "labels": []
+ },
+ {
+  "sentence": "Other: Must have US work authorization or ability to use OPT during the time of your internship.",
+  "labels": [
+   "mentions_cpt_opt",
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "Pay is competitive, and visa sponsorship is available.",
+  "labels": [
+   "offers_sponsorship"
+  ]
+ },
+ {
+  "sentence": "Phaidra only hires individuals who are legally authorized to work in the specified location(s) above.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "Please Note: Pursuant to its business activities and use of technology, Stack AV complies with all applicable U.S. national security laws, regulations, and administrative requirements, which can restrict Stack AV’s ability to employ certain persons in certain positions pursuant to a range of national security-related requirements.",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "Please Note: To conform with the United States Government Space Technology Export Regulations, the applicant must be a U.S. citizen, lawful permanent resident of the U.S., conditional resident, asylee or refugee (protected individuals as defined by 8 U.S.C. 1324b(a)(3)), or eligible to obtain the required authorizations from the U.S. Department of State.",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "Please apply only if you have ongoing, permanent authorization to work in the United States without the need for current or future visa sponsorship.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "Please apply only if you have the required work authorization to complete the internship in the relevant country for its full duration.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "Please confirm eligibility with your school's international student office, and indicate your expected graduation date (month/year) in your application.",
+  "labels": []
+ },
+ {
+  "sentence": "Please note that ParetoHealth does not provide employment visa sponsorship for this position.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "Please note that all applicants must be authorized to work in the United States for any employer as we are unable to sponsor work visas or permits (e.g. F-1 OPT, H1-B) at this time.",
+  "labels": [
+   "no_sponsorship",
+   "mentions_cpt_opt"
+  ]
+ },
+ {
+  "sentence": "Please note that any offer of employment may be conditioned on your authorization to receive software or technology controlled under these U.S. export laws without sponsorship for an export license.",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "Please note that immigration sponsorship is not offered for this specific opening.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "Please note that visa sponsorship is not available for this role.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "Please note that we are unable to provide visa sponsorship for this specific software engineering position.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "Please note that we do not offer visa sponsorship for this position",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "Please note, if you apply to multiple roles at Braze, you will need to opt out in relation to each application.",
+  "labels": []
+ },
+ {
+  "sentence": "Please note: HPR currently does not currently provide employment sponsorship",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "Qualified Applicants must be legally authorized for employment in the United States.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "Qualified Applicants will not require employer sponsored work authorization now or in the future for employment in the United States.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "Relocation assistance is provided for those willing to relocate including visa sponsorship where applicable.",
+  "labels": [
+   "unclear"
+  ]
+ },
+ {
+  "sentence": "Right To Work In The US",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "SPONSORSHIP SUPPORT",
+  "labels": []
+ },
+ {
+  "sentence": "Should an interview involve use of AI interview technologies, the candidate will receive notification and have the ability to opt out both in advance and/or real-time.",
+  "labels": []
+ },
+ {
+  "sentence": "Some applicants may have a legal right to opt-out of the use of AI as part of our interview process.",
+  "labels": []
+ },
+ {
+  "sentence": "Sponsorship",
+  "labels": []
+ },
+ {
+  "sentence": "Sponsorship eligibility is assessed on an individual basis and is not guaranteed for any role or candidate.",
+  "labels": []
+ },
+ {
+  "sentence": "Sponsorship is available for this position and other select roles",
+  "labels": [
+   "offers_sponsorship"
+  ]
+ },
+ {
+  "sentence": "Stand does not sponsor new work visas.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "Syntax is unable to provide employer-sponsored work authorization for this internship.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "TerraPower must evaluate applicants who are foreign nationals (other than asylees, refugees, or lawful permanent residents) in accordance with U.S. Government export control requirements.",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "TerraPower’s technology is controlled for export by various agencies of the U.S. Government.",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "The Company may, for legitimate business reasons, decline to pursue any export licensing process.",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "The person hired will have access to information and items subject to U.S. export controls, and therefore, must either be a “U.S. person” as defined by 22 C.F.R. § 120.62 or otherwise eligible for deemed export licensing.",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "Therefore, we will ask you as part of the application process to identify whether you are a U.S. Citizen or green card holder, or have asylum/refugee status in the U.S.",
+  "labels": []
+ },
+ {
+  "sentence": "These checks will include nationality checks as it is a requirement of this position that you be eligible to access equipment and data regulated by the United States' International Traffic in Arms Regulations.",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "This employer will not sponsor applicants for work visas for this position (ex: H-1B, F-1/CPT/OPT, O-1, E-3, TN, J, etc.).",
+  "labels": [
+   "no_sponsorship",
+   "mentions_cpt_opt"
+  ]
+ },
+ {
+  "sentence": "This includes direct company sponsorship, entry of KBRA as the immigration employer of record on a government form, and any work authorization requiring a written submission or other immigration support from the company (e.g., H-1B, OPT, STEM OPT, CPT, TN, J-1, etc.)",
+  "labels": [
+   "mentions_cpt_opt"
+  ]
+ },
+ {
+  "sentence": "This job is available in various departments within our company; to conform to US export control regulations, some of these roles may require candidates to be eligible for any required authorizations from the US government.",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "This offer of employment is contingent upon the applicant being eligible to access U.S. export-controlled technology.",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "This position is ineligible for visa sponsorship.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "This position is not eligible for immigration sponsorship.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "This position is open to candidates who are legally authorized to work in the United States.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "This position is subject to U.S. Government space technology export regulations, including the International Traffic in Arms Regulations (ITAR).",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "This position may also involve working with software and technologies subject to U.S. export control regulations.",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "This position may require access to information protected under U.S. export control laws, including the U.S. Export Administration Regulations.",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "This position requires access to export controlled information.",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "This position requires access to export-controlled information, and as such, employment (or hiring of a contractor) is contingent upon the candidate’s ability to access all applicable export-controlled information without additional export licensing being required by the Bureau of Industry and Security and/or the Directorate of Defense Trade Controls.",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "This position requires access to information protected under US export control laws, including the International Traffic in Arms Regulations and/or the Export Administration Regulations.",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "This position requires access to information that is subject to U.S. export controls.",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "This position requires access to technical data controlled under the International Traffic in Arms Regulations.",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "This role does not offer visa sponsorship.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "This role is not eligible for sponsorship or transfer of visa sponsorship at this time.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "This role is not open to visa sponsorship or transfer of visa sponsorship including those on OPT and STEM-EXT OPT, nor is it available to work corp-to-corp.",
+  "labels": [
+   "no_sponsorship",
+   "mentions_cpt_opt"
+  ]
+ },
+ {
+  "sentence": "This role requires compliance with U.S. laws concerning the export of controlled or protected technologies or information (collectively, “Export Control Laws\").",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "To be considered for this role, you must be legally authorized to work in the United States and not require sponsorship for employment now or in the future.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "To be eligible for consideration, applicants must have the right to work in the United States for the full duration of the internship and be available to commence their four-month internship on-site from Q1 2027.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "To be eligible for consideration, applicants must have the right to work in the United States for the full duration of the internship and be available to commence their six-month internship on-site in Houston from June 15, 2027.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "To be eligible for this role, applicants must either (1) qualify as a U.S. Person, meaning a U.S. citizen or national, a lawful permanent resident (green card holder), a refugee admitted under 8 U.S.C. § 1157, or an individual granted asylum under 8 U.S.C. § 1158, or (2) be able to obtain the required export authorizations from the U.S. Department of State, the U.S. Department of Commerce, or another applicable U.S. government agency.",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "To comply with ITAR, applicants must be U.S. persons: U.S. citizens, U.S. lawful permanent residents (green card holders), or individuals granted asylum or refugee status in the United States.",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "To comply with these requirements, applicants must qualify as a US Person.",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "To conform to U.S. Government export regulations applicable to that information, applicant must either be (A) a U.S. person, defined as a (i) U.S. citizen or national, (ii) U.S. lawful, permanent resident (green card holder), (iii) refugee under 8 U.S.C. § 1157, or (iv) asylee under 8 U.S.C. § 1158, (B) eligible to access the export controlled information without a required export authorization, or (C) eligible and reasonably likely to obtain the required export authorization from the applicable U.S. government agency.",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "To conform to U.S. Government export regulations, applicant must be a (i) U.S. citizen or national, (ii) U.S. lawful, permanent resident (aka green card holder), (iii) Refugee under 8 U.S.C. § 1157, or (iv) Asylee under 8 U.S.C. § 1158, or be eligible to obtain the required authorizations from the U.S. Department of State.",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "To conform to U.S. Government export regulations, including the International Traffic in Arms Regulations (ITAR) you must be a U.S. citizen or national, lawful permanent resident, protected individual as defined by 8 U.S.C. 1324b(a)(3), or eligible to obtain the required authorizations from the U.S. Department of State.",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "To conform to U.S. Government space technology export regulations, including the International Traffic in Arms Regulations (ITAR) you must be a U.S. citizen, lawful permanent resident of the U.S., protected individual as defined by 8 U.S.C. 1324b(a)(3), or eligible to obtain the required authorizations from the U.S. Department of State.",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "To conform to U.S. Government space technology export regulations, including the International Traffic in Arms Regulations (ITAR), Rocket Lab Employees must be a U.S. citizen, lawful U.S. permanent resident (i.e., current Green Card holder), or lawfully admitted into the U.S. as a refugee or granted asylum, or be eligible to obtain the required authorizations from the U.S. Department of State and/or the U.S. Department of Commerce, as applicable.",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "To facilitate TerraPower’s export control reviews, you will be asked as part of the application process to identify whether you are a U.S. Citizen or national, asylee, refugee, or lawful permanent resident of the United States.",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "To opt out of AI-assisted review of your application, please click the “Learn More” button below and follow the instructions before submitting your application.",
+  "labels": []
+ },
+ {
+  "sentence": "U.S. Citizenship, Lawful Permanent Residency, or Refugee/Asylee Status Required",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "U.S. EXPORT CONTROL COMPLIANCE STATUS",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "U.S. Person Requirement",
+  "labels": []
+ },
+ {
+  "sentence": "U.S. Person status (U.S. citizen or lawful permanent resident) is required, and TNC does not provide visa sponsorship for these roles",
+  "labels": [
+   "no_sponsorship",
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "U.S. persons include U.S. citizens, U.S. nationals, lawful permanent residents, refugees under 8 U.S.C. § 1157, and asylees under 8 U.S.C. § 1158.",
+  "labels": []
+ },
+ {
+  "sentence": "US Citizenship may be required for certain project assignments involving security clearance.",
+  "labels": [
+   "unclear"
+  ]
+ },
+ {
+  "sentence": "US persons include U.S. citizens, U.S. nationals, lawful permanent residents (green card holders), and asylees and refugees with such status granted, not pending.",
+  "labels": []
+ },
+ {
+  "sentence": "Under U.S. export control law, U.S. persons may access this data without a government export control authorization.",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "Under these Regulations, you may be ineligible for this role if you do not hold citizenship of Australia, Japan, New Zealand, Switzerland, the European Union, or a country that is part of NATO, or if you hold ineligible dual citizenship or nationality.",
+  "labels": []
+ },
+ {
+  "sentence": "Under these regulations, it may be necessary for Stack AV to obtain a U.S. government export license prior to releasing its technologies to certain persons.",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "Unfortunately, we are unable to consider candidates on a student visa.",
+  "labels": [
+   "no_international_students"
+  ]
+ },
+ {
+  "sentence": "Upon hire, you will be required to provide documentation verifying your status as a U.S. Citizen, a lawful permanent resident, or a protected individual under 8 U.S.C. 1324b(a)(3).",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "Varda, like all employers, must ensure that its employees working in the United States are lawfully authorized to work in the U.S.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "Variable based on permanent residency location",
+  "labels": []
+ },
+ {
+  "sentence": "Veeva does not provide sponsorship for employment visa status (e.g., H-1B, OPT, or TN status) for this employment position.",
+  "labels": [
+   "no_sponsorship",
+   "mentions_cpt_opt"
+  ]
+ },
+ {
+  "sentence": "Visa Sponsorship: Visa sponsorship (including H-1B and other employment-based visa categories) may be available for this position depending on business considerations and the role's requirements.",
+  "labels": [
+   "unclear"
+  ]
+ },
+ {
+  "sentence": "Visa sponsorship is not available at this time.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "Visa sponsorship is not available for this posting",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "Visa sponsorship is not available for this role.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "We are also committed to ensuring compliance with all applicable fair employment practice laws regarding citizenship and immigration status.",
+  "labels": []
+ },
+ {
+  "sentence": "We are interested in every qualified candidate who is eligible to work in the United States.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "We are not able to provide visa sponsorship for this internship or for future full-time employment requiring employer sponsorship.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "We are not able to provide visa sponsorship for this role.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "We are not able to sponsor or transfer employment visas or work authorization, including CPT/OPT.***",
+  "labels": [
+   "no_sponsorship",
+   "mentions_cpt_opt"
+  ]
+ },
+ {
+  "sentence": "We are unable to consider applicants who require sponsorship now or in the future to work in the UK.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "We are unable to provide visa sponsorship for this position.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "We are unable to provide visa sponsorship or transfer.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "We are unable to sponsor an employment visa for this role",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "We are unable to sponsor or obtain export licenses for this role.",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "We are unable to sponsor or take over sponsorship of an employment Visa at this time.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "We are unable to sponsor work visas for our Early Careers opportunities.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "We can also accommodate different periods of time and sponsor Visa's if needed.",
+  "labels": [
+   "offers_sponsorship"
+  ]
+ },
+ {
+  "sentence": "We can consider candidates on TN visas, O-1A visas, or H-1B transfers with three years or more remaining, depending on the role.",
+  "labels": []
+ },
+ {
+  "sentence": "We cannot sponsor this role.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "We consider candidates with different immigration and work-authorization circumstances where lawful employment is possible.",
+  "labels": [
+   "unclear"
+  ]
+ },
+ {
+  "sentence": "We do not offer visa sponsorship at this time.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "We do not provide employment sponsorship.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "We do not sponsor or take over sponsorship of employment visas (now or in the future) for this role.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "We do not sponsor visas for this position or internship conversions.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "We dream bigger, prioritize, and get right to work.",
+  "labels": []
+ },
+ {
+  "sentence": "We offer competitive pay and support CPT.",
+  "labels": [
+   "mentions_cpt_opt"
+  ]
+ },
+ {
+  "sentence": "We only hire in Australia and the US, and visa sponsorship is limited to these countries.",
+  "labels": [
+   "unclear"
+  ]
+ },
+ {
+  "sentence": "We sponsor visas to help exceptional talent join our team and support long-term immigration pathways where applicable.",
+  "labels": [
+   "offers_sponsorship"
+  ]
+ },
+ {
+  "sentence": "We welcome applications from all qualified candidates, including international students authorized to work under CPT or OPT.",
+  "labels": [
+   "mentions_cpt_opt"
+  ]
+ },
+ {
+  "sentence": "We will not sponsor new visas for the fellowship.",
+  "labels": [
+   "no_sponsorship"
+  ]
+ },
+ {
+  "sentence": "We're happy to sponsor international candidates (e.g., STEM OPT, OPT, H1B, O1, TN).",
+  "labels": [
+   "offers_sponsorship",
+   "mentions_cpt_opt"
+  ]
+ },
+ {
+  "sentence": "We’re looking for an aspiring product manager who is passionate about AI, consumer experiences, and data-driven storytelling to join us in building the future of data citizenship.",
+  "labels": []
+ },
+ {
+  "sentence": "We’re open to supporting visas whenever possible.",
+  "labels": [
+   "offers_sponsorship"
+  ]
+ },
+ {
+  "sentence": "We’ve built a free web browser that blocks creepy ads and trackers by default, a private search engine with a truly independent index, private AI assistant, latest privacy and security features, and a private ad network (opt-in!) that directly rewards you for your attention.",
+  "labels": []
+ },
+ {
+  "sentence": "Where the applicant is not a U.S. person, meaning not a (i) U.S. citizen or national, (ii) U.S. lawful permanent resident, (iii) refugee under 8 U.S.C. § 1157, or (iv) asylee under 8 U.S.C. § 1158, or not otherwise permitted to access the export-controlled technology without U.S. government authorization, the Company reserves the right not to apply for an export license for such applicants whose access to export-controlled technology or software source code requires authorization and may decline to proceed with the application process and any offer of employment on that basis.",
+  "labels": [
+   "export_control"
+  ]
+ },
+ {
+  "sentence": "Work Authorization",
+  "labels": []
+ },
+ {
+  "sentence": "Work Authorization & Employment Eligibility",
+  "labels": []
+ },
+ {
+  "sentence": "Work Authorization Requirement: Due to the nature of our business and compliance with federal regulations, all candidates must be a \"U.S. Person\".",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "Work Authorization: Qualified candidates must be legally authorized to be employed in the United States.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "You may opt out of SMS communications at any time by replying STOP to any text message you receive from us.",
+  "labels": []
+ },
+ {
+  "sentence": "You must be authorized to work in the US for any employer.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "citizenship status, marital status, veteran status, or disability.",
+  "labels": []
+ },
+ {
+  "sentence": "·       Full right to work in the UK for the duration of the placement.",
+  "labels": [
+   "work_authorization"
+  ]
+ },
+ {
+  "sentence": "“US person” means: U.S. citizen, U.S. lawful permanent resident, or protected individual as defined by 8 U.S.C. 1324b(a)(3) (i.e., individual admitted to the U.S. as a refugee or granted asylum).",
+  "labels": []
+ },
+ {
+  "sentence": "•    US Citizenship with the ability to obtain and maintain a US Government Security Clearance",
+  "labels": [
+   "citizen_or_us_person"
+  ]
+ },
+ {
+  "sentence": "✈️ Relocation support and visa sponsorship where applicable",
+  "labels": [
+   "offers_sponsorship"
+  ]
+ }
+]
