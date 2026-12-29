@@ -10,4 +10,6 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest>=8.0.0"]
+# All that the public board's daily job installs (Dockerfile).
+publish = ["boto3==1.45.10"]
+dev = ["pytest>=8.0.0", {include-group = "publish"}]

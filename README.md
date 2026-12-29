@@ -169,11 +169,11 @@ It listens only on 127.0.0.1 and refuses requests from other sites, runs one req
 at a time, and uses the same profile, refresh, and budget check as `run_agent.py`.
 Runs started there are saved in `runs/` like any other.
 
-## Public board (in progress)
+## Public board
 
 A plain page listing the open roles with what each posting says about sponsorship,
 citizenship, and permission to work, in the employer's own words. It uses no model and no
-profile. For now it only runs on this computer:
+profile. To build it on this computer, without contacting AWS:
 
 ```bash
 uv run python publish.py --dry-run                # download, scan, write site/board.json (about a minute)
@@ -184,6 +184,57 @@ python3 -m http.server 8100 --bind 127.0.0.1 --directory site   # then open http
 If far fewer postings than last time could be read, or far fewer have a label, the old
 `site/board.json` is kept and the command says why. `--force` skips those two checks when
 the drop is real.
+
+### Put it on AWS
+
+`infra/` describes everything on AWS in Terraform. Every day at 8:00 New York time a
+schedule starts `publish.py` in a container on Fargate, a computer rented only while it
+runs. The job reads yesterday's board from a private S3 bucket, checks the new one, and
+uploads it. CloudFront shows the page and the board, and is the only thing that can read
+the bucket. An email arrives if the job fails, or if nothing was published for 26 hours.
+
+You need Docker, the [AWS CLI](https://aws.amazon.com/cli/), and Terraform 1.11 or newer.
+Sign in with `aws login`; no access keys are needed.
+
+**Once,** make a private bucket for Terraform's state (its record of what it made), and the
+two settings files, which git ignores:
+
+```bash
+cd infra
+STATE="internship-board-tfstate-$(openssl rand -hex 6)"
+aws s3api create-bucket --bucket "$STATE" --region us-east-2 \
+  --create-bucket-configuration LocationConstraint=us-east-2
+aws s3api put-bucket-versioning --bucket "$STATE" --versioning-configuration Status=Enabled
+echo "bucket = \"$STATE\"" > backend.hcl
+cp terraform.tfvars.example terraform.tfvars   # then put your email address in it
+```
+
+**To deploy,** the first time and after any change:
+
+```bash
+scripts/deploy.sh          # shows the plan and waits for "yes"
+scripts/deploy.sh run      # start one run now, wait for it, and show its result
+```
+
+The first deploy sends an email from AWS: click its link, or no alert will reach you. Until
+the first run has published, the "nothing was published" alert goes off; that is expected.
+
+**To check it:**
+
+```bash
+scripts/deploy.sh status                          # each run's time, counts, and result
+aws logs tail /internship-board/job --since 1d    # everything the job printed
+terraform -chdir=infra output -raw site_url       # the page's address
+```
+
+A run that prints `"result": "blocked"` read far fewer postings, or found far fewer labels,
+than the day before, so the old board stays up. If you have looked and the drop is real:
+`scripts/deploy.sh run --force`. To pause the daily run, put `schedule_enabled = false` in
+`infra/terraform.tfvars` and deploy; the "nothing was published" email will follow.
+
+**To remove everything:** in the S3 console, choose *Empty* for the board's bucket (this
+deletes the daily history for good), then run `terraform -chdir=infra destroy`. Last, empty
+and delete the state bucket named in `infra/backend.hcl`.
 
 ## Usage and cost
 
@@ -222,10 +273,12 @@ To look inside past runs: `uv run python trace_query.py runs` (see the file for 
 | `db.py` | Loads a saved list into the SQLite `listings` table (`data/agent.db`). |
 | `applications.py` | Roles you saved, applied to, or are not interested in (the `applications` table of `data/agent.db`). |
 | `deadlines.py` | Reads stored deadlines as dates (never guessed) and lists the roles closing soon. |
-| `scripts/` | `daily_refresh.sh` and its plist template: the 8:00 refresh on macOS. |
+| `scripts/` | `daily_refresh.sh` and its plist template: the 8:00 refresh on macOS. `deploy.sh`: puts the public board on AWS, and runs or checks its daily job. |
 | `refresh.py` | Downloads and loads today's list, runs the posting scan, rebuilds the passage index, removes old downloads. |
 | `board.py` | The public board's rules: sponsorship labels with exact quotes, class-year sentences, category, place, and company name. Separate from `constraints.py`, which judges roles for one student. |
-| `publish.py` | Builds the public board's data from the daily scan, checks it, and writes `site/board.json` (`--dry-run` only so far). |
+| `publish.py` | Builds the public board's data from the daily scan, checks it, and publishes it to S3, or writes `site/board.json` with `--dry-run`. |
+| `Dockerfile`, `.dockerignore` | The image the daily job runs in on AWS, and the list of files allowed into it. |
+| `infra/` | The public board's AWS setup in Terraform: the job (`job.tf`), the website (`website.tf`), and the alerts (`alerts.tf`). |
 | `site/` | The public board: `index.html` (one file, no framework) and `board.json` (built, not committed). |
 | `retrieval.py` | The passage index over postings and your projects (`data/index.db`). |
 | `memory.py` | Long-term memory (dated facts, newest wins) and session summaries (`data/memory.db`). |

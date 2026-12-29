@@ -1,6 +1,7 @@
 """
 test_publish.py - building the public board's data file, and its page (no network, no model).
 """
+import io
 import json
 import os
 import re
@@ -9,7 +10,9 @@ import sys
 from datetime import date, datetime, timezone
 from pathlib import Path
 
+import boto3
 import pytest
+from botocore.exceptions import ClientError, EndpointConnectionError
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -205,9 +208,119 @@ def test_a_damaged_previous_board_is_reported(project, capsys):
     assert "damaged" in _result(capsys)["problems"][0]
 
 
-def test_publishing_for_real_is_not_built_yet(project, capsys):
-    assert publish.main([]) == 2
-    assert "not built yet" in capsys.readouterr().err and not project.exists()
+# --- publishing to S3 -----------------------------------------------------------------
+class FakeS3:
+    """An S3 bucket in memory. ``fail`` maps a method name to the error it raises."""
+
+    def __init__(self, files=None, fail=None):
+        self.files, self.fail, self.puts = dict(files or {}), fail or {}, []
+
+    def _start(self, method, bucket):
+        assert bucket == "a-bucket"
+        if method in self.fail:
+            raise self.fail[method]
+
+    def list_objects_v2(self, *, Bucket, Prefix, MaxKeys):
+        self._start("list_objects_v2", Bucket)
+        assert Prefix == "board.json"   # the only name the job may list
+        return {"Contents": [{"Key": key} for key in sorted(self.files) if key.startswith(Prefix)][:MaxKeys]}
+
+    def get_object(self, *, Bucket, Key):
+        self._start("get_object", Bucket)
+        return {"Body": io.BytesIO(self.files[Key])}
+
+    def put_object(self, *, Bucket, Key, Body, **headers):
+        self._start(f"put {Key.split('/')[0]}", Bucket)
+        self.files[Key] = Body
+        self.puts.append((Key, headers))
+
+
+ACCOUNT = "123456789012"
+
+
+def _refused(code):
+    return ClientError({"Error": {"Code": code, "Message": f"arn:aws:sts::{ACCOUNT}:assumed-role/job may not"}}, "Get")
+
+
+@pytest.fixture
+def s3(project, monkeypatch):
+    """The project, set up to publish to a fake bucket. The download and scan are skipped."""
+    fake = FakeS3()
+    monkeypatch.setenv("BOARD_BUCKET", "a-bucket")
+    monkeypatch.setattr(boto3, "client", lambda *a, **k: fake)
+    monkeypatch.setattr(sources, "save_simplify_snapshot", lambda *a, **k: None)
+    monkeypatch.setattr(db, "load_listings", lambda *a: 10)
+    monkeypatch.setattr(publish.scan, "scan", lambda: None)
+    return fake
+
+
+def test_first_publish_saves_the_days_copy_then_the_board(s3, project, capsys):
+    assert publish.main([]) == 0
+    assert [key for key, _ in s3.puts] == [f"history/{TODAY}.json", "board.json"]
+    assert s3.files["board.json"] == s3.files[f"history/{TODAY}.json"]
+    assert len(json.loads(s3.files["board.json"])["roles"]) == 10
+    assert all(headers["ContentType"] == "application/json" for _, headers in s3.puts)
+    assert s3.puts[1][1]["CacheControl"] == "public, max-age=300"
+    lines = capsys.readouterr().out.strip().splitlines()
+    result = json.loads(lines[0])
+    assert len(lines) == 1 and (result["result"], result["date"], result["open"]) == ("published", TODAY, 10)
+    assert "seconds" in result and not project.exists()
+
+
+def test_the_board_in_s3_is_the_one_compared_and_carried_over(s3, capsys):
+    s3.files["board.json"] = json.dumps(_board([_role(f"old{n}") for n in range(50)])).encode()
+    before = dict(s3.files)
+    assert publish.main([]) == 1
+    assert _result(capsys)["result"] == "blocked" and s3.files == before
+    assert publish.main(["--force"]) == 0
+
+    with db.connect() as conn:
+        conn.execute("UPDATE posting_facts SET status = 'error' WHERE listing_id = '3'")
+    assert publish.main([]) == 0
+    assert _result(capsys)["carried_over"] == 1
+
+
+@pytest.mark.parametrize("method", ["list_objects_v2", "get_object"])
+@pytest.mark.parametrize("error, shown", [
+    (_refused("AccessDenied"), "AccessDenied"), (_refused("NoSuchBucket"), "NoSuchBucket"),
+    (_refused("NoSuchKey"), "NoSuchKey"), (EndpointConnectionError(endpoint_url="https://x"), "EndpointConnectionError")])
+def test_an_s3_error_is_not_a_first_run(s3, monkeypatch, capsys, method, error, shown):
+    s3.files["board.json"] = json.dumps(_board([_role()])).encode()
+    s3.fail[method] = error
+    monkeypatch.setattr(sources, "save_simplify_snapshot", lambda *a, **k: pytest.fail("it must stop first"))
+    assert publish.main([]) == 1
+    printed = capsys.readouterr()
+    assert shown in json.loads(printed.out)["problems"][0] and not s3.puts
+    assert ACCOUNT not in printed.out + printed.err
+
+
+def test_a_damaged_board_in_s3_stops_the_job(s3, capsys):
+    s3.files["board.json"] = b'{"roles": ['
+    assert publish.main([]) == 1
+    assert "damaged" in _result(capsys)["problems"][0] and not s3.puts
+
+
+@pytest.mark.parametrize("step", ["put history", "put board.json"])
+def test_a_failed_upload_leaves_the_old_board_and_is_reported(s3, capsys, step):
+    old = json.dumps(_board([_role(str(n)) for n in range(10)])).encode()
+    s3.files["board.json"] = old
+    s3.fail[step] = _refused("AccessDenied")
+    assert publish.main([]) == 1
+    assert s3.files["board.json"] == old and _result(capsys)["result"] == "failed"
+
+
+def test_a_dry_run_never_contacts_aws(s3, project, monkeypatch):
+    monkeypatch.setattr(boto3, "client", lambda *a, **k: pytest.fail("a dry run must not contact AWS"))
+    assert publish.main(["--dry-run"]) == 0
+    assert project.exists()
+
+
+@pytest.mark.parametrize("arguments, bucket", [([], ""), (["--reuse-scan"], "a-bucket")])
+def test_publishing_needs_a_bucket_and_a_fresh_scan(project, monkeypatch, arguments, bucket):
+    monkeypatch.setenv("BOARD_BUCKET", bucket)
+    with pytest.raises(SystemExit) as stopped:
+        publish.main(arguments)
+    assert stopped.value.code == 2
 
 
 def test_dry_run_needs_no_key_or_profile_and_loads_no_model(tmp_path):
@@ -223,6 +336,23 @@ def test_dry_run_needs_no_key_or_profile_and_loads_no_model(tmp_path):
     assert lines[1] == "1 []"
 
 
+def test_the_image_gets_only_the_code_the_job_needs(tmp_path):
+    """The .dockerignore list: enough to run the job, and nothing private."""
+    lines = [line.strip() for line in (ROOT / ".dockerignore").read_text().splitlines()]
+    rules = [line for line in lines if line and not line.startswith("#")]
+    allowed = [rule[1:] for rule in rules if rule.startswith("!")]
+    assert rules[0] == "*" and len(allowed) == len(rules) - 1
+    code = [name for name in allowed if re.fullmatch(r"\w+\.py", name)]
+    assert set(allowed) - set(code) == {"pyproject.toml", "uv.lock"}
+    for name in code:
+        (tmp_path / name).write_text((ROOT / name).read_text())
+    check = ("import publish, tools, sys, pathlib; here = pathlib.Path.cwd(); "
+             "print(*sorted(pathlib.Path(m.__file__).name for m in list(sys.modules.values()) "
+             "if getattr(m, '__file__', None) and pathlib.Path(m.__file__).parent == here))")
+    done = subprocess.run([sys.executable, "-c", check], cwd=tmp_path, capture_output=True, text=True)
+    assert done.stdout.split() == sorted(code), done.stderr
+
+
 # --- the page -------------------------------------------------------------------------
 def test_the_page_only_adds_posting_text_as_text():
     script = PAGE.split("<script>")[1]
@@ -234,6 +364,12 @@ def test_the_page_only_adds_posting_text_as_text():
 def test_the_page_loads_nothing_from_other_sites_and_is_not_indexed():
     assert not re.search(r"<(?:script|img|iframe|link)\b[^>]*(?:src|href)=|@import|url\(", PAGE)
     assert '<meta name="robots" content="noindex">' in PAGE
+
+
+def test_cloudfront_sends_the_pages_own_security_rule():
+    on_page = re.search(r'Content-Security-Policy"\s+content="([^"]+)"', PAGE).group(1)
+    sent = re.search(r'content_security_policy = "([^"]+)"', (ROOT / "infra" / "website.tf").read_text()).group(1)
+    assert sent == on_page + "; frame-ancestors 'none'"   # a page can't set that last part itself
 
 
 def test_the_pages_labels_match_the_rules():

@@ -35,3 +35,14 @@ data/snapshots/*
 
 # The public board's data, rebuilt every day by publish.py
 site/board.json
+
+# Terraform: its state, saved plans, downloads, and the two files with your own
+# details (alert email, state bucket). .terraform.lock.hcl does go in git.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+infra/backend.hcl
+crash.log
+crash.*.log
