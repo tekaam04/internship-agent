@@ -21,7 +21,7 @@ import tempfile
 import time
 import urllib.error
 import urllib.request
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 DATA = Path(__file__).parent / "data"
@@ -131,6 +131,18 @@ def _read_saved(path: Path) -> dict | None:
     except (OSError, ValueError):   # missing, or cut short by an interrupted write
         return None
     return saved if isinstance(saved, dict) and "body" in saved else None
+
+
+def saved_on(url: str) -> date | None:
+    """saved_on - the day the saved copy of a URL was downloaded, or None if there is none.
+
+    ``http_get_json`` falls back on an old copy when a site can't be reached, so
+    this can be earlier than the day of the scan.
+    """
+    try:
+        return date.fromtimestamp((HTTP_CACHE / f"{hashlib.sha256(url.encode()).hexdigest()}.json").stat().st_mtime)
+    except OSError:
+        return None
 
 
 def _write_saved(path: Path, url: str, body: object) -> None:

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<!-- The site's name. It is written only here; the page heading copies it. -->
+<title>Visa Aware Internship Finder</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #17212b; --soft: #52606d; --line: #d9e0e6; --page: #f3f6f8; --card: #fff; --link: #0a5a78;
+    --stop: #98291c; --stop-bg: #fcf0ee; --go: #17613d; --go-bg: #ebf6f0;
+    --care: #6f4b00; --care-bg: #fdf5e2; --info: #1d4b80; --info-bg: #edf3fb;
+    --employer: Charter, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink);
+         font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; }
+  a { color: var(--link); text-underline-offset: .15em; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid #e08a00; outline-offset: 2px; border-radius: 3px; }
+  h1, h2, h3, p, ul, blockquote, dl, dd { margin: 0; padding: 0; }
+  ul { list-style: none; }
+  .wrap { max-width: 70rem; margin: 0 auto; padding: 0 1.25rem; }
+  .skip { position: absolute; left: -99rem; background: #fff; padding: .6rem 1rem; z-index: 2; }
+  .quiet { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   /* for screen readers */
+  .skip:focus { left: 1rem; top: 1rem; }
+
+  header { background: var(--card); border-bottom: 1px solid var(--line); padding: 2rem 0 1.75rem; }
+  h1 { font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.25rem); line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
+  .lead { max-width: 42rem; margin-top: .6rem; font-size: 1.0625rem; }
+  .facts { margin-top: 1rem; color: var(--soft); max-width: 42rem; }
+  .facts strong { color: var(--ink); }
+  .banner { background: var(--care-bg); color: var(--care); border-bottom: 1px solid #ecd9a6; padding: .8rem 0; font-weight: 600; }
+
+  .layout { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 2rem; align-items: start; padding-block: 1.75rem 3rem; }
+  .filters { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; padding: 2px; }
+  .filters summary { display: none; }
+  .field { margin-bottom: 1.1rem; }
+  .field > label, legend { display: block; font-weight: 600; margin-bottom: .3rem; padding: 0; }
+  select, input[type=text] { width: 100%; font: inherit; color: inherit; background: #fff; border: 1px solid #8795a1;
+                             border-radius: 6px; padding: .5rem .6rem; min-height: 2.75rem; }
+  fieldset { border: 0; margin: 0 0 1rem; padding: 0; min-width: 0; }
+  .check { display: grid; grid-template-columns: 1.15rem 1fr auto; gap: .55rem; align-items: start; padding: .3rem 0; line-height: 1.35; cursor: pointer; }
+  .check input { width: 1.15rem; height: 1.15rem; margin: .05rem 0 0; accent-color: var(--link); }
+  .check .n { color: var(--soft); font-variant-numeric: tabular-nums; }
+  button { font: inherit; font-weight: 600; color: var(--link); background: #fff; border: 1px solid var(--link);
+           border-radius: 6px; padding: .55rem 1rem; min-height: 2.75rem; cursor: pointer; }
+  #see { display: none; }
+  button:hover { background: var(--info-bg); }
+
+  .notes { display: grid; grid-template-columns: 3fr 2fr; gap: .9rem 2rem; background: var(--info-bg); border: 1px solid #cddcee;
+           border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; font-size: .9688rem; }
+  .notes h2 { font-size: 1rem; margin-bottom: .2rem; }
+  .notes p + p { margin-top: .4rem; }
+  .count { font-size: 1.25rem; line-height: 1.3; margin-bottom: .75rem; }
+
+  .role { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1.15rem 1.25rem; margin-bottom: .9rem; }
+  .role h3 { font-size: 1.125rem; line-height: 1.3; }
+  .where { color: var(--soft); }
+  .where b { color: var(--ink); font-weight: 600; }
+  .says { margin-top: .85rem; display: grid; gap: .6rem; }
+  .said { border-left: 4px solid var(--tone); background: var(--tint); border-radius: 0 6px 6px 0; padding: .6rem .9rem .7rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .tag { background: var(--tone); color: #fff; font-weight: 600; font-size: .875rem; line-height: 1.35; border-radius: 4px; padding: .15rem .55rem; }
+  .said blockquote, .year blockquote { font-family: var(--employer); font-size: 1.0938rem; line-height: 1.5; margin-top: .4rem; max-width: 42rem; }
+  blockquote::before { content: "“"; } blockquote::after { content: "”"; }
+  .said a { font-size: .9375rem; }
+  .stop { --tone: var(--stop); --tint: var(--stop-bg); } .go { --tone: var(--go); --tint: var(--go-bg); }
+  .care { --tone: var(--care); --tint: var(--care-bg); } .info { --tone: var(--info); --tint: var(--info-bg); }
+  .silent { margin-top: .85rem; color: var(--soft); border-left: 4px solid var(--line); padding-left: .9rem; }
+  .year { margin-top: .85rem; }
+  .year h4 { margin: 0; font-size: .9375rem; }
+  .meta { display: flex; flex-wrap: wrap; gap: .15rem 1.5rem; margin-top: .85rem; color: var(--soft); font-size: .9375rem; }
+  .meta div { display: flex; gap: .35rem; }
+  .meta dt { flex: none; }
+  .meta .set { color: var(--ink); font-weight: 600; }
+  .actions { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: center; margin-top: .85rem; }
+  .apply { background: var(--link); color: #fff; font-weight: 600; text-decoration: none; border-radius: 6px; padding: .55rem 1rem; }
+  .apply:hover { background: #07465e; }
+  .report { font-size: .9375rem; }
+  .empty { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 2rem 1.25rem; }
+  .empty button { margin-top: 1rem; }
+
+  footer { background: var(--card); border-top: 1px solid var(--line); padding: 2rem 0 3rem; }
+  footer h2 { font-size: 1.0625rem; margin-bottom: .2rem; }
+  footer .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem 2rem; }
+  [hidden] { display: none !important; }
+
+  @media (max-width: 52rem) {
+    header { padding: 1.4rem 0 1.25rem; }
+    .wrap { padding: 0 1rem; }
+    .layout { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; padding-top: 1.1rem; }
+    .filters { position: static; max-height: none; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 0 1rem; }
+    .filters summary { display: list-item; font-weight: 600; padding: .8rem 0; cursor: pointer; }
+    .check { padding: .55rem 0; }
+    .buttons { display: flex; flex-wrap: wrap; gap: .75rem; padding-bottom: 1rem; }
+    #see { display: block; background: var(--link); color: #fff; }
+    .role { padding: 1rem; }
+    .notes { grid-template-columns: minmax(0, 1fr); padding: .9rem 1rem; }
+    .report { padding: .5rem 0; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#results">Skip to the roles</a>
+
+<header>
+  <div class="wrap">
+    <h1 id="name"></h1>
+    <p class="lead">What internship postings say about visa sponsorship, citizenship, and permission to work,
+      in the employer’s own words, for international students in the US.</p>
+    <p class="facts" id="facts"></p>
+  </div>
+</header>
+<div class="banner" id="old" role="status" hidden><div class="wrap" id="old-text"></div></div>
+
+<main class="wrap layout">
+  <details class="filters" id="filters">
+    <summary id="filters-title">Filters</summary>
+    <form id="form">
+      <div class="field"><label for="category">Field</label><select id="category"></select></div>
+      <div class="field"><label for="place">Place</label>
+        <select id="place">
+          <option value="">Anywhere</option>
+          <option value="us">United States</option>
+          <option value="canada">Canada</option>
+          <option value="remote">Remote</option>
+          <option value="other">Other countries, or not clear</option>
+        </select></div>
+      <div class="field"><label for="city">City or state</label>
+        <input type="text" id="city" autocomplete="off" placeholder="Boston, or CA"></div>
+      <fieldset><legend>What the posting says</legend><div id="labels"></div></fieldset>
+      <div class="buttons"><button type="button" id="see"></button><button type="button" id="clear">Clear filters</button></div>
+    </form>
+  </details>
+
+  <div>
+    <div class="notes">
+    <section id="cpt" tabindex="-1">
+      <h2>“No sponsorship” may not rule out an internship</h2>
+      <p>Employers usually mean they won’t sponsor a work visa, such as an H-1B, for a job later on. On an F-1 visa you
+        may still be able to do an internship on CPT, which your school authorizes, not the employer. Some employers
+        turn down CPT too, so read the quote.</p>
+      <p>Before you apply or accept, ask your school’s international student office.</p>
+    </section>
+    <section>
+      <h2>“Not stated” is not good news</h2>
+      <p>Most postings say nothing we recognize about sponsorship or permission to work. The employer may still have a
+        rule, or ask on the application form. Check with them.</p>
+    </section>
+    </div>
+    <section id="results" tabindex="-1" aria-labelledby="count">
+      <h2 class="count" id="count">Loading roles…</h2>
+      <p class="quiet" id="announce" role="status"></p>
+      <div id="list"></div>
+      <div class="empty" id="empty" hidden>
+        <p>Nothing matches all of these filters. Try fewer of them, or a shorter place name.</p>
+        <button type="button" id="clear-empty">Clear filters</button>
+      </div>
+      <button type="button" id="more" hidden></button>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <section><h2>Not legal advice</h2>
+      <p>Labels are assigned by simple rules and can be wrong. The quote and the full posting are what count. This site
+        is not affiliated with any of the employers listed.</p></section>
+    <section><h2>Found a mistake?</h2>
+      <p>Use “Report a mistake” on the role, or <a id="report-general">open an issue on GitHub</a>. You need a free
+        GitHub account, and reports are public, so leave out personal details.</p></section>
+    <section><h2>Sources</h2>
+      <p>Roles are found through the
+        <a href="https://github.com/SimplifyJobs/Summer2027-Internships" target="_blank" rel="noopener">SimplifyJobs
+        Summer 2027 internship list</a>. Titles, locations, deadlines, and quotes come from the employers’ postings on
+        Greenhouse, Lever, and Ashby. Roles on other sites, such as Workday, are not included.</p></section>
+  </div>
+</footer>
+<noscript><p class="wrap">This page needs JavaScript to show and filter the roles.</p></noscript>
+
+<script>
+"use strict";
+// Posting text comes from outside. It is only ever added as text (el() makes text
+// nodes), never as HTML, and a link is used only if it starts with http(s).
+const ISSUES = "https://github.com/tekaam04/internship-agent/issues/new";
+const PAGE_SIZE = 40;
+const OLD_AFTER_HOURS = 48;
+// Keys and wording match LABELS in board.py (a test compares them). The tone only
+// adds color: the words always say the same thing.
+const LABELS = {
+  offers_sponsorship: ["Offers sponsorship", "go"],
+  no_sponsorship: ["No sponsorship", "stop"],
+  no_international_students: ["Not open to international students", "stop"],
+  citizen_or_us_person: ["US citizens, permanent residents, or clearance", "stop"],
+  export_control: ["Export-control rules mentioned", "care"],
+  mentions_cpt_opt: ["Mentions F-1, CPT, or OPT", "info"],
+  work_authorization: ["Must be authorized to work", "care"],
+  unclear: ["Unclear, read the wording", "care"],
+};
+const NOT_STATED = "not_stated";
+const REGIONS = {
+  us: "AL Alabama|AK Alaska|AZ Arizona|AR Arkansas|CA California|CO Colorado|CT Connecticut|DE Delaware|DC District of Columbia|FL Florida|GA Georgia|HI Hawaii|ID Idaho|IL Illinois|IN Indiana|IA Iowa|KS Kansas|KY Kentucky|LA Louisiana|ME Maine|MD Maryland|MA Massachusetts|MI Michigan|MN Minnesota|MS Mississippi|MO Missouri|MT Montana|NE Nebraska|NV Nevada|NH New Hampshire|NJ New Jersey|NM New Mexico|NY New York|NC North Carolina|ND North Dakota|OH Ohio|OK Oklahoma|OR Oregon|PA Pennsylvania|RI Rhode Island|SC South Carolina|SD South Dakota|TN Tennessee|TX Texas|UT Utah|VT Vermont|VA Virginia|WA Washington|WV West Virginia|WI Wisconsin|WY Wyoming",
+  canada: "ON Ontario|QC Quebec|BC British Columbia|AB Alberta|MB Manitoba|SK Saskatchewan|NS Nova Scotia|NB New Brunswick",
+};
+for (const key in REGIONS) REGIONS[key] = new Map(REGIONS[key].split("|").map(r => [r.slice(0, 2), r.slice(3)]));
+
+// Many employers write only the city. These add the state, so "CA" finds "San Francisco".
+const CITIES = {
+  CA: /San Francisco|\bSF\b|Bay Area|San Jose|San Mateo|San Diego|San Carlos|Palo Alto|Los Altos|Los Angeles|^LA\b|Mountain View|Santa Clara|Sunnyvale|Menlo Park|Redwood City|Berkeley|Emeryville|Fremont|Scotts Valley|Long Beach/i,
+  NY: /New York|NYC|Brooklyn/i, MA: /Boston/i, WA: /Seattle|Kirkland|Bellevue|Redmond/i, IL: /Chicago/i, TX: /Austin|Houston|Dallas/i,
+  CO: /Denver|Boulder/i, GA: /Atlanta/i, PA: /Philadelphia|Pittsburgh/i, IN: /Indianapolis/i, MI: /Ann Arbor|Detroit/i,
+  VA: /Charlottesville|Ashburn/i, FL: /Miami/i, MN: /Minneapolis/i, NC: /Raleigh|Durham/i,
+};
+
+const $ = id => document.getElementById(id);
+let roles = [], matches = [], shown = 0;
+
+function el(tag, attributes, ...children) {
+  const node = document.createElement(tag);
+  for (const [name, value] of Object.entries(attributes || {})) node.setAttribute(name, value);
+  node.append(...children.filter(child => child !== null));   // strings become text nodes
+  return node;
+}
+
+function webLink(address) {
+  try {
+    const url = new URL(address);
+    return url.protocol === "https:" || url.protocol === "http:" ? url.href : null;
+  } catch { return null; }
+}
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+// Dates are shown as written, not moved to the reader's time zone.
+function day(text) {
+  const [, year, month, date] = /^(\d{4})-(\d\d)-(\d\d)/.exec(text || "") || [];
+  return year ? `${MONTHS[month - 1]} ${Number(date)}, ${year}` : "";
+}
+function deadline(text) {
+  if (!text) return null;
+  const [, hour, minute, zone] = /T(\d\d):(\d\d)[^+\-Z]*(Z|[+-]\d\d:\d\d)?/.exec(text) || [];
+  const time = hour ? `, ${hour % 12 || 12}:${minute} ${hour < 12 ? "AM" : "PM"}` + (zone ? ` (UTC${zone === "Z" ? "" : zone})` : "") : "";
+  const over = new Date(hour ? text : text + "T23:59:59") < new Date();
+  return (day(text) || text) + time + (over ? " (passed)" : "");
+}
+
+// --- the city or state box ---
+function plain(text) {
+  return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+    .replace(/\bnew york city\b|\bnyc\b/g, "new york").replace(/\bsf\b/g, "san francisco").replace(/^la$/, "los angeles").replace(/\bd\.\s?c\b/g, "dc")
+    .replace(/[^a-z0-9]+/g, " ").trim();
+}
+// "San Jose, CA" can also be found as "California", and "Austin, Texas" as "TX".
+function placeWords(role) {
+  const places = role.places || [];
+  let text = places.includes("us") ? role.location : role.location.replace(/,\s*CA\b/, ", Canada"), state = false;
+  for (const [key, regions] of Object.entries(REGIONS)) {
+    if (!places.includes(key)) continue;
+    for (const [code, name] of regions) {
+      if (new RegExp(`(^|[\\s,(-])${code}($|[\\s,;()-])`).test(role.location)) { text += " " + name; state = true; }
+      else if (role.location.includes(name)) { text += " " + code; state = true; }
+    }
+  }
+  if (places.includes("us") && (!state || /New York/.test(role.location))) {
+    for (const [code, cities] of Object.entries(CITIES)) {
+      if (cities.test(role.location)) text += ` ${code} ${REGIONS.us.get(code)}`;
+    }
+  }
+  return ` ${plain(text)} `;
+}
+// Every word typed must start a word of the location; one or two letters must be a whole word.
+function inPlace(role, words) {
+  return words.every(word => role.words.includes(word.length > 2 ? ` ${word}` : ` ${word} `));
+}
+
+// --- filters ---
+const labelBoxes = () => [...$("labels").querySelectorAll("input")];
+
+function apply() {
+  const category = $("category").value, place = $("place").value;
+  const words = plain($("city").value).split(" ").filter(Boolean);
+  const wanted = labelBoxes().filter(box => box.checked).map(box => box.value);
+  const here = roles.filter(role => (!category || role.category === category)
+    && (!place || (role.places || []).includes(place)) && inPlace(role, words));
+  for (const box of labelBoxes()) {
+    box.nextElementSibling.nextElementSibling.textContent = here.filter(role => role.keys.includes(box.value)).length;
+  }
+  matches = wanted.length ? here.filter(role => role.keys.some(key => wanted.includes(key))) : here;
+  const used = [category, place, words.length].filter(Boolean).length + wanted.length;
+  $("filters-title").textContent = used ? `Filters (${used} on)` : "Filters";
+  $("clear").hidden = !used;
+  $("count").textContent = !matches.length ? "No roles match"
+    : `${matches.length.toLocaleString("en-US")} ${matches.length === 1 ? "role" : "roles"}` + (used ? " match your filters" : "");
+  $("announce").textContent = $("count").textContent;
+  $("see").textContent = `Show ${matches.length.toLocaleString("en-US")} ${matches.length === 1 ? "role" : "roles"}`;
+  $("empty").hidden = matches.length > 0;
+  $("list").replaceChildren();
+  shown = 0;
+  showMore();
+}
+
+function clearFilters() {
+  $("form").reset();
+  apply();
+  $("results").focus();
+}
+
+function showMore() {
+  const next = matches.slice(shown, shown + PAGE_SIZE).map(card);
+  $("list").append(...next);
+  shown += next.length;
+  const left = matches.length - shown;
+  $("more").hidden = left <= 0;
+  $("more").textContent = `Show ${Math.min(left, PAGE_SIZE)} more (${left.toLocaleString("en-US")} left)`;
+  return next[0];
+}
+
+// --- one role ---
+function card(role) {
+  const says = [];
+  const byQuote = new Map();   // two labels can come from the same sentence: show it once
+  for (const { label, quote } of role.labels) byQuote.set(quote, [...(byQuote.get(quote) || []), label]);
+  for (const [quote, keys] of byQuote) {
+    const names = keys.map(key => Object.hasOwn(LABELS, key) ? LABELS[key] : [key, "care"]);
+    says.push(el("li", { class: `said ${names[0][1]}` },
+      el("p", { class: "tags" }, ...names.map(([name, tone]) => el("span", { class: `tag ${tone}` }, name))),
+      el("blockquote", {}, quote),
+      keys.includes("no_sponsorship") ? el("a", { href: "#cpt" }, "What this can mean for an internship") : null));
+  }
+  const link = webLink(role.url), due = deadline(role.deadline);
+  const report = `${ISSUES}?${new URLSearchParams({
+    title: `Mistake: ${role.company}, ${role.title}`.slice(0, 200),
+    body: `What is wrong?\n\n\n---\nRole: ${role.title}\nCompany: ${role.company}\nPosting: ${link || "no link"}\nId: ${role.id}\nChecked: ${role.checked_on}`,
+  })}`;
+  const about = `: ${role.title}, ${role.company}`;   // so links make sense when read out of context
+  return el("article", { class: "role" },
+    el("h3", { tabindex: "-1" }, role.title),
+    el("p", { class: "where" }, el("b", {}, role.company), ` · ${role.location || "Location not listed"}`),
+    says.length ? el("ul", { class: "says" }, ...says)
+      : el("p", { class: "silent" }, "Not stated in the posting"),
+    role.class_year.length ? el("div", { class: "year" }, el("h4", {}, "Class year or graduation date"),
+      ...role.class_year.map(quote => el("blockquote", {}, quote))) : null,
+    el("dl", { class: "meta" },
+      el("div", {}, el("dt", {}, "Deadline:"), el("dd", due ? { class: "set" } : {}, due || "not listed")),
+      el("div", {}, el("dt", {}, "Checked:"), el("dd", {}, day(role.checked_on)))),
+    el("div", { class: "actions" },
+      link ? el("a", { class: "apply", href: link, target: "_blank", rel: "noopener noreferrer", "aria-label": `Read the posting and apply${about}` },
+        "Read the posting and apply") : null,
+      el("a", { class: "report", href: report, target: "_blank", rel: "noopener", "aria-label": `Report a mistake${about}` }, "Report a mistake")));
+}
+
+// --- start ---
+function start(board) {
+  roles = board.roles;
+  for (const role of roles) {
+    role.keys = role.labels.length ? role.labels.map(found => found.label) : [NOT_STATED];
+    role.words = placeWords(role);
+  }
+  const byName = new Intl.Collator("en", { sensitivity: "base", numeric: true }).compare;
+  roles.sort((a, b) => (a.checked_on < b.checked_on) - (a.checked_on > b.checked_on)
+    || byName(a.company, b.company) || byName(a.title, b.title));
+
+  const counts = new Map();
+  for (const role of roles) counts.set(role.category, (counts.get(role.category) || 0) + 1);
+  const last = name => name === "Other" ? 2 : name.startsWith("Other") ? 1 : 0;
+  $("category").append(el("option", { value: "" }, "All fields"), ...[...counts.keys()]
+    .sort((a, b) => last(a) - last(b) || byName(a, b))
+    .map(name => el("option", { value: name }, `${name} (${counts.get(name)})`)));
+  $("labels").append(...[...Object.entries(LABELS).map(([key, [name]]) => [key, name]), [NOT_STATED, "Not stated in the posting"]]
+    .map(([key, name]) => el("label", { class: "check" }, el("input", { type: "checkbox", value: key }),
+      el("span", {}, name), el("span", { class: "n" }))));
+
+  const stated = roles.filter(role => role.labels.length).length;
+  const updated = new Date(board.generated_at), number = n => n.toLocaleString("en-US");
+  const when = isNaN(updated) ? "date unknown" : updated.toLocaleString("en-US", { dateStyle: "long", timeStyle: "short" });
+  $("facts").append(el("strong", {}, `${number(stated)} of ${number(roles.length)} open roles`),
+    " say something about who can work there. We found nothing about it in the other ",
+    el("strong", {}, number(roles.length - stated)), ". Last updated ", el("strong", {}, when), ".");
+  if (!(Date.now() - updated < OLD_AFTER_HOURS * 3600e3)) {   // also true when the date can't be read
+    $("old-text").textContent = `This list is out of date (last updated: ${when}). Some roles may have closed or changed, so check each posting.`;
+    $("old").hidden = false;
+  }
+  apply();
+}
+
+$("name").textContent = document.title;
+$("report-general").href = ISSUES;
+$("filters").open = matchMedia("(min-width: 52.01rem)").matches;
+matchMedia("(min-width: 52.01rem)").addEventListener("change", change => { $("filters").open = change.matches; });
+$("form").addEventListener("input", apply);
+$("form").addEventListener("submit", event => event.preventDefault());
+$("clear").addEventListener("click", clearFilters);
+$("clear-empty").addEventListener("click", clearFilters);
+$("see").addEventListener("click", () => { $("filters").open = false; $("results").focus(); });   // small screens
+$("more").addEventListener("click", () => showMore()?.querySelector("h3").focus());
+
+fetch("board.json").then(response => {
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return response.json();
+}).then(start).catch(error => {
+  console.error(error);
+  $("count").textContent = $("announce").textContent = "The roles could not be loaded";
+  $("list").replaceChildren(el("p", { class: "empty" }, "Reload the page to try again. If it keeps happening, please report it on GitHub."));
+});
+</script>
+</body>
+</html>

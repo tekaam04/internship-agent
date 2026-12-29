@@ -32,3 +32,6 @@ data/snapshots/*
 
 # Claude Code worktrees (local only)
 .claude/worktrees/
+
+# The public board's data, rebuilt every day by publish.py
+site/board.json

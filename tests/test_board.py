@@ -92,3 +92,112 @@ def test_a_very_long_quote_is_cut_at_a_word():
     [found] = board.labels(text)
     assert found["quote"].endswith("…") and len(found["quote"]) <= board.QUOTE_CHARS + 1
     assert found["quote"][:-1] in text and text[len(found["quote"]) - 1] == " "
+
+
+# --- one role of board.json -----------------------------------------------------------
+def _posting(**changed):
+    return {"title": "Software Engineer Intern", "company": "acme-robotics", "location": "Boston, MA",
+            "deadline": None, "description": "Build things.",
+            "api_url": "https://api.lever.co/v0/postings/acme-robotics/1?mode=json", **changed}
+
+
+def test_record_takes_everything_from_the_employers_posting():
+    text = "We do not offer visa sponsorship.\n- Must graduate between December 2027 and June 2028."
+    role = board.record("id1", "https://jobs.lever.co/acme-robotics/1",
+                        _posting(title=" Software  Engineer Intern ", description=text), "2026-12-29")
+    assert role == {
+        "id": "id1", "company": "Acme Robotics", "title": "Software Engineer Intern", "category": "Software",
+        "location": "Boston, MA", "places": ["us"], "url": "https://jobs.lever.co/acme-robotics/1",
+        "labels": [{"label": "no_sponsorship", "quote": "We do not offer visa sponsorship."}],
+        "class_year": ["Must graduate between December 2027 and June 2028."],
+        "deadline": None, "checked_on": "2026-12-29"}
+
+
+@pytest.mark.parametrize("given, kept", [
+    ("2027-01-08T20:00:00-05:00", "2027-01-08T20:00:00-05:00"), ("rolling", None), ("1/2/2027", None), (None, None)])
+def test_only_a_clear_deadline_is_kept(given, kept):
+    assert board.record("a", "https://x.co", _posting(deadline=given), "2026-12-29")["deadline"] == kept
+
+
+@pytest.mark.parametrize("sentence", [
+    "- Graduating in 2028.",
+    "- 2027/2028 Graduation Date",
+    "- Bachelor’s degree expected between Fall 2027 and Spring 2028",
+    "- Class of 2028 pursuing a degree in Computer Science or related field",
+    "- A rising senior pursuing a BS computer science or related field",
+    "- For undergraduate students, are in junior or senior standing.",
+    "Candidates must be in their penultimate year, studying Computer Science.",
+    "- Have completed at least the 2nd year of a relevant degree.",
+])
+def test_class_year_sentences(sentence):
+    assert board.class_year(sentence) == [sentence.removeprefix("- ")]
+
+
+@pytest.mark.parametrize("sentence", [
+    "- Communicate and present findings and recommendations to senior management",
+    "You will work closely with Junior and Senior Traders to learn automated trading.",
+    "- You’ll report to a Senior Product Manager and help the team test features.",
+    "We are seeking graduate students to join our team for an internship during the summer of 2027.",
+    "- Software Engineering Intern/Freshman/Sophomore: $30.00/hour",
+    "Dr. Myers was inducted into the Hall of Fame, Class of 2026.",
+    "The median customer saves 7.5% in their first year.",
+])
+def test_not_class_year_sentences(sentence):
+    assert board.class_year(sentence) == []
+
+
+def test_at_most_two_class_year_sentences_word_for_word():
+    text = "Graduating in 2028. Rising senior standing preferred.\nMust graduate by August 2028."
+    assert board.class_year(text) == ["Graduating in 2028.", "Rising senior standing preferred."]
+
+
+@pytest.mark.parametrize("title, expected", [
+    ("Software Engineer Intern (Summer 2027)", "Software"),
+    ("Software Engineer Intern, Machine Learning", "AI and machine learning"),
+    ("Data Science Intern", "Data and analytics"),
+    ("Quantitative Trader Intern", "Quant and trading"),
+    ("Quantum Hardware Internship", "Hardware and embedded"),   # not "quant"
+    ("AI Product Manager Intern", "Product"),
+    ("Product Engineering Intern", "Other engineering"),
+    ("Robotics Software Engineer Intern", "Robotics and autonomy"),
+    ("Data Science Co-Op (Embedded Science Team)", "Data and analytics"),
+    ("Special Projects Intern", "Other"),
+])
+def test_category(title, expected):
+    assert board.category(title) == expected and expected in board.CATEGORIES
+
+
+@pytest.mark.parametrize("location, expected", [
+    ("San Jose, CA", ["us"]),
+    ("san francisco (dogpatch)", ["us"]),
+    ("IL-Bloomington; WI-SunPrairie", ["us"]),
+    ("Toronto, ON, CA", ["canada"]),              # CA is Canada here
+    ("Berkeley, California or Montreal, Canada", ["us", "canada"]),
+    ("Pittsburgh, PA or Remote (US)", ["us", "remote"]),
+    ("Remote", ["remote"]),
+    ("London, NYC", ["us", "other"]),
+    ("Cambridge, England", ["other"]),
+    ("In-Office", ["other"]),
+])
+def test_places(location, expected):
+    assert board.places(location) == expected
+
+
+GREENHOUSE = "https://boards-api.greenhouse.io/v1/boards/{}/jobs/1?content=true"
+
+
+@pytest.mark.parametrize("api_url, given, expected", [
+    ("https://api.lever.co/v0/postings/hudson-pacific-properties/1?mode=json", "", "Hudson Pacific Properties"),
+    ("https://api.ashbyhq.com/posting-api/job-board/field-ai", "", "Field AI"),
+    ("https://api.ashbyhq.com/posting-api/job-board/CesiumAstro", "", "CesiumAstro"),
+    ("https://api.ashbyhq.com/posting-api/job-board/skyband%20systems", "", "Skyband Systems"),
+    ("https://api.lever.co/v0/postings/cfsenergy/1?mode=json", "", "Commonwealth Fusion Systems"),   # table
+    (GREENHOUSE.format("keyfactor"), "Keyfactor, Inc. Campus Recruiting", "Keyfactor"),
+    (GREENHOUSE.format("perpay"), "Perpay - Career's Page", "Perpay"),
+    (GREENHOUSE.format("janestreet"), "Jane Street", "Jane Street"),
+    (GREENHOUSE.format("trillium"), "Open Roles", "Trillium"),
+    (GREENHOUSE.format("cssmerge"), "ATOMS", "Atoms"),   # the same company as the "atoms" board
+    (GREENHOUSE.format("new-co"), "Internships", "New Co"),   # nothing left: use the code
+])
+def test_company(api_url, given, expected):
+    assert board.company({"api_url": api_url, "company": given}) == expected

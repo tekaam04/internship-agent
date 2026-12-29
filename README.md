@@ -169,6 +169,22 @@ It listens only on 127.0.0.1 and refuses requests from other sites, runs one req
 at a time, and uses the same profile, refresh, and budget check as `run_agent.py`.
 Runs started there are saved in `runs/` like any other.
 
+## Public board (in progress)
+
+A plain page listing the open roles with what each posting says about sponsorship,
+citizenship, and permission to work, in the employer's own words. It uses no model and no
+profile. For now it only runs on this computer:
+
+```bash
+uv run python publish.py --dry-run                # download, scan, write site/board.json (about a minute)
+uv run python publish.py --dry-run --reuse-scan   # rebuild it from the saved scan, a few seconds
+python3 -m http.server 8100 --bind 127.0.0.1 --directory site   # then open http://127.0.0.1:8100
+```
+
+If far fewer postings than last time could be read, or far fewer have a label, the old
+`site/board.json` is kept and the command says why. `--force` skips those two checks when
+the drop is real.
+
 ## Usage and cost
 
 Every billed Gemini call is recorded in `data/usage.db` with its tokens and list-price
@@ -208,13 +224,16 @@ To look inside past runs: `uv run python trace_query.py runs` (see the file for 
 | `deadlines.py` | Reads stored deadlines as dates (never guessed) and lists the roles closing soon. |
 | `scripts/` | `daily_refresh.sh` and its plist template: the 8:00 refresh on macOS. |
 | `refresh.py` | Downloads and loads today's list, runs the posting scan, rebuilds the passage index, removes old downloads. |
+| `board.py` | The public board's rules: sponsorship labels with exact quotes, class-year sentences, category, place, and company name. Separate from `constraints.py`, which judges roles for one student. |
+| `publish.py` | Builds the public board's data from the daily scan, checks it, and writes `site/board.json` (`--dry-run` only so far). |
+| `site/` | The public board: `index.html` (one file, no framework) and `board.json` (built, not committed). |
 | `retrieval.py` | The passage index over postings and your projects (`data/index.db`). |
 | `memory.py` | Long-term memory (dated facts, newest wins) and session summaries (`data/memory.db`). |
 | `defenses.py` | Safety defenses: tool allowlist, untrusted-data fences, confirmation gate, contact-email hiding, output filter. Keep them on. |
 | `llm.py` | Gemini client: retries, timeouts, an answer cache, token and latency usage per call. |
 | `usage.py`, `pricing.py` | The spending ledger, the usage report, the monthly budget, and list prices. |
 | `traces.py`, `trace_query.py` | Every model and tool call saved to `data/traces.db`, and a script to search it. |
-| `tests/` | Unit tests for locations, class year and standing, the draft filter, memory, data freshness, the job board readers, requirement checking, search ranking and duplicates, searching several target roles, application statuses, deadlines, the 8:00 job, and the web page: `uv run python -m pytest -q`. |
+| `tests/` | Unit tests for locations, class year and standing, the draft filter, memory, data freshness, the job board readers, requirement checking, search ranking and duplicates, searching several target roles, application statuses, deadlines, the 8:00 job, the web page, and the public board: `uv run python -m pytest -q`. |
 
 ## Known limits
 
