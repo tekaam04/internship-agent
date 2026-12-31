@@ -8,6 +8,10 @@ output "bucket" {
   value = aws_s3_bucket.site.id
 }
 
+output "visits_bucket" {
+  value = aws_s3_bucket.visits.id
+}
+
 output "image_repository" {
   value     = aws_ecr_repository.job.repository_url
   sensitive = true # it contains the AWS account number

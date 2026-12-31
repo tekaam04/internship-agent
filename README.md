@@ -232,8 +232,15 @@ than the day before, so the old board stays up. If you have looked and the drop 
 `scripts/deploy.sh run --force`. To pause the daily run, put `schedule_enabled = false` in
 `infra/terraform.tfvars` and deploy; the "nothing was published" email will follow.
 
-**To remove everything:** in the S3 console, choose *Empty* for the board's bucket (this
-deletes the daily history for good), then run `terraform -chdir=infra destroy`. Last, empty
+**To count visitors:** `scripts/deploy.sh visits` shows visitors and visits by week and day,
+postings opened, and which group's link was used. Give each group its own link, such as
+`<address>/?from=penn` (small letters, digits, and hyphens). The log keeps the time and what
+was counted, and never the IP address or browser. Open `<address>/?count=off` once in each
+browser of your own, so your visits aren't counted. After the first setup, logs can take up
+to 12 hours to start.
+
+**To remove everything:** in the S3 console, choose *Empty* for the board's bucket and the
+visits bucket (this deletes the daily history and the counts for good), then run `terraform -chdir=infra destroy`. Last, empty
 and delete the state bucket named in `infra/backend.hcl`.
 
 ## Usage and cost
@@ -273,13 +280,13 @@ To look inside past runs: `uv run python trace_query.py runs` (see the file for 
 | `db.py` | Loads a saved list into the SQLite `listings` table (`data/agent.db`). |
 | `applications.py` | Roles you saved, applied to, or are not interested in (the `applications` table of `data/agent.db`). |
 | `deadlines.py` | Reads stored deadlines as dates (never guessed) and lists the roles closing soon. |
-| `scripts/` | `daily_refresh.sh` and its plist template: the 8:00 refresh on macOS. `deploy.sh`: puts the public board on AWS, and runs or checks its daily job. |
+| `scripts/` | `daily_refresh.sh` and its plist template: the 8:00 refresh on macOS. `deploy.sh`: puts the public board on AWS, runs or checks its daily job, and counts visits (`visits.py`). |
 | `refresh.py` | Downloads and loads today's list, runs the posting scan, rebuilds the passage index, removes old downloads. |
 | `board.py` | The public board's rules: sponsorship labels with exact quotes, class-year sentences, category, place, and company name. Separate from `constraints.py`, which judges roles for one student. |
 | `publish.py` | Builds the public board's data from the daily scan, checks it, and publishes it to S3, or writes `site/board.json` with `--dry-run`. |
 | `Dockerfile`, `.dockerignore` | The image the daily job runs in on AWS, and the list of files allowed into it. |
-| `infra/` | The public board's AWS setup in Terraform: the job (`job.tf`), the website (`website.tf`), and the alerts (`alerts.tf`). |
-| `site/` | The public board: `index.html` (one file, no framework) and `board.json` (built, not committed). |
+| `infra/` | The public board's AWS setup in Terraform: the job (`job.tf`), the website (`website.tf`), the alerts (`alerts.tf`), and the visitor counts (`visits.tf`). |
+| `site/` | The public board: `index.html` (one file, no framework), `count.txt` (requested to count a visit), and `board.json` (built, not committed). |
 | `retrieval.py` | The passage index over postings and your projects (`data/index.db`). |
 | `memory.py` | Long-term memory (dated facts, newest wins) and session summaries (`data/memory.db`). |
 | `defenses.py` | Safety defenses: tool allowlist, untrusted-data fences, confirmation gate, contact-email hiding, output filter. Keep them on. |

@@ -36,11 +36,11 @@ resource "aws_s3_bucket_lifecycle_configuration" "site" {
   }
 }
 
-# Only our own CloudFront address may read, and only the two files visitors need.
+# Only our own CloudFront address may read, and only the three files visitors need.
 data "aws_iam_policy_document" "site" {
   statement {
     actions   = ["s3:GetObject"]
-    resources = ["${aws_s3_bucket.site.arn}/index.html", "${aws_s3_bucket.site.arn}/board.json"]
+    resources = ["${aws_s3_bucket.site.arn}/index.html", "${aws_s3_bucket.site.arn}/board.json", "${aws_s3_bucket.site.arn}/count.txt"]
     principals {
       type        = "Service"
       identifiers = ["cloudfront.amazonaws.com"]

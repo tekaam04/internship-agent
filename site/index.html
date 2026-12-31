@@ -180,6 +180,10 @@
         <a href="https://github.com/SimplifyJobs/Summer2027-Internships" target="_blank" rel="noopener">SimplifyJobs
         Summer 2027 internship list</a>. Titles, locations, deadlines, and quotes come from the employers’ postings on
         Greenhouse, Lever, and Ashby. Roles on other sites, such as Workday, are not included.</p></section>
+    <section><h2>What we count</h2>
+      <p>We count visits, which postings are opened, and which group’s link was used. We don’t use cookies or save IP
+        addresses or names. Your browser remembers only the week of your last visit, so we can estimate how many people
+        use the site.</p></section>
   </div>
 </footer>
 <noscript><p class="wrap">This page needs JavaScript to show and filter the roles.</p></noscript>
@@ -320,6 +324,38 @@ function showMore() {
   return next[0];
 }
 
+// --- anonymous counts ---
+// Each count is a request for count.txt. The site's log keeps its time and the words
+// after "?", and not who asked. The browser remembers only the week of its last
+// visit ("2027-W01"). Adding ?count=off to the address stops counting in this
+// browser, for the people who run the site; ?count=on starts it again.
+const COUNT_FILE = "count.txt";
+const asked = new URLSearchParams(location.search);
+const group = /^[a-z0-9-]{1,20}$/.test(asked.get("from") || "") ? asked.get("from") : null;
+
+function weekOf(date) {   // the ISO week in New York, where the report's days are counted too
+  const [year, month, day] = date.toLocaleDateString("en-CA", { timeZone: "America/New_York" }).split("-").map(Number);
+  const thursday = new Date(Date.UTC(year, month - 1, day));
+  thursday.setUTCDate(thursday.getUTCDate() + 4 - (thursday.getUTCDay() || 7));
+  const week = Math.ceil(((thursday - Date.UTC(thursday.getUTCFullYear(), 0, 1)) / 864e5 + 1) / 7);
+  return `${thursday.getUTCFullYear()}-W${String(week).padStart(2, "0")}`;
+}
+function remembered(key) { try { return localStorage.getItem(key); } catch { return null; } }
+function remember(key, value) { try { localStorage.setItem(key, value); return true; } catch { return false; } }
+
+function count(what) {
+  if (remembered("count") === "off") return;
+  const query = new URLSearchParams(group ? { ...what, from: group } : what);
+  fetch(`${COUNT_FILE}?${query}`, { cache: "no-store", keepalive: true }).catch(() => {});   // never gets in the way
+}
+function countVisit() {
+  if (["on", "off"].includes(asked.get("count"))) remember("count", asked.get("count"));
+  if (remembered("count") === "off") return;
+  const week = weekOf(new Date()), first = remembered("week") !== week;
+  // Where nothing can be saved, every visit would look like someone new: count it as a return.
+  count({ visit: remember("week", week) && first ? "first" : "again" });
+}
+
 // --- one role ---
 function card(role) {
   const says = [];
@@ -337,6 +373,10 @@ function card(role) {
     title: `Mistake: ${role.company}, ${role.title}`.slice(0, 200),
     body: `What is wrong?\n\n\n---\nRole: ${role.title}\nCompany: ${role.company}\nPosting: ${link || "no link"}\nId: ${role.id}\nChecked: ${role.checked_on}`,
   })}`;
+  const posting = link ? el("a", { class: "apply", href: link, target: "_blank", rel: "noopener noreferrer",
+    "aria-label": `Read the posting and apply: ${role.title}, ${role.company}` }, "Read the posting and apply") : null;
+  posting?.addEventListener("click", () => count({ open: role.id }));
+  posting?.addEventListener("auxclick", event => { if (event.button === 1) count({ open: role.id }); });   // middle button
   const about = `: ${role.title}, ${role.company}`;   // so links make sense when read out of context
   return el("article", { class: "role" },
     el("h3", { tabindex: "-1" }, role.title),
@@ -349,8 +389,7 @@ function card(role) {
       el("div", {}, el("dt", {}, "Deadline:"), el("dd", due ? { class: "set" } : {}, due || "not listed")),
       el("div", {}, el("dt", {}, "Checked:"), el("dd", {}, day(role.checked_on)))),
     el("div", { class: "actions" },
-      link ? el("a", { class: "apply", href: link, target: "_blank", rel: "noopener noreferrer", "aria-label": `Read the posting and apply${about}` },
-        "Read the posting and apply") : null,
+      posting,
       el("a", { class: "report", href: report, target: "_blank", rel: "noopener", "aria-label": `Report a mistake${about}` }, "Report a mistake")));
 }
 
@@ -402,7 +441,7 @@ $("more").addEventListener("click", () => showMore()?.querySelector("h3").focus(
 fetch("board.json").then(response => {
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   return response.json();
-}).then(start).catch(error => {
+}).then(start).then(countVisit).catch(error => {
   console.error(error);
   $("count").textContent = $("announce").textContent = "The roles could not be loaded";
   $("list").replaceChildren(el("p", { class: "empty" }, "Reload the page to try again. If it keeps happening, please report it on GitHub."));

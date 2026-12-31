@@ -4,6 +4,7 @@
 #   scripts/deploy.sh                 update AWS (shows the plan and asks first), the image, and the page
 #   scripts/deploy.sh run [options]   start one run now and wait for it; options go to publish.py (--force)
 #   scripts/deploy.sh status          how the runs of the last 3 days ended
+#   scripts/deploy.sh visits          visitors, visits, and postings opened, by week and day
 #
 # Sign in first with: aws login. The README has the one-time setup.
 set -euo pipefail
@@ -36,6 +37,7 @@ deploy() {
   bucket="$(tf output -raw bucket)"
   aws s3 cp "$REPO/site/index.html" "s3://$bucket/index.html" \
     --content-type "text/html; charset=utf-8" --cache-control "public, max-age=300"
+  aws s3 cp "$REPO/site/count.txt" "s3://$bucket/count.txt" --content-type "text/plain" # the page asks for it to count a visit
   echo "Done: $(tf output -raw site_url) (changes can take 5 minutes to show)"
 }
 
@@ -72,9 +74,19 @@ for event in events:
 print(f"{len(events)} runs reported a result in the last 3 days.")'
 }
 
+visits() {
+  local logs
+  logs="$(mktemp -d)"
+  trap "rm -rf '$logs'" EXIT
+  aws s3 cp "s3://$(tf output -raw visits_bucket)/" "$logs" --recursive --only-show-errors
+  curl -sf --compressed "$(tf output -raw site_url)/board.json" -o "$logs/board.json" || true # for the postings' names
+  python3 "$REPO/scripts/visits.py" "$logs"
+}
+
 case "${1:-deploy}" in
   deploy) deploy ;;
   run) shift; run "$@" ;;
   status) status ;;
-  *) sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+  visits) visits ;;
+  *) sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
 esac
